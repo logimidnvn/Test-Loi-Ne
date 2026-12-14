@@ -30,6 +30,31 @@ a{color:var(--ind)}
 body.locked .nav,body.locked .tabs,body.locked main,body.locked .acct,body.locked .gear,body.locked .dot{display:none!important}
 body:not(.locked) #gate{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.catbtn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);text-align:left;font-weight:600}
+.catbtn .ph{color:var(--mut);font-weight:400}.catbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.catbtn[aria-expanded=true]{border-color:var(--gold)}
+.csheet{position:fixed;inset:0;z-index:88;display:flex;align-items:flex-end;justify-content:center}
+.cs-bd{position:absolute;inset:0;background:rgba(10,6,8,.5)}
+.cs-pn{position:relative;width:100%;max-height:82dvh;display:flex;flex-direction:column;background:var(--bg);border-radius:18px 18px 0 0;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.3)}
+.cs-pn::before{content:"";align-self:center;width:40px;height:4px;border-radius:9px;background:var(--line);margin-bottom:10px;flex:none}
+.cs-hd{display:flex;gap:8px;flex:none}.cs-hd input{flex:1;min-height:46px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px}
+.cs-ls{overflow-y:auto;overscroll-behavior:contain;margin-top:8px;flex:1;min-height:120px}
+.co{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);min-height:50px}
+.co .pk{flex:1;display:flex;align-items:center;gap:8px;min-height:50px;padding:6px 4px;border:0;background:none;text-align:left;font-weight:600}
+.co .pk small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.co .pk .ck{width:20px;color:var(--red);flex:none}
+.co .ic{flex:none;width:44px;height:44px;border:0;border-radius:10px;background:none;display:grid;place-items:center;color:var(--mut)}
+.co .ic:active,.co .ic:hover{background:var(--pan)}.co .ic svg{width:19px;height:19px}
+.co.sel .pk{color:var(--red)}.co.off .pk{color:var(--mut);text-decoration:line-through}
+.co input{flex:1;min-height:44px;padding:6px 12px;border:1.5px solid var(--gold);border-radius:10px;background:var(--bg)}
+.co .btn{flex:none}
+.cadd{display:flex;align-items:center;gap:8px;width:100%;min-height:52px;margin:6px 0;padding:8px 14px;border:1.5px dashed var(--red);border-radius:12px;background:color-mix(in srgb,var(--red) 7%,transparent);color:var(--red);font-weight:700;text-align:left}
+.cs-note{padding:10px 4px;color:var(--mut);font-size:14px}
+.cs-more{margin:8px 0 2px;border:0;background:none;color:var(--ind);font-weight:600;min-height:40px;padding:0 4px;text-decoration:underline}
+.cs-pn .note{margin-top:8px}
+.toast{z-index:120}
+@media(min-width:761px){.csheet{align-items:center}.cs-pn{width:460px;max-height:70vh;border-radius:16px;padding-bottom:14px}.cs-pn::before{display:none}}
 </style>
 </head>
 <body class="locked">
@@ -350,7 +375,7 @@ details.hs summary{cursor:pointer;font-weight:700;color:var(--mut);font-size:14p
  <div class="fgrid">
  <form class="form" id="form" novalidate>
   <div class="fld"><label for="f-title">Tiêu đề <em>*</em></label><div id="dupBox" class="dupb hide" role="status" aria-live="polite"></div><input id="f-title" maxlength="140" placeholder="VD: Văng game khi vào Tống Kim lúc 21:00"></div>
-  <div class="fld"><label for="f-mod">Phân loại <em>*</em></label><div class="qc" id="qc" role="group" aria-label="Phân loại hay dùng"></div><select id="f-mod"></select><div id="catMgr" class="catmgr hide"><b>Sửa phân loại</b><small class="mut" style="display:block;margin:2px 0 6px">Đổi tên hoặc ẩn. Phân loại bị ẩn không còn hiện khi báo lỗi mới, lỗi cũ vẫn giữ nguyên.</small><div class="acc" id="catList"></div><div class="note err hide" id="catErr" role="alert"></div><button class="btn sm" type="button" id="catDone">Xong</button></div><div id="addCat" class="addcat hide"><input id="addCatIn" maxlength="40" placeholder="Tên phân loại mới" aria-label="Tên phân loại mới"><button class="btn sm pri" type="button" id="addCatOk">Thêm</button><button class="btn sm" type="button" id="addCatNo">Huỷ</button><div class="note err hide" id="addCatErr" role="alert"></div></div></div>
+  <div class="fld"><label for="f-mod">Phân loại <em>*</em></label><button type="button" id="catBtn" class="catbtn" aria-haspopup="dialog" aria-expanded="false"><span id="catBtnT" class="ph">Chạm để tìm hoặc chọn phân loại…</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><select id="f-mod" hidden tabindex="-1" aria-hidden="true"></select></div>
   <div class="fld"><label>Mức độ <em>*</em></label><div class="sevs" id="f-sev"></div></div>
   <div class="fld"><label for="f-desc">Mô tả chi tiết lỗi <i>(tùy chọn)</i></label><textarea id="f-desc" placeholder="Lỗi xảy ra trong hoàn cảnh nào, bối cảnh, tần suất…"></textarea></div>
   <div class="fld"><label for="f-act">Kết quả lỗi <em>*</em></label><textarea id="f-act" placeholder="Điều đã xảy ra, mã lỗi hiện trên màn hình nếu có" style="min-height:64px"></textarea></div>
@@ -605,6 +630,7 @@ details.sug>summary{min-height:48px;display:flex;align-items:center;gap:8px;curs
 </style>
 <div id="tour" class="hide" role="dialog" aria-modal="true" aria-labelledby="tourT"><div class="spot"></div><div class="tcard bot"><div class="dots" id="tourDots"></div><div class="tn" id="tourN"></div><h3 id="tourT"></h3><p id="tourD"></p><div class="tb"><button class="btn sm" type="button" id="tourSkip">Bỏ qua</button><button class="btn sm" type="button" id="tourPrev">← Trước</button><button class="btn sm pri" type="button" id="tourNext">Tiếp →</button></div></div></div>
 
+<div id="catSheet" class="csheet hide"><div class="cs-bd" id="catBd"></div><div class="cs-pn" role="dialog" aria-modal="true" aria-label="Chọn phân loại"><div class="cs-hd"><input id="catQ" type="search" placeholder="Gõ để tìm phân loại…" autocomplete="off" autocapitalize="none" enterkeyhint="search" aria-label="Tìm phân loại"><button type="button" id="catX" class="btn sm">Đóng</button></div><div class="cs-ls" id="catLs"></div><div class="note err hide" id="catErr" role="alert"></div></div></div>
 <script>
 window.addEventListener('error',function(e){try{var g=document.getElementById('gateState');if(g)g.textContent='Lỗi: '+(e.message||'không rõ')+' (dòng '+(e.lineno||'?')+')'}catch(x){}});
 window.addEventListener('unhandledrejection',function(e){try{var g=document.getElementById('gateState');if(g)g.textContent='Lỗi: '+(e.reason&&e.reason.message||e.reason||'không rõ')}catch(x){}});
@@ -1179,15 +1205,43 @@ const F=['title','mod','desc','act','exp'];
 function renderMyRecent(){const el=$('#myRecent');if(!el||!acct)return;const L=bugs.filter(b=>b.reporterName===acct.name).sort((a,b)=>b.createdAt-a.createdAt).slice(0,6);
  el.innerHTML=L.length?L.map(b=>`<button type="button" class="mr" data-sv="${esc(b.severity)}" data-go="${esc(b.id)}"><b>${esc(b.title)}</b><span>${esc(b.code)} · ${esc(stN(b.status))}</span></button>`).join(''):'<p class="mut" style="margin:0;font-size:14px">Bạn chưa báo lỗi nào.</p>'}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){sel=g.dataset.go;location.hash='bang-loi'}});
-function renderFormLists(){renderMyRecent();if(!$('#catMgr').classList.contains('hide'))renderCats();const m=$('#f-mod').value;opts($('#f-mod'),sortedCats().filter(c=>!c[3]||c[0]===m).map(c=>[c[0],c[1]]),'Hoặc chọn trong danh sách',m);renderQc()}
-function renderQc(){const cur=$('#f-mod').value;$('#qc').innerHTML=quickCats().map(c=>`<button type="button" data-c="${c[0]}" aria-pressed="${cur===c[0]}">${esc(c[2])}</button>`).join('')+(canCats()?'<button type="button" data-addcat="1" class="addc">+ Thêm</button><button type="button" data-editcat="1" class="addc">Sửa</button>':'')}
-$('#qc').onclick=e=>{if(e.target.closest('[data-editcat]')){$('#catMgr').classList.toggle('hide');$('#addCat').classList.add('hide');catEdit=null;renderCats();return}if(e.target.closest('[data-addcat]')){$('#catMgr').classList.add('hide');$('#addCat').classList.toggle('hide');if(!$('#addCat').classList.contains('hide'))$('#addCatIn').focus();return}const b=e.target.closest('[data-c]');if(!b)return;$('#f-mod').value=b.dataset.c;renderQc();LS.set(dkey(),getForm())};
+function renderFormLists(){renderMyRecent();const m=$('#f-mod').value;opts($('#f-mod'),sortedCats().filter(c=>!c[3]||c[0]===m).map(c=>[c[0],c[1]]),'',m);$('#f-mod').value=m;renderQc();if(!$('#catSheet').classList.contains('hide'))renderCatLs()}
+function renderQc(){const v=$('#f-mod').value,c=CATS.find(x=>x[0]===v);const t=$('#catBtnT');t.textContent=c?c[1]:'Chạm để tìm hoặc chọn phân loại…';t.classList.toggle('ph',!c)}
 $('#f-mod').addEventListener('change',renderQc);
-$('#addCatNo').onclick=()=>{$('#addCat').classList.add('hide');$('#addCatErr').classList.add('hide')};
-$('#addCatOk').onclick=async()=>{const name=$('#addCatIn').value.trim().replace(/\s+/g,' '),er=$('#addCatErr');const bad=addCatErr(name);if(bad){er.textContent=bad;er.classList.remove('hide');return}const id='c-'+Date.now().toString(36);
+let catEdit=null,catShowOff=false;
+const IC={ed:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',off:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 20C5 20 1 12 1 12a18.5 18.5 0 0 1 5.1-5.9M9.9 4.2A9 9 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.2 3.2M1 1l22 22"/></svg>',on:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12S5 4 12 4s11 8 11 8-4 8-11 8S1 12 1 12Z"/><circle cx="12" cy="12" r="3"/></svg>',ck:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>'};
+function openCat(){$('#catSheet').classList.remove('hide');$('#catBtn').setAttribute('aria-expanded','true');document.body.style.overflow='hidden';catEdit=null;catShowOff=false;$('#catQ').value='';$('#catErr').classList.add('hide');renderCatLs();setTimeout(()=>$('#catQ').focus(),60)}
+function closeCat(){$('#catSheet').classList.add('hide');$('#catBtn').setAttribute('aria-expanded','false');document.body.style.overflow='';catEdit=null}
+function catRow(c,cur,used){const sel=c[0]===cur;if(catEdit===c[0])return `<div class="co"><input id="catRn" value="${esc(c[1])}" maxlength="40" aria-label="Tên phân loại" enterkeyhint="done"><button class="btn sm pri" type="button" data-cs="${esc(c[0])}">Lưu</button><button class="btn sm" type="button" data-cx>Thôi</button></div>`;
+ return `<div class="co${sel?' sel':''}${c[3]?' off':''}"><button type="button" class="pk" data-pick="${esc(c[0])}"><span class="ck">${sel?IC.ck:''}</span><span>${esc(c[1])}<small>${used[c[0]]||0} lỗi${c[3]?' · đang ẩn':''}</small></span></button>${canCats()&&c[0]!=='other'?`<button type="button" class="ic" data-ce="${esc(c[0])}" aria-label="Sửa tên ${esc(c[1])}">${IC.ed}</button><button type="button" class="ic" data-ch="${esc(c[0])}" aria-label="${c[3]?'Hiện lại':'Ẩn'} ${esc(c[1])}">${c[3]?IC.on:IC.off}</button>`:''}</div>`}
+function renderCatLs(){const q=$('#catQ').value.trim(),k=catKey(q),cur=$('#f-mod').value,used={};bugs.forEach(b=>{const x=catId(b.module);used[x]=(used[x]||0)+1});
+ const all=sortedCats(),vis=all.filter(c=>!c[3]),off=all.filter(c=>c[3]);const match=c=>!k||catKey(c[1]).includes(k);const L=vis.filter(match);
+ let h='';const exact=CATS.some(c=>catKey(c[1])===k||catKey(c[2])===k);
+ if(canCats()&&q&&!exact)h+=`<button type="button" class="cadd" data-add="1">+ Thêm phân loại “${esc(q)}”</button>`;
+ h+=L.map(c=>catRow(c,cur,used)).join('');
+ if(!L.length&&!(canCats()&&q&&!exact))h+=`<div class="cs-note">Không có phân loại nào khớp “${esc(q)}”.${canCats()?'':' Hãy nhờ tester hoặc quản trị viên thêm.'}</div>`;
+ if(canCats()&&!q)h+=`<div class="cs-note">Không thấy phân loại cần tìm? Gõ tên mới vào ô trên rồi bấm “+ Thêm”. Bấm biểu tượng bút để đổi tên, biểu tượng mắt để ẩn.</div>`;
+ const offL=off.filter(match);if(canCats()&&offL.length){h+=`<button type="button" class="cs-more" data-more="1">${catShowOff?'Ẩn danh sách đã ẩn':'Xem '+offL.length+' phân loại đã ẩn'}</button>`;if(catShowOff)h+=offL.map(c=>catRow(c,cur,used)).join('')}
+ $('#catLs').innerHTML=h}
+$('#catBtn').onclick=openCat;$('#catX').onclick=closeCat;$('#catBd').onclick=closeCat;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#catSheet').classList.contains('hide')){e.preventDefault();closeCat();$('#catBtn').focus()}});
+$('#catQ').addEventListener('input',()=>{$('#catErr').classList.add('hide');renderCatLs()});
+function pickCat(id){$('#f-mod').value=id;usage[id]=(usage[id]||0)+1;LS.set(ukey(),usage);renderQc();LS.set(dkey(),getForm());closeCat()}
+async function addCatNow(){const name=$('#catQ').value.trim().replace(/\s+/g,' '),er=$('#catErr');const bad=addCatErr(name);if(bad){er.textContent=bad;er.classList.remove('hide');return}const id='c-'+Date.now().toString(36);
  const m=await saveCats(c=>{const b2=addCatErr(name);if(b2)return b2;c.custom.push({id,name,short:name.length>16?name.slice(0,15)+'…':name})});
- if(m){er.textContent=m;er.classList.remove('hide');return}log('thêm phân loại',name);$('#f-mod').value=id;usage[id]=(usage[id]||0)+1;LS.set(ukey(),usage);renderFormLists();$('#f-mod').value=id;renderQc();LS.set(dkey(),getForm());$('#addCatIn').value='';$('#addCat').classList.add('hide');er.classList.add('hide');toast('Đã thêm phân loại "'+name+'"')};
-$('#addCatIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#addCatOk').click()}};
+ if(m){er.textContent=m;er.classList.remove('hide');return}log('thêm phân loại',name);renderFormLists();pickCat(id);toast('Đã thêm phân loại "'+name+'"')}
+$('#catQ').onkeydown=e=>{if(e.key!=='Enter')return;e.preventDefault();const first=$('#catLs [data-pick]');const add=$('#catLs [data-add]');const q=catKey($('#catQ').value.trim());const ex=CATS.find(c=>!c[3]&&catKey(c[1])===q);if(ex)pickCat(ex[0]);else if(first&&!add)pickCat(first.dataset.pick);else if(add)addCatNow();else if(first)pickCat(first.dataset.pick)};
+$('#catLs').onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='catRn'){e.preventDefault();$('#catLs [data-cs]').click()}else if(e.key==='Escape'&&catEdit){e.stopPropagation();catEdit=null;renderCatLs()}};
+$('#catLs').onclick=async e=>{const t=e.target.closest('button');if(!t)return;const er=$('#catErr');er.classList.add('hide');
+ if(t.dataset.pick){pickCat(t.dataset.pick);return}
+ if(t.dataset.add){addCatNow();return}
+ if(t.dataset.more){catShowOff=!catShowOff;renderCatLs();return}
+ if(t.dataset.ce){catEdit=t.dataset.ce;renderCatLs();const i=$('#catRn');if(i){i.focus();i.select()}return}
+ if(t.hasAttribute('data-cx')){catEdit=null;renderCatLs();return}
+ if(t.dataset.cs){const id=t.dataset.cs,name=$('#catRn').value.trim().replace(/\s+/g,' ');const cur=CATS.find(c=>c[0]===id);if(cur&&name===cur[1]){catEdit=null;renderCatLs();return}
+  const k=catKey(name),dup=CATS.some(c=>c[0]!==id&&(catKey(c[1])===k||catKey(c[2])===k));const bad=name.length<2?'Tên cần ít nhất 2 ký tự.':name.length>40?'Tên tối đa 40 ký tự.':dup?'Tên này đã có.':'';if(bad){er.textContent=bad;er.classList.remove('hide');return}
+  const m=await saveCats(c=>{c.rename[id]={name,short:name.length>16?name.slice(0,15)+'…':name}});if(m){er.textContent=m;er.classList.remove('hide');return}log('đổi tên phân loại',name);catEdit=null;renderFormLists();toast('Đã đổi tên');return}
+ if(t.dataset.ch){const id=t.dataset.ch;const was=(CATS.find(c=>c[0]===id)||[])[3];const m=await saveCats(c=>{c.hidden=c.hidden.includes(id)?c.hidden.filter(x=>x!==id):c.hidden.concat([id])});if(m){er.textContent=m;er.classList.remove('hide')}else{log('ẩn/hiện phân loại',(CATS.find(c=>c[0]===id)||[])[1]||id);if($('#f-mod').value===id&&!was){$('#f-mod').value='';renderQc()}renderFormLists()}}};
 function stepRow(v){const li=document.createElement('li');li.innerHTML=`<input aria-label="Bước" placeholder="VD: Nói chuyện với Xa phu ở Tương Dương"><button type="button" class="x" aria-label="Xoá bước">×</button>`;li.querySelector('input').value=v||'';$('#f-steps').appendChild(li)}
 function getForm(){const o={};F.forEach(k=>o[k]=$('#f-'+k).value.trim());o.sev=(document.querySelector('[name=sev]:checked')||{}).value||'';o.steps=$$('#f-steps input').map(i=>i.value.trim()).filter(Boolean);return o}
 function setForm(o){renderFormLists();F.forEach(k=>{if(o[k]!=null)$('#f-'+k).value=o[k]});$$('[name=sev]').forEach(r=>r.checked=r.value===o.sev);$('#f-steps').innerHTML='';(o.steps&&o.steps.length?o.steps:['','']).forEach(stepRow);renderQc()}
@@ -1331,18 +1385,6 @@ function renderSettings(){if(!acct)return;const admin=acct.role==='admin';$('#co
  $('#accList').innerHTML=Object.values(accounts).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)).map(a=>`<div class="ar${a.active===false?' off':''}"><div><b>${esc(a.name)}</b><small>ID: ${esc(a.id)} · ${esc(ROLE[a.role]||a.role)}${a.active===false?' · đã khoá':''}</small>${pwFor===a.id?`<div class="ed" style="margin-top:8px"><input id="newPw" placeholder="Mật khẩu mới, ít nhất 6 ký tự" aria-label="Mật khẩu mới"><button class="btn sm pri" type="button" data-pw-save="${esc(a.id)}">Lưu</button><button class="btn sm" type="button" data-pw-cancel>Thôi</button></div>`:''}</div>
   <div class="flow"><button class="btn sm" type="button" data-pw="${esc(a.id)}">Đặt lại mật khẩu</button>${a.id!==acct.id?`<button class="btn sm" type="button" data-lock="${esc(a.id)}">${a.active===false?'Mở khoá':'Khoá'}</button>`:''}</div></div>`).join('');
  $('#logList').innerHTML=logs.length?logs.map(l=>`<li><time>${fmtTime(l.t)}</time><span><b>${esc(l.who)}</b> ${esc(l.act)}${l.ref?' · '+esc(l.ref):''}</span></li>`).join(''):'<li><span class="mut">Chưa có hoạt động.</span></li>'}
-let catEdit=null;
-$('#catDone').onclick=()=>{$('#catMgr').classList.add('hide');catEdit=null};
-function renderCats(){if(!canCats())return;const used={};bugs.forEach(b=>{const k=catId(b.module);used[k]=(used[k]||0)+1});
- $('#catList').innerHTML=CATS.filter(c=>c[0]!=='other').map(c=>`<div class="cr${c[3]?' off':''}">${catEdit===c[0]?`<input id="catRn" value="${esc(c[1])}" maxlength="40" aria-label="Tên phân loại"><button class="btn sm pri" type="button" data-cs="${esc(c[0])}">Lưu</button><button class="btn sm" type="button" data-cx>Thôi</button>`:`<div class="nm">${esc(c[1])}<small>${used[c[0]]||0} lỗi${c[3]?' · đang ẩn':''}</small></div><button class="btn sm" type="button" data-ce="${esc(c[0])}">Sửa tên</button><button class="btn sm" type="button" data-ch="${esc(c[0])}">${c[3]?'Hiện':'Ẩn'}</button>`}</div>`).join('')}
-$('#catList').onclick=async e=>{const t=e.target.closest('button');if(!t)return;
- if(t.dataset.ce){catEdit=t.dataset.ce;renderCats();const i=$('#catRn');if(i){i.focus();i.select()}return}
- if(t.hasAttribute('data-cx')){catEdit=null;renderCats();return}
- const er=$('#catErr');er.classList.add('hide');
- if(t.dataset.cs){const id=t.dataset.cs,name=$('#catRn').value.trim().replace(/\s+/g,' ');const cur=CATS.find(c=>c[0]===id);if(cur&&name===cur[1]){catEdit=null;renderCats();return}
-  const k=catKey(name),dup=CATS.some(c=>c[0]!==id&&(catKey(c[1])===k||catKey(c[2])===k));const bad=name.length<2?'Tên cần ít nhất 2 ký tự.':dup?'Tên này đã có.':'';if(bad){er.textContent=bad;er.classList.remove('hide');return}
-  const m=await saveCats(c=>{c.rename[id]={name,short:name.length>16?name.slice(0,15)+'…':name}});if(m){er.textContent=m;er.classList.remove('hide');return}log('đổi tên phân loại',name);catEdit=null;renderCats();toast('Đã đổi tên');return}
- if(t.dataset.ch){const id=t.dataset.ch;const m=await saveCats(c=>{c.hidden=c.hidden.includes(id)?c.hidden.filter(x=>x!==id):c.hidden.concat([id])});if(m){er.textContent=m;er.classList.remove('hide')}else log('ẩn/hiện phân loại',(CATS.find(c=>c[0]===id)||[])[1]||id)}};
 const ownerOnly='Không lưu được. Hãy kiểm tra mạng rồi thử lại.';
 $('#accForm').onsubmit=async e=>{e.preventDefault();const id=$('#a-id').value.trim().toLowerCase(),name=$('#a-name').value.trim(),role=$('#a-role').value,pw=$('#a-pw').value,st=$('#accState');
  if(!/^[a-z0-9_.-]{2,24}$/.test(id)){st.textContent='ID chỉ gồm chữ thường không dấu, số, dấu chấm hoặc gạch, 2–24 ký tự.';return}
@@ -1367,7 +1409,7 @@ const T_TESTER=[
  {v:'bang-loi',sel:['#list .qs','#list'],t:'Đổi trạng thái ngay trên thẻ',d:'Test lại thấy đạt thì chọn "Đã đóng", còn lỗi thì chọn "Đang sửa". Không cần mở chi tiết.'},
  {v:'bang-loi',sel:NAV('bao-loi'),t:'Báo lỗi mới',d:'Nút này mở form báo lỗi từ bất cứ trang nào.'},
  {v:'bao-loi',sel:['#f-title'],t:'Chỉ 4 ô bắt buộc',d:'Tiêu đề, Phân loại, Mức độ và Kết quả lỗi. Mô tả, kết quả mong muốn, các bước và hình ảnh là tùy chọn. Form tự lưu nháp nếu bạn thoát giữa chừng. Nếu tiêu đề hoặc mô tả giống lỗi đã có, app cảnh báo trùng để bạn bổ sung vào lỗi cũ.'},
- {v:'bao-loi',sel:['#qc'],t:'Chọn nhanh phân loại',d:'Các phân loại bạn hay dùng tự xếp lên đầu, chạm một lần là chọn.'},
+ {v:'bao-loi',sel:['#catBtn'],t:'Tìm và chọn phân loại',d:'Chạm vào ô, gõ để tìm, chạm một dòng là chọn. Phân loại hay dùng tự xếp lên đầu.'},
  {v:'bao-loi',sel:['#drop'],t:'Ảnh, video tự nén',d:'Ảnh và video được nén vừa đủ cho dev xem rồi lưu vào Drive chung của nhóm. Nếu bạn đã kết nối Google Drive chung (Cài đặt → Lưu trữ) thì tệp lên Drive ngay; chưa kết nối thì tệp chờ một máy khác đẩy giúp.'},
  {v:'bang-loi',sel:['[data-st=clarify]'],t:'Khi bị hỏi lại',d:'Lỗi có nhãn đỏ "Cần làm rõ" là người tiếp nhận đang hỏi thêm. Mở lỗi, trả lời ở khung Hỏi đáp, đính kèm thêm ảnh nếu cần rồi bấm "Đã bổ sung thông tin".'},
  {v:'checklist',sel:['#clBugs'],t:'Checklist lỗi đã báo',d:'Mỗi lỗi gửi lên tự vào đây, nhóm theo người báo. Cả nhóm xem được của nhau. Khi lỗi của bạn chuyển sang Chờ test lại, bấm "Test lại: Đạt" hoặc "Còn lỗi" ngay tại đây.'},

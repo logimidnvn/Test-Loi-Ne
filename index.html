@@ -88,7 +88,7 @@ body:not(.locked) #gate{display:none}
    <a href="#cai-dat" data-v="cai-dat">Cài đặt</a>
    <a href="#bao-loi" data-v="bao-loi" class="cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 5v14M5 12h14"/></svg>Báo lỗi</a>
   </nav>
-  <span class="acct"><span>Chào <b id="meName"></b></span><button type="button" id="logout">Đăng xuất</button></span>
+  <span class="acct"><button type="button" class="bell" id="bell" aria-label="Thông báo" aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 17h12l-1.6-2.4V10a4.4 4.4 0 10-8.8 0v4.6z"/><path d="M10 20a2 2 0 004 0"/></svg><span class="bn hide" id="bellN"></span></button><span>Chào <b id="meName"></b></span><button type="button" id="logout">Đăng xuất</button></span>
   <a href="#cai-dat" data-v="cai-dat" class="gear" aria-label="Cài đặt"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></a>
  </div>
 </header>
@@ -131,6 +131,7 @@ body:not(.locked) #gate{display:none}
   <div class="note err hide" id="loginErr" role="alert"></div>
   <button class="btn pri" type="submit" id="loginBtn">Vào làm việc</button>
   <p id="gateState" style="margin:12px 0 0;font-size:13.5px">Đang mở kho dữ liệu…</p>
+  <p id="verTag" style="margin:6px 0 0;font-size:12px;color:#8a817e">Bản web độc lập v2</p>
  </form>
 </section>
 
@@ -344,7 +345,7 @@ details.hs summary{cursor:pointer;font-weight:700;color:var(--mut);font-size:14p
  <div class="fgrid">
  <form class="form" id="form" novalidate>
   <div class="fld"><label for="f-title">Tiêu đề <em>*</em></label><div id="dupBox" class="dupb hide" role="status" aria-live="polite"></div><input id="f-title" maxlength="140" placeholder="VD: Văng game khi vào Tống Kim lúc 21:00"></div>
-  <div class="fld"><label for="f-mod">Phân loại <em>*</em></label><div class="qc" id="qc" role="group" aria-label="Phân loại hay dùng"></div><select id="f-mod"></select></div>
+  <div class="fld"><label for="f-mod">Phân loại <em>*</em></label><div class="qc" id="qc" role="group" aria-label="Phân loại hay dùng"></div><select id="f-mod"></select><div id="addCat" class="addcat hide"><input id="addCatIn" maxlength="40" placeholder="Tên phân loại mới" aria-label="Tên phân loại mới"><button class="btn sm pri" type="button" id="addCatOk">Thêm</button><button class="btn sm" type="button" id="addCatNo">Huỷ</button><div class="note err hide" id="addCatErr" role="alert"></div></div></div>
   <div class="fld"><label>Mức độ <em>*</em></label><div class="sevs" id="f-sev"></div></div>
   <div class="fld"><label for="f-desc">Mô tả chi tiết lỗi <i>(tùy chọn)</i></label><textarea id="f-desc" placeholder="Lỗi xảy ra trong hoàn cảnh nào, bối cảnh, tần suất…"></textarea></div>
   <div class="fld"><label for="f-act">Kết quả lỗi <em>*</em></label><textarea id="f-act" placeholder="Điều đã xảy ra, mã lỗi hiện trên màn hình nếu có" style="min-height:64px"></textarea></div>
@@ -471,7 +472,33 @@ details.sug>summary{min-height:48px;display:flex;align-items:center;gap:8px;curs
 <style>
 .set{max-width:760px;display:flex;flex-direction:column;gap:28px}
 @media(min-width:1100px){.set{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 40px;align-items:start}.set>#adminBox{grid-row:span 2}.set>#logBox{grid-column:1}.set>p{grid-column:1/-1}}
-.set h2{font-size:24px;margin-bottom:8px}
+.set h2{font-size:20px;margin-bottom:10px}
+.sc{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px}
+.cr{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line)}
+.cr:first-child{border-top:0}.cr .nm{flex:1;min-width:0;font-weight:600}.cr .nm small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.cr.off .nm{color:var(--mut);text-decoration:line-through}.cr input{flex:1;min-width:0}
+.addc{border-style:dashed!important}
+.cdt{margin:0 0 12px}.cdt summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.acct .bell{position:relative;width:40px;min-height:40px;padding:0;border:0;display:grid;place-items:center;border-radius:10px;background:transparent}
+.acct .bell[aria-expanded=true]{background:rgba(255,255,255,.18)}
+.bn{position:absolute;top:2px;right:0;min-width:18px;height:18px;border-radius:9px;background:#ffd24a;color:#3a1a00;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 4px;pointer-events:none}
+.np{position:fixed;inset:0;z-index:85;background:rgba(10,6,8,.45);display:flex;align-items:flex-end;justify-content:center}
+.npb{background:var(--bg);width:100%;max-width:520px;max-height:84vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px))}
+.nph{display:flex;align-items:center;gap:8px;margin-bottom:8px}.nph b{flex:1;font-size:20px}
+.npt{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.npt button{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:99px;min-height:36px;padding:2px 12px;font-size:14px;font-weight:600;color:var(--ink)}
+.npt button[aria-selected=true]{background:var(--ind);color:var(--bg);border-color:var(--ind)}
+.npt i{font-style:normal;margin-left:4px;color:var(--s1);font-weight:800}.npt button[aria-selected=true] i{color:#ffd24a}
+.npl{overflow-y:auto;min-height:120px}
+.ni{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:10px 2px;cursor:pointer;color:var(--ink)}
+.ni:first-child{border-top:0}
+.ni .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:16px;background:var(--pan);color:var(--ink)}
+.ni[data-k=q] .ic{background:#fdecc8;color:#7a4b00}.ni[data-k=tn] .ic,.ni[data-k=new] .ic{background:#dbe9fb;color:#12467e}.ni[data-k=done] .ic,.ni[data-k=retest] .ic{background:#dcf0dc;color:#1f5a22}.ni[data-k=rej] .ic{background:#f9dcdc;color:#8a1c1c}.ni[data-k=ans] .ic{background:#e9e0f7;color:#46267f}
+.ni b{display:block;font-size:15px;line-height:1.3}.ni small{display:block;color:var(--mut);font-size:13px;margin-top:2px;overflow-wrap:anywhere}
+.ni .un{width:10px;height:10px;border-radius:50%;background:var(--s1);margin-top:6px}
+.ni.rd b{font-weight:600;color:var(--mut)}
+@media(min-width:761px){.np{align-items:flex-start;justify-content:flex-end;padding:64px 16px 0;background:transparent}.npb{border-radius:16px;max-height:76vh;box-shadow:0 12px 40px rgba(0,0,0,.28);border:1px solid var(--line)}}
+.addcat{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}.addcat input{flex:1;min-width:160px}.addcat .note{flex-basis:100%}
 .acc{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
 .ar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .ar b{font-size:15.5px}.ar small{color:var(--mut);font-size:13px;display:block}
@@ -485,7 +512,19 @@ details.sug>summary{min-height:48px;display:flex;align-items:center;gap:8px;curs
 <section class="view wrap hide" id="v-cai-dat">
  <div class="vhead"><div><h1>Cài đặt</h1><p class="mut" id="setSub"></p></div><button class="btn" type="button" id="tourAgain" style="margin-left:auto">Xem lại hướng dẫn</button></div>
  <div class="set">
-  <div id="adminBox" class="hide">
+  <section class="sc" id="driveSec">
+   <h2>Kết nối và lưu trữ</h2>
+   <div class="note" id="driveInfo">Đang kiểm tra…</div>
+   <div id="adminConn" class="hide">
+    <div class="note" id="connBox" style="margin-top:10px"><b style="display:block;margin-bottom:6px">Mã kết nối Drive</b><span class="mut" id="connState" style="display:block;margin-bottom:8px"></span><div id="connCodeWrap"><input id="connCodeShow" readonly style="width:100%;font-family:ui-monospace,Menlo,monospace;font-size:14px" aria-label="Mã kết nối Drive"><small class="mut" style="display:block;margin:4px 0 8px">Gửi mã này cho người cần dùng app trên máy mới. Chỉ gửi cho người trong nhóm.</small></div><button class="btn sm" type="button" id="connCopy">Sao chép mã</button></div>
+    <p style="margin:12px 0 4px" id="folderLine"></p>
+    <p style="margin:0 0 10px" id="pendLine"></p>
+    <div class="fld hide" id="folderFld"><label for="s-folder">ID thư mục Drive chung</label><input id="s-folder"><small>Phần sau /folders/ trong link thư mục.</small></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap" id="driveBtns"><button class="btn pri" id="syncNow" type="button">Đồng bộ lên Drive ngay</button><button class="btn" id="driveTest" type="button">Kiểm tra kết nối Drive</button><button class="btn" id="folderSave" type="button">Lưu thư mục</button></div>
+   </div>
+   <p class="mut hide" id="connOnly" style="font-size:14px;margin:10px 0 0">Chỉ quản trị viên cấu hình được kết nối và thư mục.</p>
+  </section>
+  <section class="sc hide" id="adminBox">
    <h2>Tài khoản làm việc</h2>
    <div class="acc" id="accList"></div>
    <form id="accForm" class="note" novalidate>
@@ -498,32 +537,38 @@ details.sug>summary{min-height:48px;display:flex;align-items:center;gap:8px;curs
     </div>
     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn pri" type="submit">Tạo tài khoản</button><span class="mut" id="accState" aria-live="polite"></span></div>
    </form>
-  </div>
-  <div id="driveSec">
-   <h2>Lưu trữ Google Drive chung</h2>
-   <div class="note" id="connBox"><b style="display:block;margin-bottom:6px">Mã kết nối Drive của máy này</b><span class="mut" id="connState" style="display:block;margin-bottom:8px"></span><div id="connCodeWrap" class="hide"><input id="connCodeShow" readonly style="width:100%;font-family:ui-monospace,Menlo,monospace;font-size:14px" aria-label="Mã kết nối Drive"><small class="mut" style="display:block;margin:4px 0 8px">Gửi mã này cho người cần dùng app trên máy mới. Mã chỉ cho người trong nhóm biết.</small></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" type="button" id="connCopy">Sao chép mã</button><button class="btn sm" type="button" id="connOff" style="color:var(--s1)">Ngắt kết nối máy này</button></div></div>
-   <div class="note" id="driveInfo">Đang kiểm tra…</div>
-   <p style="margin:10px 0" id="folderLine"></p>
-   <p style="margin:0 0 10px" id="pendLine"></p>
-   <div class="fld hide" id="folderFld"><label for="s-folder">ID thư mục Drive chung</label><input id="s-folder"><small>Phần sau /folders/ trong link thư mục.</small></div>
-   <div style="display:flex;gap:8px;flex-wrap:wrap" class="hide" id="driveBtns"><button class="btn pri" id="syncNow" type="button">Đồng bộ lên Drive ngay</button><button class="btn" id="driveTest" type="button">Kiểm tra kết nối Drive</button><button class="btn" id="folderSave" type="button">Lưu thư mục</button></div>
-  </div>
-  <div>
-   <h2>Mức nén</h2>
+  </section>
+  <section class="sc hide" id="catBox">
+   <h2>Phân loại báo lỗi</h2>
+   <p class="mut" style="font-size:14px;margin:0 0 10px">Đổi tên hoặc ẩn phân loại không làm mất lỗi đã báo. Phân loại bị ẩn không còn hiện trong form báo lỗi.</p>
+   <details class="cdt" id="catDet"><summary id="catSum">Danh sách phân loại</summary><div class="acc" id="catList"></div></details>
+   <div class="ed" style="display:flex;gap:8px;flex-wrap:wrap"><input id="catNew" maxlength="40" placeholder="Tên phân loại mới" aria-label="Tên phân loại mới" style="flex:1;min-width:180px"><button class="btn pri" type="button" id="catAdd">Thêm phân loại</button></div>
+   <div class="note err hide" id="catErr" role="alert" style="margin-top:8px"></div>
+  </section>
+  <section class="sc" id="mySec">
+   <h2>Cá nhân, trên máy này</h2>
    <div class="row">
     <div class="fld"><label for="s-img">Ảnh: cạnh dài tối đa</label><select id="s-img"><option value="1280">1280 px (nhẹ nhất)</option><option value="1920">1920 px (đề xuất, đọc rõ chữ)</option><option value="2560">2560 px (nét nhất)</option></select></div>
     <div class="fld"><label for="s-vid">Video: độ phân giải tối đa</label><select id="s-vid"><option value="854">480p (nhẹ nhất)</option><option value="1280">720p (đề xuất)</option><option value="1920">1080p (nét nhất)</option></select></div>
    </div>
-   <p class="mut" style="font-size:14px;margin:0">Video được nén ngay khi chọn, mất khoảng bằng độ dài video. Sau khi lên Drive, bản tạm trên máy được xoá ngay.</p>
-  </div>
-  <div id="logBox" class="hide">
+   <p class="mut" style="font-size:14px;margin:0 0 12px">Video được nén ngay khi chọn, mất khoảng bằng độ dài video.</p>
+   <button class="btn sm" type="button" id="connOff" style="color:var(--s1)">Ngắt kết nối máy này</button>
+  </section>
+  <section class="sc hide" id="logBox">
    <h2>Nhật ký làm việc</h2>
    <ul class="log" id="logList"></ul>
-  </div>
+  </section>
  </div>
 </section>
 </main>
 <div class="toast hide" id="toast" role="status"></div>
+<div id="np" class="np hide" role="dialog" aria-modal="true" aria-label="Thông báo">
+ <div class="npb">
+  <div class="nph"><b>Thông báo</b><button type="button" id="npAll" class="btn sm">Đọc hết</button><button type="button" id="npX" class="btn sm" aria-label="Đóng">Đóng</button></div>
+  <div class="npt" id="npTabs" role="tablist"></div>
+  <div class="npl" id="npList"></div>
+ </div>
+</div>
 <div id="outbox" class="hide" role="status" aria-live="polite"></div>
 <style>
 #outbox{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:35;background:var(--ind);color:var(--bg);font-size:14px;font-weight:600;padding:8px 14px;border-radius:99px;max-width:calc(100vw - 24px);text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.2)}
@@ -561,6 +606,10 @@ details.sug>summary{min-height:48px;display:flex;align-items:center;gap:8px;curs
 </style>
 <div id="tour" class="hide" role="dialog" aria-modal="true" aria-labelledby="tourT"><div class="spot"></div><div class="tcard bot"><div class="dots" id="tourDots"></div><div class="tn" id="tourN"></div><h3 id="tourT"></h3><p id="tourD"></p><div class="tb"><button class="btn sm" type="button" id="tourSkip">Bỏ qua</button><button class="btn sm" type="button" id="tourPrev">← Trước</button><button class="btn sm pri" type="button" id="tourNext">Tiếp →</button></div></div></div>
 
+<script>
+window.addEventListener('error',function(e){try{var g=document.getElementById('gateState');if(g)g.textContent='Lỗi: '+(e.message||'không rõ')+' (dòng '+(e.lineno||'?')+')'}catch(x){}});
+window.addEventListener('unhandledrejection',function(e){try{var g=document.getElementById('gateState');if(g)g.textContent='Lỗi: '+(e.reason&&e.reason.message||e.reason||'không rõ')}catch(x){}});
+</script>
 <script>
 /* Lớp kết nối: nói chuyện với máy chủ Apps Script (Sheet + Drive của tài khoản chung). */
 (function(){
@@ -658,7 +707,10 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const LS={get(k,d){try{const v=localStorage.getItem('tln.'+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('tln.'+k,JSON.stringify(v))}catch{}}};
 
 /* ---------- DANH MỤC ---------- */
-const CATS=[['login','Đăng nhập & máy chủ','Đăng nhập'],['char','Nhân vật & môn phái','Nhân vật'],['combat','Chiến đấu, Auto & PK','Chiến đấu & PK'],['item','Vật phẩm, trang bị & cường hóa','Trang bị'],['trade','Giao dịch, bày bán & Kỳ Trân Các','Giao dịch'],['quest','Nhiệm vụ & hoạt động hằng ngày','Nhiệm vụ'],['event','Chiến trường & săn boss','Chiến trường'],['guild','Bang hội & xã hội','Bang hội'],['map','Bản đồ, giao diện & âm thanh','Giao diện'],['pay','Nạp thẻ & thanh toán','Nạp thẻ'],['perf','Hiệu năng & kết nối','Kết nối'],['other','Khác','Khác']];
+const DEF_CATS=[['login','Đăng nhập & máy chủ','Đăng nhập'],['char','Nhân vật & môn phái','Nhân vật'],['combat','Chiến đấu, Auto & PK','Chiến đấu & PK'],['item','Vật phẩm, trang bị & cường hóa','Trang bị'],['trade','Giao dịch, bày bán & Kỳ Trân Các','Giao dịch'],['quest','Nhiệm vụ & hoạt động hằng ngày','Nhiệm vụ'],['event','Chiến trường & săn boss','Chiến trường'],['guild','Bang hội & xã hội','Bang hội'],['map','Bản đồ, giao diện & âm thanh','Giao diện'],['pay','Nạp thẻ & thanh toán','Nạp thẻ'],['perf','Hiệu năng & kết nối','Kết nối'],['other','Khác','Khác']];
+const CATS=[];let catCfg={};
+function applyCats(c){catCfg=c||{};const hid=new Set(catCfg.hidden||[]),rn=catCfg.rename||{};CATS.length=0;DEF_CATS.filter(d=>d[0]!=='other').forEach(d=>{const r=rn[d[0]];CATS.push([d[0],r&&r.name||d[1],r&&r.short||d[2],hid.has(d[0])])});(catCfg.custom||[]).forEach(x=>{const r=rn[x.id];CATS.push([x.id,r&&r.name||x.name,r&&r.short||x.short||x.name,hid.has(x.id)])});const o=DEF_CATS.find(d=>d[0]==='other');if(o)CATS.push([o[0],o[1],o[2],false])}
+applyCats({});
 const catId=id=>id==='ui'?'map':CATS.some(c=>c[0]===id)?id:'other';
 const modN=id=>CATS.find(c=>c[0]===catId(id))[1];
 const SEV=[['s1','Nghiêm trọng'],['s2','Cao'],['s3','Trung bình'],['s4','Thấp']];
@@ -692,7 +744,8 @@ const TTL=2*3600e3;let known=LS.get('known',[]);
 const live=()=>session&&Date.now()-(session.last||session.t||0)<TTL;
 const cfg=Object.assign({img:'1920',vid:'1280',role:''},LS.get('cfg',{}));
 const saveCfg=()=>LS.set('cfg',cfg);
-const usage=LS.get('usage',{});
+let usage={};const dkey=()=>'draft.'+(acct?acct.id:'_'),ukey=()=>'usage.'+(acct?acct.id:'_');
+try{localStorage.removeItem('tln.draft');localStorage.removeItem('tln.usage')}catch{}
 let shut=new Set(LS.get('shut',[])),clShut=new Set(LS.get('clShut',[]));
 let drive={state:'checking',fileArgs:false};
 
@@ -711,8 +764,12 @@ const isClarify=b=>triOf(b)==='clarify';
 const isSupplied=b=>b.waiting==='handler';
 const people=()=>Object.values(accounts).filter(a=>a.active!==false);
 const okThumb=s=>typeof s==='string'&&/^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(s)&&s.length<20000;
+const catKey=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const canCats=()=>!!acct&&(acct.role==='admin'||acct.role==='tester');
+async function saveCats(mut,ok){try{const ref=db.doc('config/cats'),sn=await ref.get(),cur=sn.exists?sn.data():{};const nx=JSON.parse(JSON.stringify(cur));nx.custom=nx.custom||[];nx.rename=nx.rename||{};nx.hidden=nx.hidden||[];const msg=mut(nx);if(msg)return msg;await ref.set(nx);applyCats(nx);renderFormLists();renderCur();if(view==='cai-dat')renderSettings();return ''}catch{return 'Chưa lưu được, kiểm tra mạng rồi thử lại.'}}
+function addCatErr(name){const k=catKey(name);if(name.length<2)return 'Tên phân loại cần ít nhất 2 ký tự.';if(name.length>40)return 'Tên phân loại tối đa 40 ký tự.';if(CATS.some(c=>catKey(c[1])===k||catKey(c[2])===k))return 'Phân loại này đã có.';return ''}
 function sortedCats(){return CATS.map((c,i)=>[c,i]).sort((a,b)=>(a[0][0]==='other')-(b[0][0]==='other')||(usage[b[0][0]]||0)-(usage[a[0][0]]||0)||a[1]-b[1]).map(x=>x[0])}
-function quickCats(){const u=sortedCats().filter(c=>usage[c[0]]);const def=['combat','quest','map','item'].map(id=>CATS.find(c=>c[0]===id));return u.concat(def.filter(d=>!u.includes(d))).slice(0,4)}
+function quickCats(){const u=sortedCats().filter(c=>usage[c[0]]&&!c[3]);const def=['combat','quest','map','item'].map(id=>CATS.find(c=>c[0]===id)).filter(c=>c&&!c[3]);return u.concat(def.filter(d=>!u.includes(d))).slice(0,4)}
 function opts(el,list,ph,val){el.innerHTML=(ph!=null?`<option value="">${esc(ph)}</option>`:'')+list.map(o=>Array.isArray(o)?`<option value="${esc(o[0])}">${esc(o[1])}</option>`:`<option value="${esc(o)}">${esc(o)}</option>`).join('');if(val!=null)el.value=val}
 const clean=v=>String(v||'').replace(/[\\/:*?"<>|#%\n\r\t]+/g,' ').replace(/\s+/g,' ').trim().slice(0,80)||'Loi';
 const fileName=(title,who,n,ext,extra)=>`${clean(title)}_${clean(who)}${extra?' '+extra:''}${n>1?` (${n})`:''}.${ext}`;
@@ -729,10 +786,10 @@ async function mkAccount(id,name,role,pw){const salt=hex(crypto.getRandomValues(
 function applySession(){
  const a=session&&accounts[session.id],was=acct&&acct.id;
  if(a&&a.active!==false&&a.hash&&a.hash.slice(0,12)===session.sig&&live()){acct=a;document.body.classList.remove('locked');$('#meName').textContent=a.name;$('#formWho').textContent=a.name;if(was!==a.id)onLogin()}
- else{if(session&&!live())expired=true;acct=null;document.body.classList.add('locked');if(session&&(accLoaded||!live())){session=null;LS.set('session',null)}renderQuick()}
+ else{if(session&&!live())expired=true;if(acct){blankForm();openNp(false)}acct=null;usage={};document.body.classList.add('locked');if(session&&(accLoaded||!live())){session=null;LS.set('session',null)}renderQuick()}
  renderCur()}
-function onLogin(){expired=false;renderDriveUI();if(mcpDone)checkDrive();if(isAdmin())pruneLogs();maybeTour()}
-function pruneLogs(){if(!db)return;try{const un=db.collection('logs').where('t','<',Date.now()-30*864e5).limit(200).onSnapshot(s=>{try{un()}catch{}s.docs.forEach(d=>db.doc('logs/'+d.id).delete().catch(()=>{}))},()=>{})}catch{}}
+function onLogin(){loadMine();renderBell();expired=false;renderDriveUI();if(mcpDone)checkDrive();if(isAdmin())pruneLogs();maybeTour()}
+function pruneLogs(){if(!db)return;try{const un2=db.collection('notifs').where('t','<',Date.now()-30*864e5).limit(200).onSnapshot(s=>{try{un2()}catch{}s.docs.forEach(d=>db.doc('notifs/'+d.id).delete().catch(()=>{}))},()=>{})}catch{}try{const un=db.collection('logs').where('t','<',Date.now()-30*864e5).limit(200).onSnapshot(s=>{try{un()}catch{}s.docs.forEach(d=>db.doc('logs/'+d.id).delete().catch(()=>{}))},()=>{})}catch{}}
 function remember(a){known=known.filter(k=>k.id!==a.id);known.unshift({id:a.id,name:a.name,sig:a.hash.slice(0,12)});known=known.slice(0,4);LS.set('known',known)}
 function startSession(a){session={id:a.id,sig:a.hash.slice(0,12),t:Date.now(),last:Date.now()};LS.set('session',session);applySession();log('đăng nhập');if(!location.hash)location.hash='bang-loi'}
 function renderQuick(){
@@ -931,9 +988,41 @@ async function sendQa(b,act,btn){const text=$('#qaText').value.trim(),ready=qaMe
   if(wait){f.waiting='tester';f.triage=Object.assign({},cur.triage||{},{state:'clarify',by:meN(),at:now})}
   if(act==='sup'){f.waiting='handler';f.triage=Object.assign({},cur.triage||{},{state:'pending'})}
   return f},h);log(h,b.code);toast(act==='sup'?'Đã báo bên tiếp nhận kiểm tra lại':'Đã gửi')}
+/* ---------- THÔNG BÁO ---------- */
+let notifs=[],npTab='all',npOpen=false;
+const NK={q:['Câu hỏi','?'],tn:['Đã tiếp nhận','→'],done:['Đã xử lý','✓'],rej:['Từ chối','×'],new:['Lỗi mới','+'],ans:['Tester trả lời','↩'],retest:['Kết quả test lại','⟲']};
+const NTABS={tester:['q','tn','done','rej'],handler:['new','ans','retest'],admin:['q','new','ans','tn','done','retest','rej']};
+const handlerIds=()=>people().filter(a=>a.role==='handler').map(a=>a.id);
+const repId=b=>b.reporterId||(people().find(a=>a.name===b.reporterName)||{}).id;
+function toIds(direct){const ids=new Set(direct.filter(Boolean));people().filter(a=>a.role==='admin').forEach(a=>ids.add(a.id));if(acct)ids.delete(acct.id);return [...ids]}
+function pushN(b,id,kind,text,direct){if(!db||!acct)return;const t=Date.now();toIds(direct).forEach(u=>{db.doc('notifs/n-'+t.toString(36)+Math.random().toString(36).slice(2,6)+'-'+u).set({to:u,kind,bug:id,code:b.code||'',title:b.title||'',text:text||'',by:meN(),t,read:false}).catch(()=>{})})}
+function emitNotifs(id,before,f){try{if(!acct)return;const b=Object.assign({},before,f),rep=repId(b),H=handlerIds(),ev=[],has=k=>ev.some(e=>e[0]===k);
+ const q0=(before.qa||[]).length,q1=(f.qa||before.qa||[]).length,last=q1>q0?f.qa[q1-1]:null,s0=(before.triage||{}).state,s1=f.triage?f.triage.state:s0,mine=acct.id===rep;
+ if(last){if(last.kind==='question')ev.push(['q','Hỏi: '+(last.text||'').slice(0,120),[rep]]);else ev.push(['ans',(last.kind==='supplied'?'Đã bổ sung thông tin':'Đã trả lời')+(last.text?': '+last.text.slice(0,100):''),H])}
+ if(f.triage&&s1!==s0){if(s1==='accepted')ev.push(['tn','Đã tiếp nhận'+(f.triage.handler?', giao cho '+f.triage.handler:''),[rep]]);else if(s1==='rejected')ev.push(['rej','Từ chối'+(f.triage.reason?': '+f.triage.reason:''),[rep]]);else if(s1==='clarify'&&!has('q'))ev.push(['q','Cần làm rõ thêm',[rep]])}
+ if(f.status&&f.status!==before.status){const to=f.status;
+  if(to==='fixing'){if(before.status==='retest'&&mine)ev.push(['retest','Test lại: còn lỗi',H]);else if(!has('tn'))ev.push(['tn','Đang sửa',[rep]])}
+  else if(to==='retest')ev.push(['done','Đã sửa xong, nhờ bạn test lại',[rep]]);
+  else if(to==='closed'){if(before.status==='retest'&&mine)ev.push(['retest','Test lại: đạt, đã đóng lỗi',H]);else ev.push(['done','Đã đóng lỗi',[rep]])}
+  else if(to==='rejected'&&!has('rej'))ev.push(['rej','Không phải lỗi',[rep]])}
+ ev.forEach(e=>pushN(b,id,e[0],e[1],e[2]))}catch(x){}}
+const myN=()=>notifs.filter(n=>acct&&n.to===acct.id).sort((a,b)=>b.t-a.t);
+function npTabs(){return NTABS[acct.role]||NTABS.tester}
+function renderBell(){if(!acct){$('#bellN').classList.add('hide');return}const u=myN().filter(n=>!n.read).length;const el=$('#bellN');el.textContent=u>99?'99+':u;el.classList.toggle('hide',!u);$('#bell').setAttribute('aria-label',u?`Thông báo, ${u} chưa đọc`:'Thông báo');if(npOpen)renderNp()}
+function renderNp(){const all=myN(),tabs=[['all','Tất cả']].concat(npTabs().map(k=>[k,NK[k][0]]));if(!tabs.some(t=>t[0]===npTab))npTab='all';
+ $('#npTabs').innerHTML=tabs.map(t=>{const u=all.filter(n=>!n.read&&(t[0]==='all'||n.kind===t[0])).length;return `<button type="button" role="tab" data-nt="${t[0]}" aria-selected="${npTab===t[0]}">${esc(t[1])}${u?`<i>${u}</i>`:''}</button>`}).join('');
+ const L=all.filter(n=>npTab==='all'||n.kind===npTab).slice(0,80);
+ $('#npList').innerHTML=L.length?L.map(n=>`<button type="button" class="ni${n.read?' rd':''}" data-k="${esc(n.kind)}" data-n="${esc(n.id)}" data-bug="${esc(n.bug)}"><span class="ic" aria-hidden="true">${esc((NK[n.kind]||['','•'])[1])}</span><span><b>${esc((NK[n.kind]||[n.kind])[0])} · ${esc(n.code)}</b><small>${esc(n.title)}${n.text?' · '+esc(n.text):''}</small><small>${esc(n.by||'')} · ${fmtTime(n.t)}</small></span>${n.read?'':'<span class="un" aria-label="Chưa đọc"></span>'}</button>`).join(''):'<p class="mut" style="margin:18px 4px">Chưa có thông báo nào ở mục này.</p>'}
+function openNp(o){npOpen=o;$('#np').classList.toggle('hide',!o);$('#bell').setAttribute('aria-expanded',o);if(o)renderNp()}
+$('#bell').onclick=()=>openNp(!npOpen);$('#npX').onclick=()=>openNp(false);
+$('#np').onclick=e=>{if(e.target===$('#np'))openNp(false)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&npOpen)openNp(false)});
+$('#npTabs').onclick=e=>{const b=e.target.closest('[data-nt]');if(b){npTab=b.dataset.nt;renderNp()}};
+$('#npAll').onclick=()=>{myN().filter(n=>!n.read&&(npTab==='all'||n.kind===npTab)).forEach(n=>{n.read=true;db.doc('notifs/'+n.id).update({read:true}).catch(()=>{})});renderBell()};
+$('#npList').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=notifs.find(x=>x.id===b.dataset.n);if(n&&!n.read){n.read=true;db.doc('notifs/'+n.id).update({read:true}).catch(()=>{})}openNp(false);renderBell();sel=b.dataset.bug;if(location.hash!=='#bang-loi')location.hash='bang-loi';setTimeout(()=>{renderCur();$('#detail').classList.add('open');$('#detail').scrollTop=0},30)};
 async function patch(id,build,text){
  try{const ref=db.doc('bugs/'+id),snap=await ref.get();if(!snap.exists){toast('Lỗi này đã bị xoá');return}
-  const cur=snap.data(),f=build(cur)||{};if(text!=null){f.history=(cur.history||[]).concat([{t:Date.now(),byName:meN(),text}]);f.updatedAt=Date.now()}await ref.update(f)}
+  const cur=snap.data(),f=build(cur)||{};if(text!=null){f.history=(cur.history||[]).concat([{t:Date.now(),byName:meN(),text}]);f.updatedAt=Date.now()}await ref.update(f);emitNotifs(id,cur,f)}
  catch(err){toast('Không lưu được: '+(err&&err.message||'lỗi kho dữ liệu'))}}
 function bugText(b){return [`[${b.code}] ${b.title}`,`Phân loại: ${modN(b.module)} · Mức độ: ${sevN(b.severity)} · Trạng thái: ${stN(b.status)} · Người báo: ${reporterOf(b)}`,'',...(b.desc?['Mô tả: '+b.desc,'']:[]),'Kết quả lỗi: '+(b.actual||''),'Kết quả mong muốn: '+(b.expected||'-'),...((b.steps||[]).length?['','Các bước:',...b.steps.map((s,i)=>`${i+1}. ${s}`)]:[]),...((b.qa||[]).length?['','Hỏi đáp:',...b.qa.map(q=>`- ${q.byName||''}: ${q.text||'(tệp đính kèm)'}`)]:[]),...((b.media||[]).length?['','Tệp:',...b.media.map(m=>`- ${m.name} (${fmtSize(m.size||0)}): ${m.drive&&m.drive.url||'chưa lên Drive'}`)]:[])].join('\n')}
 
@@ -1091,14 +1180,21 @@ const F=['title','mod','desc','act','exp'];
 function renderMyRecent(){const el=$('#myRecent');if(!el||!acct)return;const L=bugs.filter(b=>b.reporterName===acct.name).sort((a,b)=>b.createdAt-a.createdAt).slice(0,6);
  el.innerHTML=L.length?L.map(b=>`<button type="button" class="mr" data-sv="${esc(b.severity)}" data-go="${esc(b.id)}"><b>${esc(b.title)}</b><span>${esc(b.code)} · ${esc(stN(b.status))}</span></button>`).join(''):'<p class="mut" style="margin:0;font-size:14px">Bạn chưa báo lỗi nào.</p>'}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){sel=g.dataset.go;location.hash='bang-loi'}});
-function renderFormLists(){renderMyRecent();const m=$('#f-mod').value;opts($('#f-mod'),sortedCats().map(c=>[c[0],c[1]]),'Hoặc chọn trong danh sách',m);renderQc()}
-function renderQc(){const cur=$('#f-mod').value;$('#qc').innerHTML=quickCats().map(c=>`<button type="button" data-c="${c[0]}" aria-pressed="${cur===c[0]}">${esc(c[2])}</button>`).join('')}
-$('#qc').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;$('#f-mod').value=b.dataset.c;renderQc();LS.set('draft',getForm())};
+function renderFormLists(){renderMyRecent();const m=$('#f-mod').value;opts($('#f-mod'),sortedCats().filter(c=>!c[3]||c[0]===m).map(c=>[c[0],c[1]]),'Hoặc chọn trong danh sách',m);renderQc()}
+function renderQc(){const cur=$('#f-mod').value;$('#qc').innerHTML=quickCats().map(c=>`<button type="button" data-c="${c[0]}" aria-pressed="${cur===c[0]}">${esc(c[2])}</button>`).join('')+(canCats()?'<button type="button" data-addcat="1" class="addc">+ Thêm</button>':'')}
+$('#qc').onclick=e=>{if(e.target.closest('[data-addcat]')){$('#addCat').classList.toggle('hide');if(!$('#addCat').classList.contains('hide'))$('#addCatIn').focus();return}const b=e.target.closest('[data-c]');if(!b)return;$('#f-mod').value=b.dataset.c;renderQc();LS.set(dkey(),getForm())};
 $('#f-mod').addEventListener('change',renderQc);
+$('#addCatNo').onclick=()=>{$('#addCat').classList.add('hide');$('#addCatErr').classList.add('hide')};
+$('#addCatOk').onclick=async()=>{const name=$('#addCatIn').value.trim().replace(/\s+/g,' '),er=$('#addCatErr');const bad=addCatErr(name);if(bad){er.textContent=bad;er.classList.remove('hide');return}const id='c-'+Date.now().toString(36);
+ const m=await saveCats(c=>{const b2=addCatErr(name);if(b2)return b2;c.custom.push({id,name,short:name.length>16?name.slice(0,15)+'…':name})});
+ if(m){er.textContent=m;er.classList.remove('hide');return}log('thêm phân loại',name);$('#f-mod').value=id;usage[id]=(usage[id]||0)+1;LS.set(ukey(),usage);renderFormLists();$('#f-mod').value=id;renderQc();LS.set(dkey(),getForm());$('#addCatIn').value='';$('#addCat').classList.add('hide');er.classList.add('hide');toast('Đã thêm phân loại "'+name+'"')};
+$('#addCatIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#addCatOk').click()}};
 function stepRow(v){const li=document.createElement('li');li.innerHTML=`<input aria-label="Bước" placeholder="VD: Nói chuyện với Xa phu ở Tương Dương"><button type="button" class="x" aria-label="Xoá bước">×</button>`;li.querySelector('input').value=v||'';$('#f-steps').appendChild(li)}
 function getForm(){const o={};F.forEach(k=>o[k]=$('#f-'+k).value.trim());o.sev=(document.querySelector('[name=sev]:checked')||{}).value||'';o.steps=$$('#f-steps input').map(i=>i.value.trim()).filter(Boolean);return o}
 function setForm(o){renderFormLists();F.forEach(k=>{if(o[k]!=null)$('#f-'+k).value=o[k]});$$('[name=sev]').forEach(r=>r.checked=r.value===o.sev);$('#f-steps').innerHTML='';(o.steps&&o.steps.length?o.steps:['','']).forEach(stepRow);renderQc()}
-function resetForm(){setForm({title:'',mod:'',desc:'',act:'',exp:'',sev:'',steps:[]});releaseMedia(media);media=[];renderMedia();LS.set('draft',null);$('#formErr').classList.add('hide');formCheck=null}
+function blankForm(){setForm({title:'',mod:'',desc:'',act:'',exp:'',sev:'',steps:[]});releaseMedia(media);media=[];renderMedia();$('#formErr').classList.add('hide');formCheck=null;if($('#dupBox'))$('#dupBox').classList.add('hide')}
+function loadMine(){usage=LS.get(ukey(),{});const d=LS.get(dkey(),null);blankForm();if(d&&d.title!==undefined)setForm(d)}
+function resetForm(){setForm({title:'',mod:'',desc:'',act:'',exp:'',sev:'',steps:[]});releaseMedia(media);media=[];renderMedia();LS.set(dkey(),null);$('#formErr').classList.add('hide');formCheck=null}
 const normT=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'d').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const STOPW=new Set(['khi','va','la','cua','bi','thi','co','khong','duoc','trong','o','tai','vao','ra','len','cho','voi','mot','cac','nhung','da','dang','se','loi','game','sau','luc','nay','do','van','con','thanh']);
 const tokS=t=>new Set(normT(t).split(' ').filter(w=>w.length>1&&!STOPW.has(w)));
@@ -1110,9 +1206,9 @@ let dupAck=false,dupT;
 function renderDups(){const D=findDups(getForm()),el=$('#dupBox');el.classList.toggle('hide',!D.length);
  el.innerHTML=D.length?`<b>Có thể trùng với lỗi đã báo</b><span class="mut" style="display:block;font-size:13.5px;margin:2px 0 8px">Nếu đúng là cùng lỗi, mở lỗi đó và bổ sung ở khung Hỏi đáp thay vì gửi mới.</span>${D.map(([b,sc])=>`<button type="button" class="mr" data-sv="${esc(b.severity)}" data-go="${esc(b.id)}"><b>${esc(b.title)}</b><span>${esc(b.code)} · ${esc(reporterOf(b))} · ${esc(stN(b.status))} · giống ${Math.round(sc*100)}%</span></button>`).join('')}`:'';return D}
 $('#form').addEventListener('input',e=>{if(['f-title','f-desc','f-act'].includes(e.target.id)){dupAck=false;clearTimeout(dupT);dupT=setTimeout(renderDups,300)}});
-$('#form').oninput=()=>LS.set('draft',getForm());$('#form').onchange=()=>LS.set('draft',getForm());
+$('#form').oninput=()=>LS.set(dkey(),getForm());$('#form').onchange=()=>LS.set(dkey(),getForm());
 $('#addStep').onclick=()=>{stepRow('');$$('#f-steps input').pop().focus()};
-$('#f-steps').onclick=e=>{if(e.target.closest('.x')){e.target.closest('li').remove();if(!$$('#f-steps li').length)stepRow('');LS.set('draft',getForm())}};
+$('#f-steps').onclick=e=>{if(e.target.closest('.x')){e.target.closest('li').remove();if(!$$('#f-steps li').length)stepRow('');LS.set(dkey(),getForm())}};
 $('#f-steps').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();stepRow('');$$('#f-steps input').pop().focus()}};
 $('#clearForm').onclick=resetForm;
 const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
@@ -1131,8 +1227,8 @@ $('#form').onsubmit=async e=>{e.preventDefault();if(busy)return;const o=getForm(
   const keep=media.filter(m=>m.state!=='err');let k=0;
   keep.forEach(m=>{k++;m.mname=fileName(o.title,acct.name,k,(m.ext||(m.file&&m.file.name.split('.').pop())||(m.kind==='video'?'mp4':'jpg')).toLowerCase());m.bugId=id;m.code=code;b.media.push({mid:m.id,kind:m.kind,name:m.mname,state:'processing',by:acct.name,t:now,orig:m.file?m.file.size:0,thumb:m.thumb||undefined})});
   b.media=JSON.parse(JSON.stringify(b.media));
-  await db.doc('bugs/'+id).set(b);log('báo lỗi',code);
-  usage[o.mod]=(usage[o.mod]||0)+1;LS.set('usage',usage);
+  await db.doc('bugs/'+id).set(b);log('báo lỗi',code);pushN(b,id,'new',acct.name+' báo lỗi mới'+((b.dupOf||[]).length?' (có thể trùng lỗi đã có)':''),handlerIds());
+  usage[o.mod]=(usage[o.mod]||0)+1;LS.set(ukey(),usage);
   if(formCheck)await setCheck(formCheck,'fail',id);
   outbox.push(...keep);media=[];dupAck=false;resetForm();renderDups();sel=id;S.textContent='';location.hash='bang-loi';renderOutbox();
   toast(keep.length?`Đã gửi lỗi ${code}. ${keep.length} tệp đang xử lý, sẽ tự gắn vào lỗi.`:'Đã gửi lỗi '+code);
@@ -1225,9 +1321,9 @@ $('#csvDrive').onclick=async e=>{const st=$('#expState');e.target.disabled=true;
 $('#syncNow').onclick=async e=>{e.target.disabled=true;const n=await syncAll(true);e.target.disabled=false;toast(syncErr||(n?`Đã chuyển ${n} mục lên Drive chung`:'Không có gì cần chuyển'))};
 $('#driveTest').onclick=async()=>{setDrive('checking');await checkDrive();toast(drive.state==='ok'?'Google Drive sẵn sàng':drive.state==='ask'?'Sẽ xin phép ở lần tải lên đầu':'Chưa nối được Drive')};
 let pwFor=null;
-function renderSettings(){if(!acct)return;const admin=acct.role==='admin';$('#connCodeWrap').classList.toggle('hide',!admin);$('#connCodeShow').value=admin?window.TLN_CONN.code():'';$('#connState').textContent=({ok:'Đang kết nối tốt.',off:'Mất kết nối, đang thử lại.',noconn:'Chưa có mã.',wait:'Đang kết nối…'})[window.TLN_CONN.state()]||'';
+function renderSettings(){if(!acct)return;const admin=acct.role==='admin';$('#connCodeShow').value=admin?window.TLN_CONN.code():'';$('#connState').textContent=({ok:'Đang kết nối tốt.',off:'Mất kết nối, đang thử lại.',noconn:'Chưa có mã.',wait:'Đang kết nối…'})[window.TLN_CONN.state()]||'';
  $('#setSub').textContent=`Bạn đăng nhập là ${acct.name} (${ROLE[acct.role]||acct.role}).`;
- $('#adminBox').classList.toggle('hide',!admin);$('#logBox').classList.toggle('hide',!admin);$('#folderFld').classList.toggle('hide',!admin);$('#driveBtns').classList.remove('hide');$('#folderSave').classList.toggle('hide',!admin);$('#syncNow').classList.toggle('hide',!(drive.state==='ok'||drive.state==='ask'));renderDriveUI();
+ $('#adminBox').classList.toggle('hide',!admin);$('#logBox').classList.toggle('hide',!admin);$('#adminConn').classList.toggle('hide',!admin);$('#connOnly').classList.toggle('hide',admin);$('#catBox').classList.toggle('hide',!canCats());$('#folderFld').classList.toggle('hide',!admin);renderCats();$('#folderSave').classList.toggle('hide',!admin);$('#syncNow').classList.toggle('hide',!(drive.state==='ok'||drive.state==='ask'));renderDriveUI();
  const fu=driveCfg.folderId?'https://drive.google.com/drive/folders/'+encodeURIComponent(driveCfg.folderId):'';
  const fl=id=>'https://drive.google.com/drive/folders/'+encodeURIComponent(id),lk=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${t} ↗</a>`;
  $('#folderLine').innerHTML=fu?[lk(fu,'Thư mục chung'),driveCfg.sheetUrl&&/^https:\/\//.test(driveCfg.sheetUrl)?lk(driveCfg.sheetUrl,'Trang tính danh sách lỗi'):'',driveCfg.mediaFolderId?lk(fl(driveCfg.mediaFolderId),'Hình ảnh & Video'):'',driveCfg.backupFolderId?lk(fl(driveCfg.backupFolderId),'Sao lưu hằng ngày'):''].filter(Boolean).join(' · ')+(admin?'':'<br><span class="mut" style="font-size:14px">Cần quản trị viên chia sẻ quyền xem thư mục để mở.</span>'):'Chưa đặt thư mục chung.';
@@ -1236,6 +1332,19 @@ function renderSettings(){if(!acct)return;const admin=acct.role==='admin';$('#co
  $('#accList').innerHTML=Object.values(accounts).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)).map(a=>`<div class="ar${a.active===false?' off':''}"><div><b>${esc(a.name)}</b><small>ID: ${esc(a.id)} · ${esc(ROLE[a.role]||a.role)}${a.active===false?' · đã khoá':''}</small>${pwFor===a.id?`<div class="ed" style="margin-top:8px"><input id="newPw" placeholder="Mật khẩu mới, ít nhất 6 ký tự" aria-label="Mật khẩu mới"><button class="btn sm pri" type="button" data-pw-save="${esc(a.id)}">Lưu</button><button class="btn sm" type="button" data-pw-cancel>Thôi</button></div>`:''}</div>
   <div class="flow"><button class="btn sm" type="button" data-pw="${esc(a.id)}">Đặt lại mật khẩu</button>${a.id!==acct.id?`<button class="btn sm" type="button" data-lock="${esc(a.id)}">${a.active===false?'Mở khoá':'Khoá'}</button>`:''}</div></div>`).join('');
  $('#logList').innerHTML=logs.length?logs.map(l=>`<li><time>${fmtTime(l.t)}</time><span><b>${esc(l.who)}</b> ${esc(l.act)}${l.ref?' · '+esc(l.ref):''}</span></li>`).join(''):'<li><span class="mut">Chưa có hoạt động.</span></li>'}
+let catEdit=null;
+function renderCats(){if(!canCats())return;const used={};$('#catSum').textContent='Danh sách phân loại ('+(CATS.length-1)+')';bugs.forEach(b=>{const k=catId(b.module);used[k]=(used[k]||0)+1});
+ $('#catList').innerHTML=CATS.filter(c=>c[0]!=='other').map(c=>`<div class="cr${c[3]?' off':''}">${catEdit===c[0]?`<input id="catRn" value="${esc(c[1])}" maxlength="40" aria-label="Tên phân loại"><button class="btn sm pri" type="button" data-cs="${esc(c[0])}">Lưu</button><button class="btn sm" type="button" data-cx>Thôi</button>`:`<div class="nm">${esc(c[1])}<small>${used[c[0]]||0} lỗi${c[3]?' · đang ẩn':''}</small></div><button class="btn sm" type="button" data-ce="${esc(c[0])}">Sửa tên</button><button class="btn sm" type="button" data-ch="${esc(c[0])}">${c[3]?'Hiện':'Ẩn'}</button>`}</div>`).join('')}
+$('#catList').onclick=async e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.ce){catEdit=t.dataset.ce;renderCats();const i=$('#catRn');if(i){i.focus();i.select()}return}
+ if(t.hasAttribute('data-cx')){catEdit=null;renderCats();return}
+ const er=$('#catErr');er.classList.add('hide');
+ if(t.dataset.cs){const id=t.dataset.cs,name=$('#catRn').value.trim().replace(/\s+/g,' ');const cur=CATS.find(c=>c[0]===id);if(cur&&name===cur[1]){catEdit=null;renderCats();return}
+  const k=catKey(name),dup=CATS.some(c=>c[0]!==id&&(catKey(c[1])===k||catKey(c[2])===k));const bad=name.length<2?'Tên cần ít nhất 2 ký tự.':dup?'Tên này đã có.':'';if(bad){er.textContent=bad;er.classList.remove('hide');return}
+  const m=await saveCats(c=>{c.rename[id]={name,short:name.length>16?name.slice(0,15)+'…':name}});if(m){er.textContent=m;er.classList.remove('hide');return}log('đổi tên phân loại',name);catEdit=null;renderCats();toast('Đã đổi tên');return}
+ if(t.dataset.ch){const id=t.dataset.ch;const m=await saveCats(c=>{c.hidden=c.hidden.includes(id)?c.hidden.filter(x=>x!==id):c.hidden.concat([id])});if(m){er.textContent=m;er.classList.remove('hide')}else log('ẩn/hiện phân loại',(CATS.find(c=>c[0]===id)||[])[1]||id)}};
+$('#catAdd').onclick=async()=>{const er=$('#catErr'),name=$('#catNew').value.trim().replace(/\s+/g,' '),bad=addCatErr(name);if(bad){er.textContent=bad;er.classList.remove('hide');return}er.classList.add('hide');
+ const id='c-'+Date.now().toString(36);const m=await saveCats(c=>{const b2=addCatErr(name);if(b2)return b2;c.custom.push({id,name,short:name.length>16?name.slice(0,15)+'…':name})});if(m){er.textContent=m;er.classList.remove('hide');return}log('thêm phân loại',name);$('#catNew').value='';toast('Đã thêm "'+name+'"')};
 const ownerOnly='Không lưu được. Hãy kiểm tra mạng rồi thử lại.';
 $('#accForm').onsubmit=async e=>{e.preventDefault();const id=$('#a-id').value.trim().toLowerCase(),name=$('#a-name').value.trim(),role=$('#a-role').value,pw=$('#a-pw').value,st=$('#accState');
  if(!/^[a-z0-9_.-]{2,24}$/.test(id)){st.textContent='ID chỉ gồm chữ thường không dấu, số, dấu chấm hoặc gạch, 2–24 ký tự.';return}
@@ -1304,7 +1413,7 @@ async function maybeTour(){if(!acct||LS.get('tour.'+acct.id,0))return;try{const 
 
 /* ---------- KHỞI ĐỘNG ---------- */
 $('#detailHome').appendChild($('#detail'));renderQuick();
-const draft=LS.get('draft',null);if(draft&&draft.title!==undefined)setForm(draft);else resetForm();
+blankForm();
 route();
 const C=window.claude;
 if(!C||!C.use){$('#gateState').textContent='Không khởi động được lớp kết nối.';setDrive('off')}
@@ -1316,6 +1425,8 @@ else{
  C.use('db').then(d=>{db=d;if(!d){clearTimeout(lt);$('#gateState').textContent='Không mở được kho dữ liệu. Kiểm tra mạng rồi mở lại.';return}
   d.collection('accounts').onSnapshot(s=>{clearTimeout(lt);accounts={};s.docs.forEach(x=>{const a=x.data();if(a&&a.id)accounts[a.id]=a});accLoaded=true;$('#gateState').textContent='';const empty=!Object.keys(accounts).length;$('#setupForm').classList.toggle('hide',!empty);$('#loginForm').classList.toggle('hide',empty);applySession()},()=>{$('#gateState').textContent='Không đọc được danh sách tài khoản.'});
   d.collection('bugs').onSnapshot(s=>{bugs=s.docs.map(x=>Object.assign({id:x.id},x.data()));loaded=true;renderCur();renderDriveUI();maybeBackup();syncAll()},err=>{loaded=true;$('#listSub').textContent='Không đọc được bảng lỗi: '+(err&&err.message||'');renderCur()});
+  d.doc('config/cats').onSnapshot(s=>{applyCats(s.exists?s.data():{});renderFormLists();renderCur();if(view==='cai-dat'&&acct)renderSettings()},()=>{});
+  d.collection('notifs').onSnapshot(s=>{notifs=s.docs.map(x=>Object.assign({id:x.id},x.data()));renderBell()},()=>{});
   d.collection('checks').onSnapshot(s=>{checks=s.docs.map(x=>Object.assign({id:x.id},x.data()));if(view==='checklist'&&!editId)renderCL();if(view==='thong-ke')renderStats()},()=>{});
   d.doc('config/drive').onSnapshot(s=>{driveCfg=s.exists?Object.assign({},s.data()):{};if(view==='cai-dat')renderSettings()},()=>{});
   d.collection('logs').orderBy('t','desc').limit(150).onSnapshot(s=>{logs=s.docs.map(x=>x.data());if(view==='cai-dat')renderSettings()},()=>{});

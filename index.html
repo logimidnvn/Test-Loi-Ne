@@ -55,6 +55,21 @@ body:not(.locked) #gate{display:none}
 .cs-pn .note{margin-top:8px}
 .toast{z-index:120}
 @media(min-width:761px){.csheet{align-items:center}.cs-pn{width:460px;max-height:70vh;border-radius:16px;padding-bottom:14px}.cs-pn::before{display:none}}
+
+.dfoot .back2{flex:none;width:52px;padding:0;font-size:20px}.dfoot .btn:not(.back2){flex:1;font-size:15px;line-height:1.2}
+.dfoot:not(:has(.btn:not(.back2))){display:none}@media(max-width:960px){.dfoot:not(:has(.btn:not(.back2))){display:flex}}
+.trih{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}.trih h3{font-size:20px}.trih .now{font-size:14px;color:var(--mut)}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.seg3 button{min-height:46px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-weight:700;font-size:14.5px;padding:4px 6px}
+.seg3 button[aria-pressed=true]{border-color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c);background:var(--pan);color:var(--c)}
+.tri input#triReason,.tri textarea{width:100%;margin-bottom:10px}
+.btn.wide{width:100%;min-height:48px}
+.tri .compose{border-top:0;padding-top:0;margin-top:10px}.tri .compose textarea{width:100%}
+.cbar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:8px}.cbar .pri{min-height:46px;padding-inline:22px}
+.addinfo{margin-top:10px}.addinfo summary{cursor:pointer;color:var(--ind);font-weight:600;min-height:40px;display:flex;align-items:center}
+.addinfo .compose{margin-top:6px}
+.more{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin-top:18px}.more details{flex:1 1 100%}
+.btn.ghost{background:none;border-color:transparent;color:var(--mut);text-decoration:underline;padding-inline:6px}.btn.ghost.dng{color:var(--s1)}
 </style>
 </head>
 <body class="locked">
@@ -276,7 +291,7 @@ body:not(.locked) #gate{display:none}
 <!-- CHI TIẾT -->
 <style>
 .detail{border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,28px);background:var(--bg)}
-@media(min-width:961px){.detail{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}.dfoot,.back{display:none!important}}
+@media(min-width:961px){.detail{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}.back,.dfoot .back2{display:none!important}}
 @media(max-width:960px){.detail.open{position:fixed;inset:0;z-index:40;border-radius:0;overflow:auto;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:0}.detail:not(.open){display:none}}
 .dfoot{position:sticky;bottom:0;display:flex;gap:8px;align-items:center;background:var(--bg);border-top:1px solid var(--line);margin:24px calc(-1*clamp(16px,2.4vw,28px)) 0;padding:10px clamp(16px,2.4vw,28px) calc(10px + env(safe-area-inset-bottom,0px))}
 .dfoot .qs{flex:1;min-height:48px;font-size:15px}
@@ -914,6 +929,25 @@ $('#tnStrip').onclick=e=>{const b=e.target.closest('[data-q]');if(b){tnQ=b.datas
 $('#tnList').onclick=listClick;$('#tnList').onchange=quickStatus;
 
 /* ---------- CHI TIẾT ---------- */
+function threadHtml(b){const q=b.qa||[];return q.length?`<div class="qa" aria-label="Hỏi đáp">${q.map(q=>`<div class="bub ${q.role==='handler'?'h':'t'}"><div class="by"><b>${esc(q.byName||'')}</b><span>${q.role==='handler'?'Tiếp nhận':'Tester'}</span><time>${fmtTime(q.t)}</time></div>${q.text?`<p>${esc(q.text)}</p>`:''}${(q.media||[]).length?`<div class="gal">${q.media.map(mediaTile).join('')}</div>`:''}</div>`).join('')}</div>`:''}
+function detailAct(b,tri,ts,T,triTxt,H,keep){
+ const th=threadHtml(b),clar=isClarify(b),mine=reporterOf(b)===meN();
+ if(H){
+  const lab={accepted:'Tiếp nhận lỗi',clarify:'Gửi câu hỏi',rejected:'Từ chối lỗi'}[ts],show=triSel!==null||tri==='clarify';
+  const tn=(sv,t,c)=>`<button type="button" data-t="${sv}" style="--c:var(${c})" aria-pressed="${ts===sv}">${t}</button>`;
+  const canAns=mine&&clar;
+  return `<section class="tri ${tri}"><div class="trih"><h3>Tiếp nhận</h3><span class="now">${esc(triTxt)}</span></div>${th}
+  <div class="seg3" role="group" aria-label="Xác nhận lỗi">${tn('accepted','Tiếp nhận','--ok')}${tn('clarify','Cần làm rõ','--s1')}${tn('rejected','Từ chối','--mut')}</div>
+  ${ts==='rejected'?`<input id="triReason" aria-label="Lý do từ chối" value="${esc(T.reason||'')}" placeholder="Lý do từ chối, VD: đúng thiết kế">`:''}
+  ${ts==='clarify'?`<textarea id="triNote" aria-label="Câu hỏi cho tester" style="min-height:60px" placeholder="Câu hỏi cho tester, VD: Có bật Auto lúc bị kẹt không?"></textarea>`:''}
+  ${show&&lab?`<button class="btn pri wide" type="button" data-a="tri">${lab}</button>`:''}${canAns?testerBox(b,clar,keep):''}</section>`}
+ const show=tri!=='pending'||clar||(b.qa||[]).length;
+ return `<section class="tri ${tri}"><div class="trih"><h3>Phản hồi</h3><span class="now">${esc(triTxt)}</span></div>${th}${testerBox(b,clar,keep)}</section>`}
+function testerBox(b,clar,keep){
+ const box=`<div class="compose"><textarea id="qaText" aria-label="Trả lời" style="min-height:56px" placeholder="${clar?'Trả lời câu hỏi của bên tiếp nhận…':'Bổ sung thông tin cho bên tiếp nhận…'}"></textarea><div class="mlist" id="qaMlist"></div><div class="cbar"><label class="btn sm">+ Ảnh, video<input type="file" accept="image/*,video/*" multiple id="qaFiles" class="hide"></label><button class="btn pri" type="button" data-a="${clar?'sup':'ans'}">Gửi trả lời</button></div></div>`;
+ return clar?box:`<details class="addinfo"${keep&&keep.qa?' open':''}><summary>+ Bổ sung thông tin</summary>${box}</details>`}
+function detailFoot(b,H){const fl=(FLOW[b.status]||[]).filter(f=>H||b.status==='retest'||b.status==='closed');
+ return `<div class="dfoot"><button class="btn back2" type="button" data-a="back" aria-label="Quay lại">←</button>${fl.map(f=>`<button class="btn ${f[0]==='closed'||f[0]==='retest'||f[0]==='fixing'&&b.status!=='closed'?'pri':''}" type="button" data-a="st" data-s="${f[0]}">${esc(f[1])}</button>`).join('')}</div>`}
 function renderDetail(){
  const d=$('#detail'),b=bugs.find(x=>x.id===sel);mreg=new Map();
  if(!b){d.innerHTML='<div class="empty">Chọn một lỗi để xem chi tiết.</div>';d.classList.remove('open');d.dataset.id='';return}
@@ -934,27 +968,10 @@ function renderDetail(){
  ${(b.steps||[]).length?`<div class="sec"><h4>Các bước tester thao tác</h4><ol>${b.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>`:''}
  ${ms.length?`<div class="sec"><h4>Hình ảnh / video · ${ms.length} tệp</h4><div class="gal">${ms.map(mediaTile).join('')}</div></div>`:''}
  ${needSync&&!b.sample?`<p class="mut" style="margin:10px 0 0;font-size:14px">Ảnh/video đang chờ chuyển lên Drive chung.</p>`:''}
- <section class="tri ${tri}"><h3>Tiếp nhận & làm rõ</h3><p class="now mut">${esc(triTxt)}</p>
-  ${H?`<div class="opt3" role="group" aria-label="Xác nhận lỗi">
-   <button type="button" data-t="accepted" style="--c:var(--ok)" aria-pressed="${ts==='accepted'}">Đã tiếp nhận (Hợp lệ)<small>Đưa vào luồng sửa</small></button>
-   <button type="button" data-t="clarify" style="--c:var(--s1)" aria-pressed="${ts==='clarify'}">Cần làm rõ thêm<small>Nhờ tester bổ sung</small></button>
-   <button type="button" data-t="rejected" style="--c:var(--mut)" aria-pressed="${ts==='rejected'}">Từ chối / Không phải lỗi<small>By Design, kèm lý do</small></button></div>
-  <div class="row"><div class="fld"><label for="triHandler">Người tiếp nhận xử lý</label><select id="triHandler"><option value="">Chưa giao</option>${handlers.map(h=>`<option${h===T.handler?' selected':''}>${esc(h)}</option>`).join('')}</select></div>
-  ${ts==='rejected'?`<div class="fld"><label for="triReason">Lý do từ chối <em>*</em></label><input id="triReason" value="${esc(T.reason||'')}" placeholder="VD: Đúng thiết kế, phải đủ cấp 90"></div>`:''}</div>
-  <div class="fld"><label for="triNote">${ts==='clarify'?'Câu hỏi cho tester':'Ghi chú xác nhận'}</label><textarea id="triNote" style="min-height:60px" placeholder="${ts==='clarify'?'VD: Lỗi xảy ra ở bản đồ nào? Có bật Auto không?':'Không bắt buộc'}">${ts===tri?esc(T.note||''):''}</textarea></div>
-  <button class="btn pri" type="button" data-a="tri">Lưu xác nhận</button>`:(T.note?`<p style="margin:0 0 8px"><b>Ghi chú:</b> ${esc(T.note)}</p>`:'')}
-  <div class="qa" aria-label="Hỏi đáp">${(b.qa||[]).map(q=>`<div class="bub ${q.role==='handler'?'h':'t'}"><div class="by"><b>${esc(q.byName||'')}</b><span>${q.role==='handler'?'Tiếp nhận':'Tester'}</span><time>${fmtTime(q.t)}</time>${q.kind==='supplied'?'<span class="chip sup">Đã bổ sung</span>':''}</div>${q.text?`<p>${esc(q.text)}</p>`:''}${(q.media||[]).length?`<div class="gal">${q.media.map(mediaTile).join('')}</div>`:''}</div>`).join('')||'<p class="mut" style="margin:0;font-size:14px">Chưa có hỏi đáp.</p>'}</div>
-  <div class="compose">${acct&&acct.role==='admin'?`<div class="role"><span class="mut">Trả lời với vai trò</span><div class="chips"><button type="button" data-role="tester" aria-pressed="${role==='tester'}">Tester</button><button type="button" data-role="handler" aria-pressed="${role==='handler'}">Người tiếp nhận</button></div></div>`:''}
-   <div class="fld"><label for="qaText">${role==='handler'?'Câu hỏi làm rõ':'Trả lời / bổ sung'}</label><textarea id="qaText" style="min-height:64px" placeholder="${role==='handler'?'VD: Có bật Auto lúc bị kẹt không?':'Trả lời câu hỏi, thêm chi tiết…'}"></textarea></div>
-   ${role==='handler'?`<label class="cks"><input type="checkbox" id="qaWait" checked> Đặt trạng thái Đang chờ Tester phản hồi</label><button class="btn pri" type="button" data-a="ask">Gửi câu hỏi</button>`
-   :`<label class="btn sm" style="margin-bottom:8px">+ Đính kèm ảnh, video<input type="file" accept="image/*,video/*" multiple id="qaFiles" class="hide"></label><div class="mlist" id="qaMlist"></div>
-   <div class="flow" style="margin-top:10px"><button class="btn" type="button" data-a="ans">Gửi trả lời</button><button class="btn pri" type="button" data-a="sup">Đã bổ sung thông tin</button></div>`}
-  </div></section>
- <div class="sec"><h4>Chuyển trạng thái</h4><div class="flow">${(FLOW[b.status]||[]).map(f=>`<button class="btn ${f[0]==='closed'||f[0]==='retest'?'pri':''}" type="button" data-a="st" data-s="${f[0]}">${esc(f[1])}</button>`).join('')}<button class="btn" type="button" data-a="copy">Sao chép cho dev</button></div></div>
- <div class="sec"><details class="hs"><summary>Nhật ký lỗi (${(b.history||[]).length})</summary><ul class="hist">${(b.history||[]).slice().reverse().map(h=>`<li><time>${fmtTime(h.t)}</time><b>${esc(h.byName||'')}</b> ${esc(h.text)}</li>`).join('')}</ul></details></div>
- ${acct&&(acct.role==='admin'||acct.name===b.reporterName)?`<div class="sec"><button class="btn sm" type="button" data-a="del" style="color:var(--s1)">Xoá lỗi này</button><div id="delBox"></div></div>`:''}
- <div class="dfoot"><button class="btn" type="button" data-a="back">← Quay lại</button>${qsel(b)}</div>`;
- if(same){if(keep.qa)$('#qaText').value=keep.qa;if(keep.tn!=null&&$('#triNote'))$('#triNote').value=keep.tn;if(keep.tr!=null&&$('#triReason'))$('#triReason').value=keep.tr;if(keep.th!=null&&$('#triHandler'))$('#triHandler').value=keep.th;if(keep.w===false&&$('#qaWait'))$('#qaWait').checked=false;if(keep.hs)$('#detail details.hs').open=true;d.scrollTop=keep.st}
+ ${detailAct(b,tri,ts,T,triTxt,H,keep)}
+ <div class="more"><details class="hs"><summary>Nhật ký (${(b.history||[]).length})</summary><ul class="hist">${(b.history||[]).slice().reverse().map(h=>`<li><time>${fmtTime(h.t)}</time><b>${esc(h.byName||'')}</b> ${esc(h.text)}</li>`).join('')}</ul></details>${H?'<button class="btn sm ghost" type="button" data-a="copy">Sao chép cho dev</button>':''}${acct&&(acct.role==='admin'||acct.name===b.reporterName)?'<button class="btn sm ghost dng" type="button" data-a="del">Xoá lỗi</button>':''}</div><div id="delBox"></div>
+ ${detailFoot(b,H)}`;
+ if(same){if(keep.qa&&$('#qaText'))$('#qaText').value=keep.qa;if(keep.tn!=null&&$('#triNote'))$('#triNote').value=keep.tn;if(keep.tr!=null&&$('#triReason'))$('#triReason').value=keep.tr;if(keep.th!=null&&$('#triHandler'))$('#triHandler').value=keep.th;if(keep.w===false&&$('#qaWait'))$('#qaWait').checked=false;if(keep.hs)$('#detail details.hs').open=true;d.scrollTop=keep.st}
  renderQaMedia();const qf=$('#qaFiles');if(qf)qf.onchange=e=>{addFiles(e.target.files,qaMedia);e.target.value=''}}
 let mreg=new Map();
 const PLAY='<svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(0,0,0,.55)"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg>';
@@ -988,7 +1005,7 @@ $('#detail').onclick=async e=>{
  if(act==='delno')$('#delBox').innerHTML='';
  if(act==='delok'){try{await db.doc('bugs/'+b.id).delete();log('xoá lỗi',b.code);sel=null;$('#detail').classList.remove('open');toast('Đã xoá '+b.code)}catch{toast('Không xoá được')}}
 };
-async function saveTri(b,btn){const st=triSel||triOf(b),note=$('#triNote').value.trim(),handler=$('#triHandler').value,reason=($('#triReason')||{}).value?.trim()||'';
+async function saveTri(b,btn){const st=triSel||triOf(b),note=($('#triNote')||{value:''}).value.trim(),handler=meN(),reason=($('#triReason')||{}).value?.trim()||'';
  if(st==='pending'){toast('Chọn một trong 3 kết quả xác nhận');return}
  if(st==='rejected'&&!reason){toast('Nhập lý do từ chối');$('#triReason').focus();return}
  if(st==='clarify'&&!note&&!(b.qa||[]).length){toast('Nhập câu hỏi cho tester');$('#triNote').focus();return}
@@ -1001,9 +1018,9 @@ async function saveTri(b,btn){const st=triSel||triOf(b),note=$('#triNote').value
   return f},txt);log(txt,b.code);toast(b.code+': đã lưu xác nhận')}
 async function sendQa(b,act,btn){const text=$('#qaText').value.trim(),ready=qaMedia.filter(m=>m.state==='ready');
  if(qaMedia.some(m=>m.state==='zip'||m.state==='wait')){toast('Đợi nén xong ảnh, video');return}
- if(act!=='sup'&&!text&&!ready.length){$('#qaText').focus();return}
+ if(!text&&!ready.length){$('#qaText').focus();return}
  btn.disabled=true;const now=Date.now(),ms=[];
- let fails=0;try{let i=0;for(const m of ready){i++;m.state='up';renderQaMedia();try{const r=await store(m,fileName(b.title,meN(),i,m.ext,'bổ sung'));delete r.warn;ms.push(r)}catch{fails++}}if(fails&&!ms.length&&!text&&act!=='sup')throw new Error('tài khoản chưa được phép tải tệp lên trang này')}
+ let fails=0;try{let i=0;for(const m of ready){i++;m.state='up';renderQaMedia();try{const r=await store(m,fileName(b.title,meN(),i,m.ext,'bổ sung'));delete r.warn;ms.push(r)}catch{fails++}}if(fails&&!ms.length&&!text)throw new Error('tài khoản chưa được phép tải tệp lên trang này')}
  catch(x){btn.disabled=false;ready.forEach(m=>m.state='ready');renderQaMedia();toast('Chưa tải được tệp: '+(x&&x.code?driveErr(x):x.message||''));return}
  const role=act==='ask'?'handler':'tester',wait=act==='ask'&&$('#qaWait').checked,h=act==='ask'?'hỏi: '+text:act==='sup'?'đã bổ sung thông tin':'trả lời'+(ms.length?` kèm ${ms.length} tệp`:'');
  releaseMedia(qaMedia);qaMedia=[];$('#qaText').value='';

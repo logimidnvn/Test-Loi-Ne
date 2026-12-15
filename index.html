@@ -2052,7 +2052,7 @@ let mailTried=0;
 function mailAskSoon(){mailTried=0;setTimeout(mailAsk,1600)}
 function mailAsk(){if(!acct||acct.role!=='handler'||acct.mailAsked)return;let seen=false;try{seen=sessionStorage.getItem('tln.mp.'+acct.id)}catch{}if(seen)return;
  if(tour&&mailTried++<8){setTimeout(mailAsk,4000);return}if(tour)return;
- const G=GSL[gSlot()],pool=GM.d[gSlot()];$('#mmHi').textContent=`${pool[Math.floor(Math.random()*pool.length)].replace(/\{t\}/g,acct.name)} Từ giờ bạn không cần mở app liên tục, lỗi mới sẽ tự gửi về email.`;
+ const G=GSL[gSlot()],pool=GM.d[gSlot()];$('#mmHi').textContent='Từ giờ bạn không cần mở app liên tục, lỗi mới sẽ tự gửi về email.';
  $('#mm-mail').value=acct.email||'';$('#mm-st').textContent='';$('#mmod').classList.remove('hide');setTimeout(()=>$('#mm-mail').focus(),200)}
 const mmClose=()=>{$('#mmod').classList.add('hide');try{sessionStorage.setItem('tln.mp.'+acct.id,'1')}catch{}};
 $('#mm-later').onclick=mmClose;

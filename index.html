@@ -250,6 +250,7 @@ body:not(.locked) #gate{display:none}
  <a href="#thong-ke" data-v="thong-ke"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Thống kê</a>
 </nav>
 
+<div class="pincap" id="pincap"></div>
 <main>
 <style>
 .view{padding-block:22px 48px}
@@ -369,7 +370,7 @@ body:not(.locked) #gate{display:none}
 </style>
 <section class="view wrap" id="v-bang-loi">
  <div class="tbar"><div class="hwrap"><h1 id="listTitle">Tổng quan</h1><p id="listSub" class="mut"></p></div><div class="lsw" id="lsw" role="group" aria-label="Chọn loại nội dung"><button type="button" data-m="bug" class="on">Lỗi</button><button type="button" data-m="ft">Tính năng</button></div></div>
- <div class="pinbar"><div class="strip" id="strip"></div>
+ <i class="pinsent" aria-hidden="true"></i><div class="pinbar"><div class="strip" id="strip"></div>
  <div class="fwrap">
  <div class="filters"><div class="srch"><input id="q" type="search" placeholder="Tìm nhanh" aria-label="Tìm nhanh"></div><button type="button" class="btn fbtn" id="fToggle" aria-expanded="false">Lọc ▾</button><div class="fpanel" id="fPanel"><select id="fMod" class="sel" aria-label="Lọc phân loại"></select><select id="fSev" class="sel" aria-label="Lọc mức độ"></select><button class="btn sm" type="button" id="foldAll">Thu gọn tất cả</button></div></div>
  <div class="rowbar">
@@ -382,7 +383,7 @@ body:not(.locked) #gate{display:none}
 <!-- TIẾP NHẬN -->
 <section class="view wrap hide" id="v-tiep-nhan">
  <div class="tbar"><div class="hwrap"><h1 id="tnTitle">Tiếp nhận</h1></div><div class="lsw" id="tsw" role="group" aria-label="Chọn loại nội dung"><button type="button" data-m="bug" class="on">Lỗi</button><button type="button" data-m="ft">Tính năng</button></div></div>
- <div class="pinbar"><div class="strip" id="tnStrip"></div>
+ <i class="pinsent" aria-hidden="true"></i><div class="pinbar"><div class="strip" id="tnStrip"></div>
  <div class="filters tnf"><div class="srch"><input id="tq" type="search" placeholder="Tìm nhanh" aria-label="Tìm nhanh"></div><select id="tMod" class="sel ftonly" aria-label="Lọc phân loại"></select><select id="tSev" class="sel ftonly" aria-label="Lọc mức độ"></select></div></div>
  <div class="board"><div class="list" id="tnList"></div><div id="detailHome2"></div></div>
 </section>
@@ -606,7 +607,7 @@ details.sug>summary{min-height:48px;display:flex;align-items:center;gap:8px;curs
 </style>
 <section class="view wrap hide" id="v-checklist">
  <div class="vhead"><div><h1 id="clTitle">Checklist</h1><p class="mut" id="clSub"></p></div></div>
- <div class="pinbar"><div class="rowbar"><div class="chips" id="clMode" role="tablist" aria-label="Loại checklist"><button type="button" data-cm="bugs">Lỗi đã báo</button><button type="button" data-cm="cases">Ca test</button></div></div>
+ <i class="pinsent" aria-hidden="true"></i><div class="pinbar"><div class="rowbar"><div class="chips" id="clMode" role="tablist" aria-label="Loại checklist"><button type="button" data-cm="bugs">Lỗi đã báo</button><button type="button" data-cm="cases">Ca test</button></div></div>
  <div class="rowbar" id="clFiltWrap"><div class="chips" id="clFilt" role="group" aria-label="Lọc trạng thái"></div></div></div>
  <div class="clb" id="clBugs"></div>
  <div class="cl" id="cl"></div>
@@ -1056,16 +1057,28 @@ button,.btn,.nav a,.nav .nbell,.tabs a,.lsw button,.dfoot .btn{font-weight:500!i
 .spamhelp{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--pan);font-size:14px}
 .spamhelp summary{cursor:pointer;font-weight:600}.spamhelp ol{margin:8px 0 2px;padding-left:20px}.spamhelp li{margin:0 0 6px;line-height:1.45}.spamhelp code{background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:0 5px}
 /* ===== ghim bộ lọc ===== */
-:root{--pbg:var(--bg);--pt:0px}
+:root{--pbg:var(--bg);--pt:0px;--wp:max(16px,4vw)}
 :root[data-skin=gs]{--pbg:#f4efe2}:root[data-skin=tet]{--pbg:#fff3d4}
-.pinbar{position:sticky;top:var(--pt);z-index:25;background:var(--pbg);padding:8px 0 2px;margin-bottom:10px;box-shadow:0 0 0 100vmax var(--pbg);clip-path:inset(0 -100vmax)}
-.pinbar .strip{margin-bottom:6px}.pinbar .fwrap,.pinbar .filters{margin-bottom:6px}.pinbar .rowbar{margin-bottom:4px}
-.pinbar.stuck{border-bottom:1px solid var(--line)}
+.pinbar{position:sticky;top:var(--pt);z-index:25;background:var(--pbg);padding:8px var(--wp) 4px;margin:0 calc(var(--wp)*-1) 10px}
+.pinbar .strip{margin-bottom:8px}.pinbar .fwrap,.pinbar .filters{margin-bottom:8px}.pinbar .rowbar{margin-bottom:4px}
+.pinsent{display:block;height:1px;margin-bottom:-1px;pointer-events:none}
+.pincap{display:none}
 :root[data-skin] .strip{margin-top:0}
-@media(max-width:760px){.pinbar .strip{flex-wrap:nowrap!important;overflow-x:auto!important;padding-bottom:2px}.pinbar .strip button{flex:none!important}}
+/* hai cụm chip cùng cỡ chữ và kích thước */
+.pinbar .strip button,.pinbar .chips button{min-height:40px!important;padding:6px 14px!important;border-radius:999px!important;font:500 14.5px/1.2 "Be Vietnam Pro",sans-serif!important;gap:6px!important;display:inline-flex!important;align-items:center;white-space:nowrap}
+.pinbar .strip button b,.pinbar .strip button span{font:500 14.5px/1.2 "Be Vietnam Pro",sans-serif!important;white-space:nowrap!important}
+.pinbar .chips,.pinbar .strip{gap:8px!important}
+@media(max-width:760px){
+ .pinbar{top:calc(env(safe-area-inset-top,0px) + 10px)}
+ .pincap{display:block;position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 10px);background:var(--pbg);z-index:24;opacity:0;pointer-events:none}
+ .pincap.on{opacity:1}
+ .pinbar .strip{flex-wrap:nowrap!important;overflow-x:auto!important;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+ .pinbar .strip button,.pinbar .chips button{flex:none!important}
+}
 @media(min-width:761px){
  .top{position:sticky!important;top:0;z-index:60!important}
  :root[data-skin] .top{position:sticky!important;z-index:60!important}
+ .pinbar.stuck{border-bottom:1px solid var(--line)}
  .board>#detailHome,.board>#detailHome2{align-self:stretch!important}
  .detail{top:calc(var(--pt) + var(--pb,0px) + 12px)!important;max-height:calc(100vh - var(--pt) - var(--pb,0px) - 24px)!important}
 }
@@ -1312,9 +1325,14 @@ function route(){const old=view;view=VIEWS.includes(location.hash.slice(1))?loca
  $$('[data-v]').forEach(a=>{if(a.dataset.v===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(view==='bang-loi')$('#detailHome').appendChild($('#detail'));if(view==='tiep-nhan')$('#detailHome2').appendChild($('#detail'));
  $('#detail').classList.remove('open');if(view==='bao-loi')applyFmode();renderCur();window.scrollTo(0,0)}
-function pinFit(){const t=document.querySelector('.top'),d=innerWidth>760;const pt=d&&t?t.offsetHeight:0;document.documentElement.style.setProperty('--pt',pt+'px');
- const v=document.querySelector('.view:not(.hide)'),pb=v&&v.querySelector('.pinbar');if(pb&&pb.offsetParent){document.documentElement.style.setProperty('--pb',pb.offsetHeight+'px');pb.classList.toggle('stuck',pb.getBoundingClientRect().top<=pt+1&&scrollY>40)}}
-addEventListener('resize',pinFit);addEventListener('scroll',pinFit,{passive:true});setInterval(pinFit,500);
+function pinFit(){const de=document.documentElement;if(innerWidth<=760){de.style.setProperty('--pt','0px');return}
+ const t=document.querySelector('.top'),pt=t?t.offsetHeight:0;de.style.setProperty('--pt',pt+'px');
+ const v=document.querySelector('.view:not(.hide)'),pb=v&&v.querySelector('.pinbar');if(pb&&pb.offsetParent){de.style.setProperty('--pb',pb.offsetHeight+'px');pb.classList.toggle('stuck',pb.getBoundingClientRect().top<=pt+1&&scrollY>40)}}
+addEventListener('resize',pinFit);let pinT=0;addEventListener('scroll',()=>{if(innerWidth>760&&!pinT)pinT=requestAnimationFrame(()=>{pinT=0;pinFit()})},{passive:true});setInterval(pinFit,800);
+(function(){const cap=document.getElementById('pincap');if(!cap||!('IntersectionObserver' in window))return;const st=new Map();
+ const io=new IntersectionObserver(es=>{es.forEach(e=>{st.set(e.target,!e.isIntersecting&&e.boundingClientRect.top<0)});let on=false;st.forEach((v,k)=>{if(v&&k.offsetParent!==null&&!k.closest('.view.hide'))on=true});cap.classList.toggle('on',on&&innerWidth<=760)},{threshold:0});
+ const hook=()=>document.querySelectorAll('.pinsent').forEach(x=>{if(!st.has(x)){st.set(x,false);io.observe(x)}});hook();addEventListener('hashchange',()=>{setTimeout(()=>{hook();cap.classList.remove('on')},50)});
+})();
 function heroFit(){const de=document.documentElement;if(!de.dataset.skin){de.style.removeProperty('--hh');return}
  const v=document.querySelector('.view:not(.hide)');if(!v)return;let m=0;
  for(const q of ['.vhead','.tbar .hwrap','.lsw']){const e=v.querySelector(q);if(e&&e.offsetParent){m=Math.max(m,e.getBoundingClientRect().bottom+scrollY)}}

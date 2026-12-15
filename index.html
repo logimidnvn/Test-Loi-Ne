@@ -117,8 +117,8 @@ body:not(.locked) #gate{display:none}
 .acct{display:flex;align-items:center;gap:6px;font-size:14px}
 .acct b{font-weight:700}
 .acct button{border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;border-radius:8px;min-height:36px;padding:2px 10px;font-size:13.5px;font-weight:600}
-.gear{display:none;color:#fff;width:40px;height:40px;place-items:center;border-radius:10px}
-.gear[aria-current=page]{background:rgba(255,255,255,.16)}
+.gear{display:none;color:#fff;width:42px;height:42px;place-items:center;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28)}
+.gear[aria-current=page]{background:rgba(255,255,255,.3)}
 .tabs{display:none}
 @media(min-width:761px){
  .top .wrap{min-height:0;padding-top:10px;gap:8px 16px}
@@ -169,7 +169,7 @@ body:not(.locked) #gate{display:none}
    <a href="#bao-loi" data-v="bao-loi" class="cta" aria-label="Thêm mới"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 5v14M5 12h14"/></svg><span class="sr">Thêm mới</span></a>
   </nav>
   <span class="acct"><button type="button" class="bell" id="bell" aria-label="Thông báo" aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 17h12l-1.6-2.4V10a4.4 4.4 0 10-8.8 0v4.6z"/><path d="M10 20a2 2 0 004 0"/></svg><span class="bn hide" id="bellN"></span></button><span>Chào <b id="meName"></b></span><button type="button" class="gmini hide" id="gmini" aria-label="Xem lời chào">💬</button><button type="button" id="logout">Đăng xuất</button></span>
-  <a href="#cai-dat" data-v="cai-dat" class="gear" aria-label="Cài đặt"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></a>
+  <a href="#cai-dat" data-v="cai-dat" class="gear" aria-label="Cài đặt"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></a>
  </div>
 </header>
 <div class="gbub off" id="gbub" role="status" aria-live="polite"><button type="button" class="gx" id="gx" aria-label="Ẩn">✖</button><p id="gmsg"></p><div class="gchips" id="gchips"></div><div class="gbar"><i id="gbi"></i></div></div>
@@ -333,7 +333,7 @@ body:not(.locked) #gate{display:none}
 .meta .sv{font-weight:700;color:var(--c)}
 .cfoot{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
 .qs{min-height:40px;border-radius:10px;border:1px solid color-mix(in srgb,var(--q,var(--mut)) 55%,transparent);background:var(--bg);color:var(--q,var(--ink));font-weight:700;font-size:14px;padding:4px 28px 4px 10px}
-.thumb{width:64px;height:48px;border-radius:7px;object-fit:cover;background:var(--pan);display:grid;place-items:center;font-size:12.5px;color:var(--mut);font-weight:700;align-self:start;grid-row:1/3;grid-column:2}
+.thumb{width:64px;height:48px;border-radius:7px;object-fit:cover;background:var(--pan);display:grid;place-items:center;font-size:12.5px;color:var(--mut);font-weight:700;align-self:start;grid-row:1;grid-column:2}
 [data-sv=s1]{--c:var(--s1)}[data-sv=s2]{--c:var(--s2)}[data-sv=s3]{--c:var(--s3)}[data-sv=s4]{--c:var(--s4)}
 [data-s=new]{--q:var(--red)}[data-s=confirmed]{--q:var(--s2)}[data-s=fixing]{--q:var(--ind)}[data-s=retest]{--q:var(--s3)}[data-s=closed]{--q:var(--ok)}[data-s=rejected]{--q:var(--mut)}
 .st{color:var(--q,var(--mut))}
@@ -874,6 +874,7 @@ details.sug>summary{min-height:48px;display:flex;align-items:center;gap:8px;curs
 .tnf{margin:10px 0}.tnf .ftonly{display:none}.ftmode .tnf .ftonly{display:block}
 .xbtn{position:absolute;right:0;top:0;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:26px;line-height:1;cursor:pointer;color:var(--ink)}
 #v-bao-loi .vhead{position:relative;padding-right:52px}
+.card .cmain{min-width:0}.card>.tags{grid-column:1/-1;border-top:1px dashed color-mix(in srgb,var(--line) 80%,transparent);padding-top:7px;margin-top:2px}
 .card .tags{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;font-size:12.5px;color:var(--mut);margin:0 0 5px}
 .card .tags .sv2{font-weight:700;color:var(--c)}
 .card .pl{padding:2px 9px;border-radius:999px;background:var(--pan);border:1px solid var(--line);font-size:12.5px;color:var(--ink)}
@@ -908,7 +909,7 @@ details.sug>summary{min-height:48px;display:flex;align-items:center;gap:8px;curs
 .tags .pl.gd2{background:#e3f1e5;border-color:#a9d3b0;color:#1f6b33}
 .tags .pl.sup{background:#fff3d6;border-color:#e8cd8a;color:#7a5200}
 .tags .pl.warn{background:#fde8e6;border-color:#f0b3ad;color:#a1261c}
-.tags .sv2{margin-left:auto;font-weight:500;color:var(--c)}
+.tags .sv2{margin-left:auto;font-weight:700;color:var(--c);white-space:nowrap}
 .dtags{margin:2px 0 8px}.dtags .sv2{margin-left:6px}
 .dbar .stl{margin:2px 0 4px}
 .tbar{display:block;margin:0 0 10px}
@@ -997,7 +998,7 @@ button,.btn,.nav a,.nav .nbell,.tabs a,.lsw button,.dfoot .btn{font-weight:500!i
 .swt{display:flex;width:54px;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--line);flex:none}.swt i{flex:1}
 .otx b{display:block;font-weight:500}.otx small{display:block;color:var(--mut);font-size:13px}.ock{margin-left:auto;font-size:16px}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
-#fx span{position:absolute;top:-30px;opacity:.85;animation:fxfall linear infinite}
+#fx span{position:absolute;top:-30px;opacity:.6;animation:fxfall linear infinite}
 @keyframes fxfall{0%{transform:translate(0,-30px) rotate(0)}50%{transform:translate(14px,50vh) rotate(160deg)}100%{transform:translate(-8px,105vh) rotate(320deg)}}
 @media(prefers-reduced-motion:reduce){#fx span{animation:none;display:none}}
 
@@ -1040,7 +1041,10 @@ button,.btn,.nav a,.nav .nbell,.tabs a,.lsw button,.dfoot .btn{font-weight:500!i
 :root[data-skin=tet] #fx span{font-family:Arial,sans-serif;text-shadow:0 0 2px rgba(255,255,255,.7)}
 @media(min-width:761px){:root[data-skin=gs] .top::before,:root[data-skin=tet] .top::before{right:auto;left:71%}}
 /* khoảng thở dưới hero */
-:root[data-skin] #v-bang-loi .strip{margin-top:24px}
+:root[data-skin] .strip{margin-top:24px}
+:root[data-skin] .vhead{margin-bottom:30px}:root[data-skin] #v-bao-loi .lsw{margin-bottom:26px}
+:root[data-skin] .vhead b{color:#ffe28a!important}
+:root[data-skin] #fx{z-index:1}:root[data-skin] main{position:relative;z-index:2}:root[data-skin] .top{z-index:3}:root[data-skin] .vhead p,:root[data-skin] .tbar .hwrap p{position:relative}
 @media(prefers-reduced-motion:reduce){:root[data-skin] .top::after,:root[data-skin] .top::before{animation:none}}
 .mtests{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.mtests b{display:block;font-weight:500}.mtests small{display:block;color:var(--mut);font-size:13px}
 </style>
@@ -1287,8 +1291,9 @@ function route(){const old=view;view=VIEWS.includes(location.hash.slice(1))?loca
  if(view==='bang-loi')$('#detailHome').appendChild($('#detail'));if(view==='tiep-nhan')$('#detailHome2').appendChild($('#detail'));
  $('#detail').classList.remove('open');if(view==='bao-loi')applyFmode();renderCur();window.scrollTo(0,0)}
 function heroFit(){const de=document.documentElement;if(!de.dataset.skin){de.style.removeProperty('--hh');return}
- const v=document.querySelector('.view:not(.hide)');if(!v)return;const a=v.querySelector('.lsw')||v.querySelector('h1');if(!a||!a.offsetParent){de.style.setProperty('--hh','190px');return}
- const b=a.getBoundingClientRect().bottom+scrollY;de.style.setProperty('--hh',Math.round(b+14)+'px')}
+ const v=document.querySelector('.view:not(.hide)');if(!v)return;let m=0;
+ for(const q of ['.vhead','.tbar .hwrap','.lsw']){const e=v.querySelector(q);if(e&&e.offsetParent){m=Math.max(m,e.getBoundingClientRect().bottom+scrollY)}}
+ de.style.setProperty('--hh',(m?Math.round(m+14):190)+'px')}
 addEventListener('resize',heroFit);addEventListener('hashchange',()=>setTimeout(heroFit,60));setInterval(heroFit,700);
 addEventListener('hashchange',route);
 function renderCur(){if(!acct)return;renderBadges();renderGreet();if(view==='bang-loi')renderList();else if(view==='tiep-nhan')renderTN();else if(view==='checklist')renderCL();else if(view==='thong-ke')renderStats();else if(view==='bao-loi')renderFormLists();else{renderSettings();renderMail();renderSkin()}}
@@ -1303,11 +1308,11 @@ function tnBtns(b){if(!isHandler())return '';let x=[];
  return x.length?`<div class="cfoot">${x.map(y=>`<button type="button" class="btn ${y[2]?'pri':''}" data-qb="${y[0]}" data-id="${esc(b.id)}">${y[1]}</button>`).join('')}</div>`:''}
 function tagList(b){const qa=(b.qa||[]).length;return `${isNew24(b)?'<span class="pl nw">Mới</span>':''}${b.guide&&b.guide.text?'<span class="pl gd2">Đã hướng dẫn</span>':''}${isClarify(b)?'<span class="pl warn">Cần làm rõ</span>':''}${isSupplied(b)?'<span class="pl sup">Đã bổ sung</span>':''}${(b.dupOf||[]).length&&OPEN.includes(b.status)?'<span class="pl warn">Có thể trùng</span>':''}${qa?`<span class="qn">${qa} hỏi đáp</span>`:''}${b.sample?'<span class="pl">Mẫu</span>':''}<span class="sv2">● ${esc(sevN(b.severity))}</span>`}
 function card(b,tn){const ms=b.media||[],th=ms.map(thumbOf).find(Boolean);
- return `<div class="card" data-sv="${esc(b.severity)}" data-id="${esc(b.id)}" aria-current="${sel===b.id}"><div>
+ return `<div class="card" data-sv="${esc(b.severity)}" data-id="${esc(b.id)}" aria-current="${sel===b.id}"><div class="cmain">
  <button type="button" class="t">${esc(b.title)}</button>
- <div class="stl"><i style="background:${stDot(b.status)}"></i>${esc(stN(b.status))}<em>${esc(reporterOf(b))} · ${fmtTime(b.createdAt)}</em></div>
- <div class="tags">${tagList(b)}</div></div>
+ <div class="stl"><i style="background:${stDot(b.status)}"></i>${esc(stN(b.status))}<em>${esc(reporterOf(b))} · ${fmtTime(b.createdAt)}</em></div></div>
  ${ms.length?(th?`<img class="thumb" src="${esc(th)}" alt="" loading="lazy">`:`<span class="thumb">${ms.length} tệp</span>`):''}
+ <div class="tags">${tagList(b)}</div>
  ${tn?tnBtns(b):''}</div>`}
 function listClick(e){if(e.target.closest('select,[data-qb]'))return;const c=e.target.closest('.card');if(!c)return;sel=c.dataset.id;renderCur();$('#detail').classList.add('open');$('#detail').scrollTop=0}
 async function quickStatus(e){const s=e.target.closest('[data-qs]');if(!s)return;const b=fb(s.dataset.qs);if(b&&s.value!==b.status)await setStatus(b,s.value)}

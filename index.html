@@ -1251,7 +1251,7 @@ const myRole=()=>acct&&acct.role==='handler'?'handler':acct&&acct.role==='admin'
 const reporterOf=b=>b.reporterName||'Không rõ';
 const triOf=b=>b.type==='feature'?'accepted':(b.triage&&b.triage.state)||(b.status==='new'?'pending':b.status==='rejected'?'rejected':'accepted');
 const isClarify=b=>b.type==='feature'?(!!b.clar&&OPENF(b)):triOf(b)==='clarify';
-const isNew24=b=>Date.now()-(b.createdAt||0)<864e5;
+const isNew24=b=>Date.now()-(b.createdAt||0)<864e5&&!['closed','rejected','fdone','fno'].includes(b.status);
 const stDot=st=>({new:'#b9770e',review:'#b9770e',fclar:'#b9770e',confirmed:'#2f6fb5',fixing:'#2f6fb5',plan:'#2f6fb5',retest:'#6a4fb3',closed:'#2e7d32',fdone:'#2e7d32'})[st]||'#8a8280';
 const isSupplied=b=>b.waiting==='handler';
 const isF=b=>!!b&&b.type==='feature';

@@ -160,13 +160,13 @@ body:not(.locked) #gate{display:none}
   </a>
   <span class="dot" id="driveDot" data-s="warn"><i></i><span id="driveDotT">Đang kiểm tra Drive</span></span>
   <nav class="nav" aria-label="Chính">
-   <a href="#bang-loi" data-v="bang-loi">Bảng lỗi</a>
+   <a href="#bang-loi" data-v="bang-loi">Tổng quan</a>
    <a href="#tiep-nhan" data-v="tiep-nhan">Tiếp nhận<span class="nb hide" data-nb></span></a>
    <a href="#checklist" data-v="checklist">Checklist</a>
    <a href="#thong-ke" data-v="thong-ke">Thống kê</a>
    <a href="#cai-dat" data-v="cai-dat">Cài đặt</a>
    <button type="button" class="nbell" id="bell2" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 17h12l-1.6-2.4V10a4.4 4.4 0 10-8.8 0v4.6z"/><path d="M10 20a2 2 0 004 0"/></svg>Thông báo<span class="nb warn hide" id="bell2N"></span></button>
-   <a href="#bao-loi" data-v="bao-loi" class="cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 5v14M5 12h14"/></svg>Báo lỗi</a>
+   <a href="#bao-loi" data-v="bao-loi" class="cta" aria-label="Thêm mới"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 5v14M5 12h14"/></svg><span class="sr">Thêm mới</span></a>
   </nav>
   <span class="acct"><button type="button" class="bell" id="bell" aria-label="Thông báo" aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 17h12l-1.6-2.4V10a4.4 4.4 0 10-8.8 0v4.6z"/><path d="M10 20a2 2 0 004 0"/></svg><span class="bn hide" id="bellN"></span></button><span>Chào <b id="meName"></b></span><button type="button" id="logout">Đăng xuất</button></span>
   <a href="#cai-dat" data-v="cai-dat" class="gear" aria-label="Cài đặt"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></a>
@@ -229,9 +229,9 @@ body:not(.locked) #gate{display:none}
 </section>
 
 <nav class="tabs" aria-label="Chính (điện thoại)">
- <a href="#bang-loi" data-v="bang-loi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Bảng lỗi</a>
+ <a href="#bang-loi" data-v="bang-loi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Tổng quan</a>
  <a href="#tiep-nhan" data-v="tiep-nhan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10l2 2 4-4"/></svg>Tiếp nhận<span class="nb hide" data-nb></span></a>
- <a href="#bao-loi" data-v="bao-loi" class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 5v14M5 12h14"/></svg>Báo lỗi</a>
+ <a href="#bao-loi" data-v="bao-loi" class="plus" aria-label="Thêm mới"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 5v14M5 12h14"/></svg></a>
  <a href="#checklist" data-v="checklist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l2 2 3-3M4 13l2 2 3-3M12 7h8M12 14h8M5 20h15"/></svg>Checklist</a>
  <a href="#thong-ke" data-v="thong-ke"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Thống kê</a>
 </nav>
@@ -354,10 +354,11 @@ body:not(.locked) #gate{display:none}
 .dfoot .btn:not(.pri){background:var(--bg)}
 </style>
 <section class="view wrap" id="v-bang-loi">
- <div class="vhead"><div><h1 id="listTitle">Bảng lỗi</h1><p id="listSub" class="mut">Đang mở kho dữ liệu…</p></div></div>
+ <div class="vhead"><div><h1 id="listTitle">Tổng quan</h1><p id="listSub" class="mut">Đang mở kho dữ liệu…</p></div></div>
+ <div class="lsw" id="lsw" role="group" aria-label="Chọn loại nội dung"><button type="button" data-m="bug" class="on">Lỗi</button><button type="button" data-m="ft">Tính năng</button></div>
  <div class="strip" id="strip"></div>
  <div class="filters">
-  <input id="q" type="search" placeholder="Tìm mã lỗi, tiêu đề, nội dung…" aria-label="Tìm lỗi">
+  <div class="srch"><input id="q" type="search" placeholder="Tìm nhanh" aria-label="Tìm nhanh"></div>
   <select id="fMod" class="sel" aria-label="Lọc phân loại"></select>
   <select id="fSev" class="sel" aria-label="Lọc mức độ"></select>
  </div>
@@ -371,7 +372,9 @@ body:not(.locked) #gate{display:none}
 <!-- TIẾP NHẬN -->
 <section class="view wrap hide" id="v-tiep-nhan">
  <div class="vhead"><div><h1 id="tnTitle">Tiếp nhận & làm rõ</h1><p class="mut">Người tiếp nhận duyệt lỗi trước khi đưa vào luồng sửa, hỏi lại tester ngay trong từng lỗi.</p></div></div>
+ <div class="lsw" id="tsw" role="group" aria-label="Chọn loại nội dung"><button type="button" data-m="bug" class="on">Lỗi</button><button type="button" data-m="ft">Tính năng</button></div>
  <div class="strip" id="tnStrip"></div>
+ <div class="filters tnf"><div class="srch"><input id="tq" type="search" placeholder="Tìm nhanh" aria-label="Tìm nhanh"></div><select id="tMod" class="sel ftonly" aria-label="Lọc phân loại"></select><select id="tSev" class="sel ftonly" aria-label="Lọc mức độ"></select></div>
  <div class="board"><div class="list" id="tnList"></div><div id="detailHome2"></div></div>
 </section>
 
@@ -499,29 +502,29 @@ details.hs summary{cursor:pointer;font-weight:700;color:var(--mut);font-size:14p
 .dfoot .btn:not(.pri){background:var(--bg)}
 </style>
 <section class="view wrap hide" id="v-bao-loi">
- <div class="vhead"><div><h1>Báo lỗi mới</h1><p>Người báo: <b id="formWho"></b> · Ô có dấu <b style="color:var(--red)">*</b> là bắt buộc. Bản nháp tự lưu.</p></div></div>
+ <div class="vhead"><div><h1 id="addH">Lựa chọn nội dung</h1><p>Người báo: <b id="formWho"></b> · Ô có dấu <b style="color:var(--red)">*</b> là bắt buộc. Bản nháp tự lưu.</p></div><button type="button" class="xbtn" id="addX" aria-label="Đóng trang, nội dung đang nhập vẫn được lưu nháp">×</button></div>
+ <div class="lsw" id="asw" role="group" aria-label="Chọn loại nội dung"><button type="button" data-m="bug" class="on">Báo lỗi</button><button type="button" data-m="ft">Tính năng</button></div>
+ <p class="asd" id="asDesc"></p>
  <div class="fgrid">
  <form class="form" id="form" novalidate>
   <div class="fld"><label for="f-title">Tiêu đề <em>*</em></label><div id="dupBox" class="dupb hide" role="status" aria-live="polite"></div><input id="f-title" maxlength="140" placeholder=""></div>
   <div class="fld"><label for="f-mod">Phân loại <em>*</em></label><button type="button" id="catBtn" class="catbtn" aria-haspopup="dialog" aria-expanded="false"><span id="catBtnT" class="ph">Chạm để tìm hoặc chọn phân loại…</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><select id="f-mod" hidden tabindex="-1" aria-hidden="true"></select></div>
   <div class="fld"><label>Mức độ <em>*</em></label><div class="sevs" id="f-sev"></div></div>
-  <div class="fld"><label for="f-desc">Mô tả chi tiết lỗi <i>(tùy chọn)</i></label><textarea id="f-desc" placeholder=""></textarea></div>
-  <div class="fld"><label for="f-act">Kết quả lỗi <em>*</em></label><textarea id="f-act" placeholder="" style="min-height:64px"></textarea></div>
-  <div class="fld"><label for="f-exp">Kết quả mong muốn <i>(tùy chọn)</i></label><textarea id="f-exp" placeholder="" style="min-height:56px"></textarea></div>
-  <div class="fld"><label>Các bước tester thao tác <i>(tùy chọn)</i></label><ol class="steps" id="f-steps"></ol><button type="button" class="btn sm" id="addStep">+ Thêm bước</button></div>
+  <div class="fld"><label for="f-desc" id="lbDesc">Mô tả <em>*</em></label><textarea id="f-desc" placeholder=""></textarea></div>
+  <div class="fld" id="fldExp"><label for="f-exp">Kết quả mong muốn <i>(tùy chọn)</i></label><textarea id="f-exp" placeholder="" style="min-height:56px"></textarea></div>
+  <div class="fld" id="fldSteps"><label>Các bước tester thao tác <i>(tùy chọn)</i></label><ol class="steps" id="f-steps"></ol><button type="button" class="btn sm" id="addStep">+ Thêm bước</button></div>
   <div class="fld"><label for="f-files">Hình ảnh / video <i>(tùy chọn)</i></label>
    <label class="drop" id="drop"><b>Chọn hoặc kéo ảnh, video vào đây</b><span class="mut" style="font-size:14px">Gửi lỗi được ngay cả khi tệp đang nén. Tệp tự gắn vào lỗi khi xong.</span><input id="f-files" type="file" accept="image/*,video/*" multiple></label>
    <div class="mlist" id="mlist"></div></div>
   <div class="note err hide" id="formErr" role="alert"></div>
   <div class="submit">
-   <button class="btn pri" id="sendBtn" type="submit">Gửi lỗi</button>
-   <button class="btn" type="button" id="clearForm">Xoá form</button>
+   <button class="btn pri" id="sendBtn" type="submit">Thêm</button>
    <span class="mut" id="sendState" aria-live="polite"></span>
   </div>
  </form>
  <aside class="fside" aria-label="Gợi ý báo lỗi">
   <div class="note"><h3 style="font-size:20px;margin-bottom:8px">Báo lỗi để dev sửa nhanh</h3>
-   <ol style="margin:0;padding-left:20px;font-size:14.5px;line-height:1.6"><li>Tiêu đề: chuyện gì + ở đâu + khi nào.</li><li>Kết quả lỗi: ghi đúng thông báo hoặc mã lỗi trên màn hình.</li><li>Các bước: mỗi bước một thao tác, đủ để người khác làm lại.</li><li>Ảnh, video: quay từ lúc bắt đầu thao tác tới khi lỗi xảy ra.</li></ol></div>
+   <ol style="margin:0;padding-left:20px;font-size:14.5px;line-height:1.6"><li>Tiêu đề: chuyện gì + ở đâu + khi nào.</li><li>Mô tả: ghi đúng thông báo hoặc mã lỗi trên màn hình.</li><li>Các bước: mỗi bước một thao tác, đủ để người khác làm lại.</li><li>Ảnh, video: quay từ lúc bắt đầu thao tác tới khi lỗi xảy ra.</li></ol></div>
   <div><h3 style="font-size:20px;margin:18px 0 8px">Lỗi bạn báo gần đây</h3><div id="myRecent" class="list"></div></div>
  </aside>
  </div>
@@ -833,6 +836,50 @@ details.sug>summary{min-height:48px;display:flex;align-items:center;gap:8px;curs
 .tri.clarify{border-color:var(--s1)}
 .bub.t{background:color-mix(in srgb,var(--ind) 10%,var(--bg))}
 .dfoot .btn:not(.pri){background:var(--bg)}
+.cmp{align-items:center!important}
+.cmp textarea{display:block;margin:0!important;box-sizing:border-box;height:42px;min-height:42px;padding:9px 14px!important;line-height:22px!important}
+.cmp .ib{margin:0!important;box-sizing:border-box;line-height:0}
+.cmp .ib svg{display:block}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lsw{display:flex;background:var(--pan);border-radius:12px;padding:3px;margin:0 0 12px;max-width:420px}
+.lsw button{flex:1;border:0;background:transparent;padding:9px 8px;border-radius:10px;font:600 15px "Be Vietnam Pro",sans-serif;color:var(--mut);cursor:pointer}
+.lsw button.on{background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.srch{position:relative;flex:1;min-width:0}
+.srch input{width:100%;padding-left:38px!important;background:no-repeat 12px center url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6361' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");background-size:18px}
+.strip{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;overflow:visible!important}
+.strip button{padding:7px 4px!important;min-width:0}
+.strip button b{font-size:19px!important}
+.strip button span{white-space:normal;line-height:1.2;font-size:12.5px!important}
+#tnStrip{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media(min-width:761px){#strip{grid-template-columns:repeat(6,minmax(0,1fr))!important}#tnStrip{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+.tnf{margin:10px 0}.tnf .ftonly{display:none}.ftmode .tnf .ftonly{display:block}
+.xbtn{position:absolute;right:0;top:0;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:26px;line-height:1;cursor:pointer;color:var(--ink)}
+#v-bao-loi .vhead{position:relative;padding-right:52px}
+.card .tags{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;font-size:12.5px;color:var(--mut);margin:0 0 5px}
+.card .tags .sv2{font-weight:700;color:var(--c)}
+.card .pl{padding:2px 9px;border-radius:999px;background:var(--pan);border:1px solid var(--line);font-size:12.5px;color:var(--ink)}
+.card .pl.gd2{background:#e3f1e5;border-color:#a9d3b0;color:#1f6b33;font-weight:600}
+.card .pl.sup{background:#fff3d6;border-color:#e8cd8a;color:#7a5200}
+.card .pl.warn{background:#fde8e6;border-color:#f0b3ad;color:#a1261c;font-weight:600}
+.card .pl[data-s=closed],.card .pl[data-s=fdone]{background:#e3f1e5;color:#1f6b33}
+.card .t{margin:0 0 4px!important}
+.cfoot .btn{flex:1;min-height:42px}
+.gtt{font-size:13px;font-weight:700;color:var(--mut);margin:14px 0 6px}
+.chip.st[data-s=review],.chip.st[data-s=plan]{border-color:var(--ind);color:var(--ind)}
+.chip.st[data-s=fdone]{border-color:#2f7d3d;color:#2f7d3d}
+.chip.st[data-s=fno]{color:var(--mut)}
+.bub{max-width:88%}
+.bub.me{align-self:flex-start!important;background:#e1ecfa!important;border:1px solid #9dbfe8!important;border-radius:14px!important;border-top-left-radius:4px!important}
+.bub.ot{align-self:flex-end!important;background:#eeeeee!important;border:1px solid #cfcfcf!important;border-radius:14px!important;border-top-right-radius:4px!important}
+.nxt{position:sticky;bottom:calc(78px + env(safe-area-inset-bottom,0px));display:block;margin:14px auto 0;width:max-content;max-width:90%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 18px;font:600 14px "Be Vietnam Pro",sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.18);z-index:3}
+.nxt.nofoot{bottom:16px}.nxt.dim{opacity:.45}
+@media(min-width:961px){.nxt{display:none}}
+.asd{margin:-4px 0 14px;font-size:14.5px;color:var(--mut);line-height:1.5;max-width:560px}
+.dbar .no{font-size:12.5px;color:var(--mut);font-weight:600}
+.filters .srch{flex:1 1 100%}
+.filters .srch input{flex:none;width:100%}
+@media(min-width:761px){.filters .srch{flex:2 1 260px}}
 </style>
 <div id="tour" class="hide" role="dialog" aria-modal="true" aria-labelledby="tourT"><div class="spot"></div><div class="tcard bot"><div class="dots" id="tourDots"></div><div class="tn" id="tourN"></div><h3 id="tourT"></h3><p id="tourD"></p><div class="tb"><button class="btn sm" type="button" id="tourSkip">Bỏ qua</button><button class="btn sm" type="button" id="tourPrev">← Trước</button><button class="btn sm pri" type="button" id="tourNext">Tiếp →</button></div></div></div>
 
@@ -898,7 +945,10 @@ function mkQ(c,w,o,l){return{
 var db={collection:function(c){return mkQ(c,[],null,0)},doc:function(p){return{
  get:async function(){var r=await call('get',{path:p});if(r.data==null)docs.delete(p);else docs.set(p,r.data);return{exists:r.data!=null,id:nid(p),data:function(){return clone(r.data)}}},
  set:async function(d){var r=await call('set',{path:p,data:clone(d)});docs.set(p,r.data);if(r.rev===rev+1)rev=r.rev;notify();setTimeout(poll,50)},
+ cached:function(){return docs.has(p)?snapDoc(p):null},
  update:async function(d){var r=await call('update',{path:p,data:clone(d)});docs.set(p,r.data);if(r.rev===rev+1)rev=r.rev;notify();setTimeout(poll,50)},
+ updateFast:function(d){var o=docs.get(p);if(o==null)return this.update(d);var n=clone(o),k;for(k in d)n[k]=clone(d[k]);docs.set(p,n);notify();var self=this;
+  return call('update',{path:p,data:clone(d)}).then(function(r){docs.set(p,r.data);if(r.rev===rev+1)rev=r.rev;setTimeout(poll,50)},function(e){return self.get().then(function(){notify()},function(){}).then(function(){throw e})})},
  delete:async function(){await call('delete',{path:p});docs.delete(p);notify();setTimeout(poll,50)},
  onSnapshot:function(cb){var rec={p:p,cb:cb};dLs.add(rec);if(loaded)setTimeout(function(){if(dLs.has(rec))cb(snapDoc(p))},0);return function(){dLs.delete(rec)}}}}};
 
@@ -946,10 +996,12 @@ const catId=id=>id==='ui'?'map':CATS.some(c=>c[0]===id)?id:'other';
 const modN=id=>CATS.find(c=>c[0]===catId(id))[1];
 const SEV=[['s1','Nghiêm trọng'],['s2','Cao'],['s3','Trung bình'],['s4','Thấp']];
 const sevN=id=>(SEV.find(s=>s[0]===id)||SEV[3])[1];
-const ST=[['new','Mới'],['confirmed','Đã xác nhận'],['fixing','Đang sửa'],['retest','Chờ test lại'],['closed','Đã đóng'],['rejected','Từ chối']];
+const ST=[['new','Mới'],['confirmed','Đã xác nhận'],['fixing','Đang sửa'],['retest','Chờ test lại'],['closed','Đã đóng'],['rejected','Từ chối'],['review','Đang xem xét'],['plan','Sẽ làm'],['fdone','Đã làm'],['fno','Không làm'],['fclar','Cần làm rõ']];
 const stN=id=>(ST.find(s=>s[0]===id)||ST[0])[1];
 const OPEN=['new','confirmed','fixing','retest'];
 const FLOW={new:[['fixing','Bắt đầu sửa']],confirmed:[['fixing','Bắt đầu sửa']],fixing:[['retest','Đã sửa, nhờ test lại']],retest:[['closed','Test đạt, đóng lỗi'],['fixing','Vẫn còn lỗi']],closed:[['fixing','Mở lại']],rejected:[['new','Mở lại']]};
+const FLOWF={new:[['plan','Sẽ làm'],['fno','Không làm']],fclar:[['plan','Sẽ làm'],['fno','Không làm']],review:[['plan','Sẽ làm'],['fno','Không làm']],plan:[['fdone','Đã làm']],fdone:[['plan','Mở lại']],fno:[['plan','Mở lại']]};
+const flowOf=b=>(isF(b)?FLOWF:FLOW)[b.status]||[];
 const ROLE={admin:'Quản trị',tester:'Tester',handler:'Người tiếp nhận'};
 const GROUPS=[
  ['login',['Đăng nhập qua cổng Zing ID','Đăng nhập Google, Apple, Facebook','Chơi ngay (tài khoản khách) và liên kết tài khoản sau','Đổi 4G ↔ Wi-Fi giữa trận, tự kết nối lại, giữ nguyên trạng thái nhân vật','Hàng chờ (queue) khi máy chủ đầy','Đăng nhập trên thiết bị thứ hai thì thiết bị cũ tự đăng xuất']],
@@ -968,8 +1020,8 @@ const PEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 
 /* ---------- TRẠNG THÁI ---------- */
 let mcpDone=false,db=null,assets=null,mcp=null,claudeId=null;
-let bugs=[],checks=[],accounts={},logs=[],driveCfg={},loaded=false,accLoaded=false,sel=null,media=[],qaMedia=[],busy=false,view='bang-loi';
-let filt={st:'open',sev:'',mod:'',who:'',q:''},tnQ='pending',triSel=null,triFor=null,editId=null,formCheck=null;
+let bugs=[],feats=[],checks=[],accounts={},logs=[],driveCfg={},loaded=false,accLoaded=false,sel=null,media=[],qaMedia=[],busy=false,view='bang-loi';
+let lmode=LS.get('lmode','bug'),tmode=LS.get('tmode','bug'),fmode='bug',prevView='bang-loi',fst='open',tnF='new',tnqs='',filt={st:'open',sev:'',mod:'',who:'',q:''},tnQ='pending',triSel=null,triFor=null,editId=null,formCheck=null;
 let session=LS.get('session',null),acct=null,expired=false;
 const TTL=2*3600e3;let known=LS.get('known',[]);
 const live=()=>session&&Date.now()-(session.last||session.t||0)<TTL;
@@ -990,9 +1042,14 @@ const meN=()=>acct?acct.name:'';
 const isHandler=()=>acct&&(acct.role==='handler'||acct.role==='admin');
 const myRole=()=>acct&&acct.role==='handler'?'handler':acct&&acct.role==='admin'?(cfg.role||'tester'):'tester';
 const reporterOf=b=>b.reporterName||'Không rõ';
-const triOf=b=>(b.triage&&b.triage.state)||(b.status==='new'?'pending':b.status==='rejected'?'rejected':'accepted');
-const isClarify=b=>triOf(b)==='clarify';
+const triOf=b=>b.type==='feature'?'accepted':(b.triage&&b.triage.state)||(b.status==='new'?'pending':b.status==='rejected'?'rejected':'accepted');
+const isClarify=b=>b.type==='feature'?b.status==='fclar':triOf(b)==='clarify';
 const isSupplied=b=>b.waiting==='handler';
+const isF=b=>!!b&&b.type==='feature';
+const fb=id=>bugs.find(x=>x.id===id)||feats.find(x=>x.id===id);
+const ALL=()=>bugs.concat(feats);
+const isDone=b=>['closed','rejected','fdone','fno'].includes(b.status);
+const OPENF=b=>['new','fclar','review','plan'].includes(b.status);
 const people=()=>Object.values(accounts).filter(a=>a.active!==false);
 const okThumb=s=>typeof s==='string'&&/^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(s)&&s.length<20000;
 const catKey=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
@@ -1054,28 +1111,32 @@ $('#logout').onclick=()=>{log('đăng xuất');session=null;expired=false;LS.set
 
 /* ---------- ĐIỀU HƯỚNG ---------- */
 const VIEWS=['bang-loi','tiep-nhan','bao-loi','checklist','thong-ke','cai-dat'];
-function route(){view=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'bang-loi';
+function route(){const old=view;view=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'bang-loi';if(old&&old!==view&&old!=='bao-loi')prevView=old;
  VIEWS.forEach(x=>$('#v-'+x).classList.toggle('hide',x!==view));
  $$('[data-v]').forEach(a=>{if(a.dataset.v===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(view==='bang-loi')$('#detailHome').appendChild($('#detail'));if(view==='tiep-nhan')$('#detailHome2').appendChild($('#detail'));
- $('#detail').classList.remove('open');renderCur();window.scrollTo(0,0)}
+ $('#detail').classList.remove('open');if(view==='bao-loi')applyFmode();renderCur();window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 function renderCur(){if(!acct)return;renderBadges();if(view==='bang-loi')renderList();else if(view==='tiep-nhan')renderTN();else if(view==='checklist')renderCL();else if(view==='thong-ke')renderStats();else if(view==='bao-loi')renderFormLists();else renderSettings()}
-function renderBadges(){const n=bugs.filter(b=>triOf(b)==='pending'&&OPEN.includes(b.status)).length;$$('[data-nb]').forEach(x=>{x.textContent=n;x.classList.toggle('hide',!n)})}
+function renderBadges(){const n=bugs.filter(b=>triOf(b)==='pending'&&OPEN.includes(b.status)).length+feats.filter(b=>b.status==='new').length;$$('[data-nb]').forEach(x=>{x.textContent=n;x.classList.toggle('hide',!n)})}
 
 /* ---------- THẺ LỖI ---------- */
 const qsel=b=>`<select class="qs" data-s="${esc(b.status)}" data-qs="${esc(b.id)}" aria-label="Đổi trạng thái ${esc(b.code)}">${ST.map(s=>`<option value="${s[0]}"${s[0]===b.status?' selected':''}>${s[1]}</option>`).join('')}</select>`;
 function thumbOf(m){return m.thumb&&okThumb(m.thumb)?m.thumb:m.asset&&m.kind==='image'?'/_blob/'+encodeURIComponent(m.asset.id):''}
-function card(b){const qa=(b.qa||[]).length,ms=b.media||[],th=ms.map(thumbOf).find(Boolean);
+function tnBtns(b){if(!isHandler())return '';let x=[];
+ if(isF(b)){if(b.status==='new'||b.status==='review')x=[['plan','Sẽ làm',1],['fno','Không làm',0]];else if(b.status==='plan')x=[['fdone','Đã làm',1]]}
+ else if((triOf(b)==='pending'||triOf(b)==='clarify')&&OPEN.includes(b.status))x=[['accept','Tiếp nhận',1],['reject','Từ chối',0]];
+ return x.length?`<div class="cfoot">${x.map(y=>`<button type="button" class="btn ${y[2]?'pri':''}" data-qb="${y[0]}" data-id="${esc(b.id)}">${y[1]}</button>`).join('')}</div>`:''}
+function card(b,tn){const qa=(b.qa||[]).length,ms=b.media||[],th=ms.map(thumbOf).find(Boolean);
  return `<div class="card" data-sv="${esc(b.severity)}" data-id="${esc(b.id)}" aria-current="${sel===b.id}"><div>
- <div class="meta"><span class="code">${esc(b.code)}</span><span class="sv">${esc(sevN(b.severity))}</span>${isClarify(b)?'<span class="chip warn">Cần làm rõ</span>':''}${isSupplied(b)?'<span class="chip sup">Đã bổ sung</span>':''}${(b.dupOf||[]).length&&OPEN.includes(b.status)?'<span class="chip" style="border-color:var(--s2);color:var(--s2)">Có thể trùng</span>':''}${qa?`<span class="chip">${ICQ}${qa} hỏi đáp</span>`:''}${b.sample?'<span class="chip">Mẫu</span>':''}</div>
  <button type="button" class="t">${esc(b.title)}</button>
+ <div class="tags"><span class="sv2">● ${esc(sevN(b.severity))}</span><span class="pl" data-s="${esc(b.status)}">${esc(stN(b.status))}</span>${b.guide&&b.guide.text?'<span class="pl gd2">Đã hướng dẫn</span>':''}${isClarify(b)&&!isF(b)?'<span class="pl warn">Cần làm rõ</span>':''}${isSupplied(b)?'<span class="pl sup">Đã bổ sung</span>':''}${(b.dupOf||[]).length&&OPEN.includes(b.status)?'<span class="pl warn">Có thể trùng</span>':''}${qa?`<span>${qa} hỏi đáp</span>`:''}${b.sample?'<span class="pl">Mẫu</span>':''}</div>
  <div class="meta"><span>${esc(reporterOf(b))}</span><span>${fmtTime(b.createdAt)}</span></div></div>
  ${ms.length?(th?`<img class="thumb" src="${esc(th)}" alt="" loading="lazy">`:`<span class="thumb">${ms.length} tệp</span>`):''}
- <div class="cfoot">${qsel(b)}</div></div>`}
-function listClick(e){if(e.target.closest('select'))return;const c=e.target.closest('.card');if(!c)return;sel=c.dataset.id;renderCur();$('#detail').classList.add('open');$('#detail').scrollTop=0}
-async function quickStatus(e){const s=e.target.closest('[data-qs]');if(!s)return;const b=bugs.find(x=>x.id===s.dataset.qs);if(b&&s.value!==b.status)await setStatus(b,s.value)}
-async function setStatus(b,to){await patch(b.id,cur=>{const f={status:to},tri=triOf(cur);
+ ${tn?tnBtns(b):''}</div>`}
+function listClick(e){if(e.target.closest('select,[data-qb]'))return;const c=e.target.closest('.card');if(!c)return;sel=c.dataset.id;renderCur();$('#detail').classList.add('open');$('#detail').scrollTop=0}
+async function quickStatus(e){const s=e.target.closest('[data-qs]');if(!s)return;const b=fb(s.dataset.qs);if(b&&s.value!==b.status)await setStatus(b,s.value)}
+async function setStatus(b,to){await patch(b.id,cur=>{const f={status:to},tri=triOf(cur);if(isF(cur))return f;
   if(to==='rejected')f.triage=Object.assign({},cur.triage||{},{state:'rejected',by:meN(),at:Date.now()});
   else if(to!=='new'&&tri!=='accepted'){f.triage=Object.assign({},cur.triage||{},{state:'accepted',by:meN(),at:Date.now()});f.waiting=''}
   return f},`chuyển sang "${stN(to)}"`);log('đổi trạng thái → '+stN(to),b.code);toast(b.code+': '+stN(to))}
@@ -1085,23 +1146,30 @@ opts($('#fSev'),SEV,'Mọi mức độ');
 $('#q').oninput=e=>{filt.q=e.target.value.trim().toLowerCase();renderList()};
 $('#fSev').onchange=e=>{filt.sev=e.target.value;renderList()};
 $('#fMod').onchange=e=>{filt.mod=e.target.value;renderList()};
-const STRIP=[['open','Đang mở',b=>OPEN.includes(b.status)],['s1','Nghiêm trọng',b=>OPEN.includes(b.status)&&b.severity==='s1'],['clarify','Cần làm rõ',isClarify],['retest','Chờ test lại',b=>b.status==='retest'],['done','Đã đóng',b=>b.status==='closed'||b.status==='rejected'],['all','Tất cả',()=>true]];
-function shown(){const f=STRIP.find(s=>s[0]===filt.st)[2];return bugs.filter(b=>f(b)&&(!filt.sev||b.severity===filt.sev)&&(!filt.mod||catId(b.module)===filt.mod)&&(!filt.who||reporterOf(b)===filt.who)&&(!filt.q||[b.code,b.title,b.desc,b.actual,b.expected,reporterOf(b)].join(' ').toLowerCase().includes(filt.q)))
+const STRIP=[['open','Đang mở',b=>OPEN.includes(b.status),1],['new','Mới',b=>b.status==='new'||b.status==='confirmed'],['fixing','Đang sửa',b=>b.status==='fixing'],['retest','Chờ test',b=>b.status==='retest'],['closed','Đã đóng',b=>b.status==='closed'],['rejected','Từ chối',b=>b.status==='rejected'],['all','Tổng',()=>true]];
+const FSTRIP=[['open','Đang mở',OPENF,1],['new','Mới',b=>b.status==='new'],['fclar','Cần làm rõ',b=>b.status==='fclar'],['review','Xem xét',b=>b.status==='review'],['plan','Sẽ làm',b=>b.status==='plan'],['fdone','Đã làm',b=>b.status==='fdone'],['fno','Không làm',b=>b.status==='fno']];
+const SRCH=b=>[b.code,b.title,b.desc,b.actual,b.expected,reporterOf(b)].join(' ').toLowerCase();
+function shown(){const ft=lmode==='ft',S=ft?FSTRIP:STRIP,f=S.find(s=>s[0]===(ft?fst:filt.st))[2];return (ft?feats:bugs).filter(b=>f(b)&&(!filt.sev||b.severity===filt.sev)&&(!filt.mod||catId(b.module)===filt.mod)&&(!filt.who||reporterOf(b)===filt.who)&&(!filt.q||SRCH(b).includes(filt.q)))
  .sort((a,b)=>a.severity.localeCompare(b.severity)||(isClarify(b)-isClarify(a))||b.createdAt-a.createdAt)}
+function setMode(w,m){if(w==='l'){lmode=m;LS.set('lmode',m)}else{tmode=m;LS.set('tmode',m)}sel=null;$('#detail').classList.remove('open');renderCur()}
 function renderList(){
+ const ft=lmode==='ft',S=ft?FSTRIP:STRIP,cur=ft?fst:filt.st,D=ft?feats:bugs;
+ $$('#lsw button').forEach(x=>x.classList.toggle('on',x.dataset.m===lmode));
  opts($('#fMod'),sortedCats().map(c=>[c[0],c[1]]),'Mọi phân loại',filt.mod);
- $('#strip').innerHTML=STRIP.map(s=>`<button type="button" data-st="${s[0]}" aria-pressed="${filt.st===s[0]}"><b>${bugs.filter(s[2]).length}</b><span>${s[1]}</span></button>`).join('');
- const whoL=[...new Set([meN(),...people().filter(a=>a.role!=='handler').map(a=>a.name),...bugs.map(reporterOf)])].filter(Boolean);
+ $('#strip').innerHTML=S.filter(s=>!s[3]).map(s=>`<button type="button" data-st="${s[0]}" aria-pressed="${cur===s[0]}"><b>${D.filter(s[2]).length}</b><span>${s[1]}</span></button>`).join('');
+ const whoL=[...new Set([meN(),...people().filter(a=>a.role!=='handler').map(a=>a.name),...D.map(reporterOf)])].filter(Boolean);
  $('#fWho').innerHTML=`<button type="button" data-w="" aria-pressed="${!filt.who}">Tất cả</button>`+whoL.map(n=>`<button type="button" data-w="${esc(n)}" aria-pressed="${filt.who===n}">${n===meN()?'Của tôi':esc(n)}</button>`).join('');
- const open=bugs.filter(b=>OPEN.includes(b.status)),crit=open.filter(b=>b.severity==='s1').length,cl=bugs.filter(isClarify).length;
- if(loaded){$('#listTitle').textContent=open.length?`${open.length} lỗi đang mở${crit?`, ${crit} nghiêm trọng`:''}`:'Chưa có lỗi nào đang mở';
-  $('#listSub').textContent=(cl?`${cl} lỗi đang cần tester làm rõ. `:'')+`Cập nhật trực tiếp cho cả nhóm · ${bugs.length} lỗi đã ghi`}
+ const open=D.filter(ft?OPENF:b=>OPEN.includes(b.status)),crit=open.filter(b=>b.severity==='s1').length,cl=bugs.filter(isClarify).length;
+ if(loaded){$('#listTitle').textContent=ft?(open.length?`${open.length} tính năng đang chờ`:'Chưa có tính năng nào đang chờ'):(open.length?`${open.length} lỗi đang mở${crit?`, ${crit} nghiêm trọng`:''}`:'Chưa có lỗi nào đang mở');
+  $('#listSub').textContent=ft?`Cập nhật trực tiếp cho cả nhóm · ${feats.length} tính năng đã đề xuất`:(cl?`${cl} lỗi đang cần tester làm rõ. `:'')+`Cập nhật trực tiếp cho cả nhóm · ${bugs.length} lỗi đã ghi`}
  const L=shown(),groups=sortedCats().map(c=>[c,L.filter(b=>catId(b.module)===c[0])]).filter(g=>g[1].length).sort((a,b)=>a[1][0].severity.localeCompare(b[1][0].severity)||b[1].length-a[1].length);
  $('#foldAll').textContent=groups.length&&groups.every(g=>shut.has(g[0][0]))?'Mở tất cả':'Thu gọn tất cả';
- $('#list').innerHTML=!loaded?'<div class="empty">Đang tải bảng lỗi…</div>':groups.length?groups.map(([c,G])=>`<section class="grp${shut.has(c[0])?' shut':''}"><button class="gh" type="button" data-g="${c[0]}" aria-expanded="${!shut.has(c[0])}">${CHEV}<span>${esc(c[1])}</span><span class="n">${G.length}</span><span class="dots" aria-hidden="true">${G.slice(0,8).map(b=>`<i style="background:var(--${esc(b.severity)})"></i>`).join('')}</span></button><div class="gb">${G.map(card).join('')}</div></section>`).join(''):`<div class="empty">Không có lỗi nào khớp bộ lọc.<br><a class="btn pri" href="#bao-loi" style="margin-top:12px">Báo lỗi mới</a></div>`;
+ $('#list').innerHTML=!loaded?'<div class="empty">Đang tải…</div>':groups.length?groups.map(([c,G])=>`<section class="grp${shut.has(c[0])?' shut':''}"><button class="gh" type="button" data-g="${c[0]}" aria-expanded="${!shut.has(c[0])}">${CHEV}<span>${esc(c[1])}</span><span class="n">${G.length}</span><span class="dots" aria-hidden="true">${G.slice(0,8).map(b=>`<i style="background:var(--${esc(b.severity)})"></i>`).join('')}</span></button><div class="gb">${G.map(b=>card(b)).join('')}</div></section>`).join(''):`<div class="empty">Không có ${ft?'tính năng':'lỗi'} nào khớp bộ lọc.<br><a class="btn pri" href="#bao-loi" style="margin-top:12px">Thêm mới</a></div>`;
  if(!L.some(b=>b.id===sel)&&innerWidth>960)sel=(groups[0]&&groups[0][1][0]||{}).id||null;
  renderDetail()}
-$('#strip').onclick=e=>{const b=e.target.closest('[data-st]');if(b){filt.st=b.dataset.st;renderList()}};
+$('#lsw').onclick=e=>{const b=e.target.closest('[data-m]');if(b&&b.dataset.m!==lmode)setMode('l',b.dataset.m)};
+$('#tsw').onclick=e=>{const b=e.target.closest('[data-m]');if(b&&b.dataset.m!==tmode)setMode('t',b.dataset.m)};
+$('#strip').onclick=e=>{const b=e.target.closest('[data-st]');if(b){const k=b.dataset.st,cur=lmode==='ft'?fst:filt.st,v=cur===k&&k!=='open'?'open':k;if(lmode==='ft')fst=v;else filt.st=v;renderList()}};
 $('#fWho').onclick=e=>{const b=e.target.closest('[data-w]');if(b){filt.who=b.dataset.w;renderList()}};
 $('#list').onclick=e=>{const g=e.target.closest('[data-g]');if(g){const id=g.dataset.g;shut.has(id)?shut.delete(id):shut.add(id);LS.set('shut',[...shut]);renderList();return}listClick(e)};
 $('#list').onchange=quickStatus;
@@ -1109,23 +1177,37 @@ $('#foldAll').onclick=()=>{const ids=$$('#list [data-g]').map(x=>x.dataset.g),al
 
 /* ---------- TIẾP NHẬN ---------- */
 const TNQ=[['pending','Chờ duyệt',b=>triOf(b)==='pending'&&OPEN.includes(b.status)],['clarify','Chờ tester trả lời',isClarify],['accepted','Đã tiếp nhận, đang mở',b=>triOf(b)==='accepted'&&OPEN.includes(b.status)],['rejected','Đã từ chối',b=>triOf(b)==='rejected']];
-function renderTN(){const q=TNQ.find(x=>x[0]===tnQ),L=bugs.filter(q[2]).sort((a,b)=>(isSupplied(b)-isSupplied(a))||a.severity.localeCompare(b.severity)||b.createdAt-a.createdAt);
+const TNF=[['new','Mới',b=>b.status==='new'],['fclar','Cần làm rõ',b=>b.status==='fclar'],['review','Đang xem xét',b=>b.status==='review'],['plan','Sẽ làm',b=>b.status==='plan']];
+function tnSearch(L){return tnqs?L.filter(b=>SRCH(b).includes(tnqs)):L}
+function renderTN(){const ft=tmode==='ft';$$('#tsw button').forEach(x=>x.classList.toggle('on',x.dataset.m===tmode));$('#v-tiep-nhan').classList.toggle('ftmode',ft);
+ if(ft)return renderFTN();
+ const q=TNQ.find(x=>x[0]===tnQ),L=tnSearch(bugs.filter(q[2])).sort((a,b)=>(isSupplied(b)-isSupplied(a))||a.severity.localeCompare(b.severity)||b.createdAt-a.createdAt);
  const p=bugs.filter(TNQ[0][2]).length,c=bugs.filter(isClarify).length;
  if(loaded)$('#tnTitle').textContent=p||c?`${p} lỗi chờ duyệt, ${c} đang chờ tester`:'Đã duyệt hết';
  $('#tnStrip').innerHTML=TNQ.map(s=>`<button type="button" data-q="${s[0]}" aria-pressed="${tnQ===s[0]}"><b>${bugs.filter(s[2]).length}</b><span>${s[1]}</span></button>`).join('');
- $('#tnList').innerHTML=!loaded?'<div class="empty">Đang tải…</div>':L.length?L.map(card).join(''):'<div class="empty">Không còn lỗi nào ở mục này.</div>';
+ $('#tnList').innerHTML=!loaded?'<div class="empty">Đang tải…</div>':L.length?L.map(b=>card(b,1)).join(''):'<div class="empty">Không còn lỗi nào ở mục này.</div>';
  if(!L.some(b=>b.id===sel)&&innerWidth>960)sel=L[0]?L[0].id:null;
  renderDetail()}
-$('#tnStrip').onclick=e=>{const b=e.target.closest('[data-q]');if(b){tnQ=b.dataset.q;renderTN()}};
-$('#tnList').onclick=listClick;$('#tnList').onchange=quickStatus;
+function renderFTN(){opts($('#tMod'),sortedCats().map(c=>[c[0],c[1]]),'Mọi phân loại',filt.mod);opts($('#tSev'),SEV,'Mọi mức độ',filt.sev);
+ const q=TNF.find(x=>x[0]===tnF),L=tnSearch(feats.filter(q[2])).filter(b=>(!filt.sev||b.severity===filt.sev)&&(!filt.mod||catId(b.module)===filt.mod)).sort((a,b)=>a.severity.localeCompare(b.severity)||b.createdAt-a.createdAt);
+ const p=feats.filter(TNF[0][2]).length;if(loaded)$('#tnTitle').textContent=p?`${p} tính năng mới chờ xem`:'Đã xem hết tính năng mới';
+ $('#tnStrip').innerHTML=TNF.map(s=>`<button type="button" data-q="${s[0]}" aria-pressed="${tnF===s[0]}"><b>${feats.filter(s[2]).length}</b><span>${s[1]}</span></button>`).join('');
+ const G=sortedCats().map(c=>[c,L.filter(b=>catId(b.module)===c[0])]).filter(g=>g[1].length);
+ $('#tnList').innerHTML=!loaded?'<div class="empty">Đang tải…</div>':G.length?G.map(([c,A])=>`<div class="gtt">${esc(c[1])} · ${A.length}</div>${A.map(b=>card(b,1)).join('')}`).join(''):'<div class="empty">Không còn tính năng nào ở mục này.</div>';
+ if(!L.some(b=>b.id===sel)&&innerWidth>960)sel=L[0]?L[0].id:null;
+ renderDetail()}
+$('#tq').oninput=e=>{tnqs=e.target.value.trim().toLowerCase();renderTN()};
+$('#tMod').onchange=e=>{filt.mod=e.target.value;renderTN()};$('#tSev').onchange=e=>{filt.sev=e.target.value;renderTN()};
+$('#tnStrip').onclick=e=>{const b=e.target.closest('[data-q]');if(b){if(tmode==='ft')tnF=b.dataset.q;else tnQ=b.dataset.q;renderTN()}};
+$('#tnList').onclick=async e=>{const q=e.target.closest('[data-qb]');if(q){e.stopPropagation();const b=fb(q.dataset.id);if(!b)return;const k=q.dataset.qb;q.disabled=true;if(k==='accept'){triSel='accepted';await saveTri(b,q)}else if(k==='reject'){triSel='rejected';await saveTri(b,q)}else await setStatus(b,k);return}listClick(e)};$('#tnList').onchange=quickStatus;
 
 /* ---------- CHI TIẾT ---------- */
 const IC2={send:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>',clip:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg>',pen:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>'};
 let ui={id:'',ask:false,guide:false,info:false};
-function threadHtml(b){const q=b.qa||[];return q.length?`<div class="qa" aria-label="Hỏi đáp">${q.map(q=>`<div class="bub ${q.role==='handler'?'h':'t'}"><div class="by"><b>${esc(q.byName||'')}</b><time>${fmtTime(q.t)}</time></div>${q.text?`<p>${esc(q.text)}</p>`:''}${(q.media||[]).length?`<div class="gal">${q.media.map(mediaTile).join('')}</div>`:''}</div>`).join('')}</div>`:''}
+function threadHtml(b){const q=b.qa||[];return q.length?`<div class="qa" aria-label="Hỏi đáp">${q.map(q=>`<div class="bub ${q.byName===meN()?'me':'ot'}"><div class="by"><b>${esc(q.byName===meN()?'Tôi':(q.byName||''))}</b><time>${fmtTime(q.t)}</time></div>${q.text?`<p>${esc(q.text)}</p>`:''}${(q.media||[]).length?`<div class="gal">${q.media.map(mediaTile).join('')}</div>`:''}</div>`).join('')}</div>`:''}
 function cmpBar(ph,act,attach){return `<div class="mlist" id="qaMlist"></div><div class="cmp">${attach?`<label class="ib a" aria-label="Đính kèm ảnh, video" title="Đính kèm">${IC2.clip}<input type="file" accept="image/*,video/*" multiple id="qaFiles" class="hide"></label>`:''}<textarea id="qaText" rows="1" aria-label="${esc(ph)}" placeholder="${esc(ph)}"></textarea><button type="button" class="ib s" data-a="${act}" aria-label="Gửi">${IC2.send}</button></div>`}
 function detailAct(b,tri,ts,T,triTxt,H,keep){
- const clar=isClarify(b),mine=reporterOf(b)===meN(),q=b.qa||[],closed=b.status==='closed'||b.status==='rejected';
+ const clar=isClarify(b)&&!isF(b),mine=reporterOf(b)===meN(),q=b.qa||[],closed=isDone(b);
  if(ui.id!==b.id)ui={id:b.id,ask:false,guide:false,info:false};
  const g=b.guide&&b.guide.text;let out='';
  // Hướng dẫn
@@ -1139,13 +1221,15 @@ function detailAct(b,tri,ts,T,triTxt,H,keep){
  let comp='';
  if(!closed){
   if(H&&!(mine&&clar)){if(q.length||ui.ask||clar||(keep&&keep.qa))comp=cmpBar('Hỏi thêm…','ask',false)}
-  else if(mine){comp=clar||ui.info||(keep&&keep.qa)?cmpBar(clar?'Trả lời…':'Bổ sung…',clar?'sup':'ans',true):'<div class="links"><button type="button" class="lk" data-a="iopen">+ Bổ sung thông tin</button></div>'}
+  else if(mine){comp=clar||ui.info||q.length||(keep&&keep.qa)?cmpBar(clar?'Trả lời…':q.length?'Trả lời…':'Bổ sung…',clar?'sup':'ans',true):'<div class="links"><button type="button" class="lk" data-a="iopen">+ Bổ sung thông tin</button></div>'}
  }
  if(q.length||(comp&&comp.includes('cmp')))out+=`<section class="tri ${clar?'clarify':''}"><h3>Hỏi thêm</h3>${threadHtml(b)}${comp&&comp.includes('cmp')?comp:''}</section>`;
  else if(comp)out+=comp;
  return out}
+function nextPill(b,H,tri){const ids=listIds(),i=ids.indexOf(b.id);if(ids.length<2||i<0)return '';return `<button type="button" class="nxt${i>=ids.length-1?' dim':''}${detailFoot(b,H,tri)?'':' nofoot'}" data-a="next">${isF(b)?'Tính năng':'Lỗi'} kế tiếp ›</button>`}
 function detailFoot(b,H,tri){const mine=reporterOf(b)===meN(),adm=acct&&acct.role==='admin';let btns=[];
- if(H&&(tri==='pending'||tri==='clarify')&&b.status!=='rejected'&&b.status!=='closed')btns=[['accept','Tiếp nhận',1],['reject','Từ chối',0]];
+ if(isF(b)){const k=b.status;btns=flowOf(b).filter(f=>(k==='fdone'||k==='fno')?(H||mine):H).map((f,ix)=>['st',f[1],ix===0&&k!=='fdone'&&k!=='fno'?1:0,f[0]])}
+ else if(H&&(tri==='pending'||tri==='clarify')&&b.status!=='rejected'&&b.status!=='closed')btns=[['accept','Tiếp nhận',1],['reject','Từ chối',0]];
  else{const k=b.status;btns=(FLOW[k]||[]).filter(f=>{if(k==='retest')return mine||adm;if(k==='closed'||k==='rejected')return H||mine;return H}).map(f=>['st',f[1]==='Đã sửa, nhờ test lại'?'Đã sửa xong':f[1],(f[0]==='retest'||(f[0]==='fixing'&&k!=='closed'&&k!=='rejected'&&k!=='retest'))?1:k==='retest'&&f[0]==='closed'?1:0,f[0]])}
  if(!btns.length)return '';
  return `<div class="dfoot">${btns.map(x=>`<button class="btn ${x[2]?'pri':''}" type="button" data-a="${x[0]}"${x[3]?` data-s="${x[3]}"`:''}>${esc(x[1])}</button>`).join('')}</div>`}
@@ -1153,33 +1237,34 @@ document.addEventListener('input',e=>{const t=e.target;if(t.matches&&t.matches('
 function listIds(){const root=view==='tiep-nhan'?'#tnList':'#list';return $$(root+' .card[data-id]').filter(c=>c.offsetParent!==null).map(c=>c.dataset.id)}
 function detailPos(){const ids=listIds(),i=ids.indexOf(sel),el=$('#dpos');if(el)el.textContent=i>=0&&ids.length>1?`${i+1}/${ids.length}`:'';const h=$('#swhint');if(h&&i>=0&&ids.length>1&&innerWidth<=960&&$('#detail').dataset.hint!==sel){const n=+LS.get('hint.swipe',0)||0;if(n<3){h.classList.remove('hide');$('#detail').dataset.hint=sel;if(!$('#detail').dataset.cnt){$('#detail').dataset.cnt='1'}LS.set('hint.swipe',n+1)}}}
 function backList(){const d=$('#detail');LS.set('hint.swipe',99);d.classList.add('sl-l');setTimeout(()=>{d.classList.remove('sl-l','open');if(innerWidth<=960)sel=null;renderCur()},140)}
-function goBug(dir){const ids=listIds(),i=ids.indexOf(sel),j=i+dir;if(i<0||j<0||j>=ids.length){toast(j<0?'Đây là lỗi đầu danh sách':'Đây là lỗi cuối danh sách');return}
+function goBug(dir){const ids=listIds(),i=ids.indexOf(sel),j=i+dir;if(i<0||j<0||j>=ids.length){toast(j<0?'Đây là mục đầu danh sách':'Đây là mục cuối danh sách');return}
  const d=$('#detail');d.classList.add(dir>0?'sl-l':'sl-r');LS.set('hint.swipe',99);setTimeout(()=>{sel=ids[j];renderCur();d.classList.add('open');d.scrollTop=0;d.classList.remove('sl-l','sl-r');d.classList.add(dir>0?'in-r':'in-l');setTimeout(()=>d.classList.remove('in-r','in-l'),260)},140)}
 (()=>{let x0=0,y0=0,t0=0,ok=false;const d=$('#detail');
  d.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY;t0=Date.now();ok=e.touches.length===1&&!e.target.closest('input,textarea,select,video,.gal,.chips,details[open]')},{passive:true});
  d.addEventListener('touchend',e=>{if(!ok||innerWidth>960)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8&&Date.now()-t0<700)(dx<0?backList():goBug(1))},{passive:true})})();
 function renderDetail(){
- const d=$('#detail'),b=bugs.find(x=>x.id===sel);mreg=new Map();
+ const d=$('#detail'),b=fb(sel);mreg=new Map();
  if(!b){d.innerHTML='<div class="empty">Chọn một lỗi để xem chi tiết.</div>';d.classList.remove('open');d.dataset.id='';return}
  const same=d.dataset.id===b.id,keep=same?{qa:$('#qaText')?.value,tn:$('#triNote')?.value,tr:$('#triReason')?.value,th:$('#triHandler')?.value,w:$('#qaWait')?.checked,st:d.scrollTop,hs:$('#detail details.hs')?.open}:{};
  if(triFor!==b.id){triSel=null;triFor=b.id;qaMedia.forEach(m=>URL.revokeObjectURL(m.url));qaMedia=[]}
  const tri=triOf(b),T=b.triage||{},ts=triSel||tri,role=myRole(),H=isHandler();
  const handlers=people().filter(a=>a.role==='handler'||a.role==='admin').map(a=>a.name);
- const env=[['Phân loại',modN(b.module)],['Người báo',reporterOf(b)],['Người xử lý',T.handler]].filter(x=>x[1]);
+ const env=[['Phân loại',modN(b.module)],[isF(b)?'Người đề xuất':'Người báo',reporterOf(b)],['Người xử lý',T.handler]].filter(x=>x[1]);
  const ms=b.media||[],needSync=ms.some(m=>!m.drive&&m.asset);
  const triTxt={pending:isSupplied(b)?'Tester đã bổ sung thông tin, chờ kiểm tra lại.':'Chưa có ai xác nhận lỗi này.',accepted:`Đã tiếp nhận${T.by?' bởi '+T.by:''}${T.at?' lúc '+fmtTime(T.at):''}.`,clarify:'Đang chờ tester phản hồi.',rejected:`Đã từ chối${T.reason?': '+T.reason:''}.`}[tri];
  d.dataset.id=b.id;
  d.innerHTML=`<div class="topbar"><button class="btn sm back" type="button" data-a="back">← Quay lại</button><span class="pos" id="dpos"></span></div><div class="swhint hide" id="swhint">‹ Vuốt trái: về danh sách · Vuốt phải: lỗi kế tiếp ›</div>
- <div class="dbar" data-sv="${esc(b.severity)}"><div class="meta"><span class="code">${esc(b.code)}</span><span class="chip sv">${esc(sevN(b.severity))}</span><span class="chip st" data-s="${esc(b.status)}">${esc(stN(b.status))}</span>${isClarify(b)?'<span class="chip warn">Cần làm rõ</span>':''}${b.sample?'<span class="chip">Mẫu</span>':''}</div><h2>${esc(b.title)}</h2><div class="meta"><span>Báo lúc ${fmtTime(b.createdAt)}</span>${b.updatedAt&&b.updatedAt!==b.createdAt?`<span>Cập nhật ${fmtTime(b.updatedAt)}</span>`:''}</div></div>
+ <div class="dbar" data-sv="${esc(b.severity)}"><div class="meta"><span class="no">${isF(b)?'TN':'#'}${esc(b.no||'')}</span><span class="chip sv">${esc(sevN(b.severity))}</span><span class="chip st" data-s="${esc(b.status)}">${esc(stN(b.status))}</span>${isClarify(b)&&!isF(b)?'<span class="chip warn">Cần làm rõ</span>':''}${b.sample?'<span class="chip">Mẫu</span>':''}</div><h2>${esc(b.title)}</h2><div class="meta"><span>${isF(b)?'Đề xuất':'Báo lúc'} ${fmtTime(b.createdAt)}</span>${b.updatedAt&&b.updatedAt!==b.createdAt?`<span>Cập nhật ${fmtTime(b.updatedAt)}</span>`:''}</div></div>
  ${(b.dupOf||[]).length?`<p class="note" style="margin:12px 0 0;border-color:var(--s2)">Lúc gửi, app cảnh báo lỗi này có thể trùng với: ${b.dupOf.map(d=>`<button type="button" class="chip" data-go="${esc(d.id)}" style="cursor:pointer">${esc(d.code)} · ${esc(d.score)}%</button>`).join(' ')}</p>`:''}
  <dl class="env">${env.map(e=>`<div><dt>${esc(e[0])}</dt><dd>${esc(e[1])}</dd></div>`).join('')}</dl>
- ${b.desc?`<div class="sec"><h4>Mô tả chi tiết lỗi</h4><p>${esc(b.desc)}</p></div>`:''}
- <div class="sec ae"><div class="a"><h4>Kết quả lỗi</h4><p>${esc(b.actual)}</p></div>${b.expected?`<div class="e"><h4>Kết quả mong muốn</h4><p>${esc(b.expected)}</p></div>`:''}</div>
+ ${b.desc?`<div class="sec"><h4>${isF(b)?'Mô tả tính năng':'Mô tả'}</h4><p>${esc(b.desc)}</p></div>`:''}
+ ${b.actual||b.expected?`<div class="sec ae">${b.actual?`<div class="a"><h4>Kết quả lỗi</h4><p>${esc(b.actual)}</p></div>`:''}${b.expected?`<div class="e"><h4>Kết quả mong muốn</h4><p>${esc(b.expected)}</p></div>`:''}</div>`:''}
  ${(b.steps||[]).length?`<div class="sec"><h4>Các bước tester thao tác</h4><ol>${b.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>`:''}
  ${ms.length?`<div class="sec"><h4>Hình ảnh / video · ${ms.length} tệp</h4><div class="gal">${ms.map(mediaTile).join('')}</div></div>`:''}
  ${needSync&&!b.sample?`<p class="mut" style="margin:10px 0 0;font-size:14px">Ảnh/video đang chờ chuyển lên Drive chung.</p>`:''}
  ${detailAct(b,tri,ts,T,triTxt,H,keep)}
- <div class="more"><details class="hs"><summary>Nhật ký (${(b.history||[]).length})</summary><ul class="hist">${(b.history||[]).slice().reverse().map(h=>`<li><time>${fmtTime(h.t)}</time><b>${esc(h.byName||'')}</b> ${esc(h.text)}</li>`).join('')}</ul></details>${H?'<button class="btn sm ghost" type="button" data-a="copy">Sao chép cho dev</button>':''}${acct&&(acct.role==='admin'||acct.name===b.reporterName)?'<button class="btn sm ghost dng" type="button" data-a="del">Xoá lỗi</button>':''}</div><div id="delBox"></div>
+ ${nextPill(b,H,tri)}
+ <div class="more"><details class="hs"><summary>Nhật ký (${(b.history||[]).length})</summary><ul class="hist">${(b.history||[]).slice().reverse().map(h=>`<li><time>${fmtTime(h.t)}</time><b>${esc(h.byName||'')}</b> ${esc(h.text)}</li>`).join('')}</ul></details>${H?'<button class="btn sm ghost" type="button" data-a="copy">Sao chép cho dev</button>':''}${acct&&(acct.role==='admin'||acct.name===b.reporterName)?`<button class="btn sm ghost dng" type="button" data-a="del">${isF(b)?'Xoá tính năng':'Xoá lỗi'}</button>`:''}</div><div id="delBox"></div>
  ${detailFoot(b,H,tri)}`;
  if(same){if(keep.qa&&$('#qaText'))$('#qaText').value=keep.qa;if(keep.tn!=null&&$('#triNote'))$('#triNote').value=keep.tn;if(keep.tr!=null&&$('#triReason'))$('#triReason').value=keep.tr;if(keep.th!=null&&$('#triHandler'))$('#triHandler').value=keep.th;if(keep.w===false&&$('#qaWait'))$('#qaWait').checked=false;if(keep.hs)$('#detail details.hs').open=true;d.scrollTop=keep.st}
  detailPos();renderQaMedia();const qf=$('#qaFiles');if(qf)qf.onchange=e=>{addFiles(e.target.files,qaMedia);e.target.value=''}}
@@ -1205,7 +1290,8 @@ $('#detail').onchange=quickStatus;
 $('#detail').onclick=async e=>{
  const t=e.target.closest('[data-t]');if(t){triSel=t.dataset.t;renderDetail();return}
  const r=e.target.closest('[data-role]');if(r){cfg.role=r.dataset.role;saveCfg();renderDetail();return}
- const a=e.target.closest('[data-a]');if(!a)return;const b=bugs.find(x=>x.id===sel);if(!b)return;const act=a.dataset.a;
+ const a=e.target.closest('[data-a]');if(!a)return;const b=fb(sel);if(!b)return;const act=a.dataset.a;
+ if(act==='next'){goBug(1);return}
  if(act==='back'){$('#detail').classList.remove('open');if(innerWidth<=960)sel=null;renderCur();return}
  if(act==='st')await setStatus(b,a.dataset.s);
  if(act==='copy'){try{await navigator.clipboard.writeText(bugText(b));toast('Đã sao chép, dán vào chat cho dev')}catch{toast('Trình duyệt chặn sao chép')}}
@@ -1246,7 +1332,8 @@ async function sendQa(b,act,btn){const text=$('#qaText').value.trim(),ready=qaMe
  await patch(b.id,cur=>{const f={};
   if(text||ms.length)f.qa=(cur.qa||[]).concat([{t:now,byName:meN(),role,kind:act==='ask'?'question':act==='sup'?'supplied':'answer',text,media:ms}]);
   if(ms.length)f.media=(cur.media||[]).concat(ms);
-  if(wait){f.waiting='tester';f.triage=Object.assign({},cur.triage||{},{state:'clarify',by:meN(),at:now})}
+  if(wait){f.waiting='tester';if(isF(cur)){if(cur.status==='new'||cur.status==='review')f.status='fclar'}else f.triage=Object.assign({},cur.triage||{},{state:'clarify',by:meN(),at:now})}
+  if(isF(cur)&&act==='ans'&&cur.status==='fclar'){f.status='review';f.waiting='handler'}
   if(act==='sup'){f.waiting='handler';f.triage=Object.assign({},cur.triage||{},{state:'pending'})}
   return f},h);log(h,b.code);toast(act==='sup'?'Đã báo bên tiếp nhận kiểm tra lại':'Đã gửi')}
 /* ---------- THÔNG BÁO ---------- */
@@ -1262,7 +1349,8 @@ function emitNotifs(id,before,f){try{if(!acct)return;const b=Object.assign({},be
  const q0=(before.qa||[]).length,q1=(f.qa||before.qa||[]).length,last=q1>q0?f.qa[q1-1]:null,s0=(before.triage||{}).state,s1=f.triage?f.triage.state:s0,mine=acct.id===rep;
  if(last){if(last.kind==='question')ev.push(['q','Hỏi: '+(last.text||'').slice(0,120),[rep]]);else ev.push(['ans',(last.kind==='supplied'?'Đã bổ sung thông tin':'Đã trả lời')+(last.text?': '+last.text.slice(0,100):''),H])}
  if(f.triage&&s1!==s0){if(s1==='accepted')ev.push(['tn','Đã tiếp nhận'+(f.triage.handler?', giao cho '+f.triage.handler:''),[rep]]);else if(s1==='rejected')ev.push(['rej','Từ chối'+(f.triage.reason?': '+f.triage.reason:''),[rep]]);else if(s1==='clarify'&&!has('q'))ev.push(['q','Cần làm rõ thêm',[rep]])}
- if(f.status&&f.status!==before.status){const to=f.status;
+ if(f.status&&f.status!==before.status&&b.type==='feature'){const m={review:['tn','Đang xem xét'],plan:['tn','Đã đưa vào kế hoạch: Sẽ làm'],fdone:['done','Đã làm xong'],fno:['rej','Không làm']}[f.status];if(m)ev.push([m[0],m[1],[rep]])}
+ else if(f.status&&f.status!==before.status){const to=f.status;
   if(to==='fixing'){if(before.status==='retest'&&mine)ev.push(['retest','Test lại: còn lỗi',H]);else if(!has('tn'))ev.push(['tn','Đang sửa',[rep]])}
   else if(to==='retest')ev.push(['done','Đã sửa xong, nhờ bạn test lại',[rep]]);
   else if(to==='closed'){if(before.status==='retest'&&mine)ev.push(['retest','Test lại: đạt, đã đóng lỗi',H]);else ev.push(['done','Đã đóng lỗi',[rep]])}
@@ -1281,10 +1369,11 @@ $('#np').onclick=e=>{if(e.target===$('#np'))openNp(false)};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&npOpen)openNp(false)});
 $('#npTabs').onclick=e=>{const b=e.target.closest('[data-nt]');if(b){npTab=b.dataset.nt;renderNp()}};
 $('#npAll').onclick=()=>{myN().filter(n=>!n.read&&(npTab==='all'||n.kind===npTab)).forEach(n=>{n.read=true;db.doc('notifs/'+n.id).update({read:true}).catch(()=>{})});renderBell()};
-$('#npList').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=notifs.find(x=>x.id===b.dataset.n);if(n&&!n.read){n.read=true;db.doc('notifs/'+n.id).update({read:true}).catch(()=>{})}openNp(false);renderBell();sel=b.dataset.bug;if(location.hash!=='#bang-loi')location.hash='bang-loi';setTimeout(()=>{renderCur();$('#detail').classList.add('open');$('#detail').scrollTop=0},30)};
+$('#npList').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=notifs.find(x=>x.id===b.dataset.n);if(n&&!n.read){n.read=true;db.doc('notifs/'+n.id).update({read:true}).catch(()=>{})}openNp(false);renderBell();sel=b.dataset.bug;{const x0=fb(sel);if(x0)lmode=isF(x0)?'ft':'bug'}if(location.hash!=='#bang-loi')location.hash='bang-loi';setTimeout(()=>{renderCur();$('#detail').classList.add('open');$('#detail').scrollTop=0},30)};
 async function patch(id,build,text){
- try{const ref=db.doc('bugs/'+id),snap=await ref.get();if(!snap.exists){toast('Lỗi này đã bị xoá');return}
-  const cur=snap.data(),f=build(cur)||{};if(text!=null){f.history=(cur.history||[]).concat([{t:Date.now(),byName:meN(),text}]);f.updatedAt=Date.now()}await ref.update(f);emitNotifs(id,cur,f)}
+ try{const ref=db.doc('bugs/'+id);let snap=ref.cached?ref.cached():null;if(!snap)snap=await ref.get();if(!snap.exists){toast('Lỗi này đã bị xoá');return}
+  const cur=snap.data(),f=build(cur)||{};if(text!=null){f.history=(cur.history||[]).concat([{t:Date.now(),byName:meN(),text}]);f.updatedAt=Date.now()}
+  const w=ref.updateFast?ref.updateFast(f):ref.update(f);emitNotifs(id,cur,f);await w}
  catch(err){toast('Không lưu được: '+(err&&err.message||'lỗi kho dữ liệu'))}}
 function bugText(b){return [`[${b.code}] ${b.title}`,`Phân loại: ${modN(b.module)} · Mức độ: ${sevN(b.severity)} · Trạng thái: ${stN(b.status)} · Người báo: ${reporterOf(b)}`,'',...(b.desc?['Mô tả: '+b.desc,'']:[]),'Kết quả lỗi: '+(b.actual||''),'Kết quả mong muốn: '+(b.expected||'-'),...((b.steps||[]).length?['','Các bước:',...b.steps.map((s,i)=>`${i+1}. ${s}`)]:[]),...((b.qa||[]).length?['','Hỏi đáp:',...b.qa.map(q=>`- ${q.byName||''}: ${q.text||'(tệp đính kèm)'}`)]:[]),...((b.media||[]).length?['','Tệp:',...b.media.map(m=>`- ${m.name} (${fmtSize(m.size||0)}): ${m.drive&&m.drive.url||'chưa lên Drive'}`)]:[])].join('\n')}
 
@@ -1292,7 +1381,7 @@ function bugText(b){return [`[${b.code}] ${b.title}`,`Phân loại: ${modN(b.mod
 const DS='Google Drive';
 const isAdmin=()=>!!(acct&&acct.role==='admin');
 let syncing=false,syncErr='';
-function pendingCount(){let n=0;const ids=new Set();bugs.forEach(b=>{[...(b.media||[]),...(b.qa||[]).flatMap(q=>q.media||[])].forEach(m=>{if(m&&m.asset&&!m.drive&&!ids.has(m.asset.id)){ids.add(m.asset.id);n++}});});return n}
+function pendingCount(){let n=0;const ids=new Set();ALL().forEach(b=>{[...(b.media||[]),...(b.qa||[]).flatMap(q=>q.media||[])].forEach(m=>{if(m&&m.asset&&!m.drive&&!ids.has(m.asset.id)){ids.add(m.asset.id);n++}});});return n}
 function setDrive(state,msg){drive.state=state;drive.msg=msg||'';renderDriveUI()}
 function renderDriveUI(){const n=pendingCount(),dot=$('#driveDot'),ls=driveCfg.lastSyncAt?' · Drive cập nhật '+fmtTime(driveCfg.lastSyncAt).slice(6):'',on=drive.state==='ok'||drive.state==='ask';
  if(syncing){dot.dataset.s='warn';$('#driveDotT').textContent=`Đang chuyển lên Drive (${n})`}
@@ -1311,7 +1400,7 @@ async function syncAll(force){if(syncing||!acct||!mcp||!db||!loaded||drive.state
  if(!force&&driveCfg.syncUntil>Date.now()&&driveCfg.syncDev!==devId)return;
  syncing=true;syncErr='';renderDriveUI();let moved=0;const failed=[];
  try{await cfgSet({syncDev:devId,syncUntil:Date.now()+180000});
-  for(const b0 of bugs.slice()){
+  for(const b0 of ALL()){
    const items=[...(b0.media||[]),...(b0.qa||[]).flatMap(q=>q.media||[])].filter(m=>m&&m.asset&&!m.drive),done=new Set();
    for(const m of items){const aid=m.asset.id;if(done.has(aid))continue;done.add(aid);
     try{const res=await fetch('/_blob/'+encodeURIComponent(aid));if(!res.ok)continue;const blob=await res.blob();
@@ -1438,10 +1527,10 @@ async function store(m,name){const out={kind:m.kind,name,size:m.blob.size,mime:m
 
 /* ---------- FORM BÁO LỖI ---------- */
 $('#f-sev').innerHTML=SEV.map(s=>`<label data-sv="${s[0]}"><input type="radio" name="sev" value="${s[0]}"><i></i>${s[1]}</label>`).join('');
-const F=['title','mod','desc','act','exp'];
+const F=['title','mod','desc','exp'];
 function renderMyRecent(){const el=$('#myRecent');if(!el||!acct)return;const L=bugs.filter(b=>b.reporterName===acct.name).sort((a,b)=>b.createdAt-a.createdAt).slice(0,6);
  el.innerHTML=L.length?L.map(b=>`<button type="button" class="mr" data-sv="${esc(b.severity)}" data-go="${esc(b.id)}"><b>${esc(b.title)}</b><span>${esc(b.code)} · ${esc(stN(b.status))}</span></button>`).join(''):'<p class="mut" style="margin:0;font-size:14px">Bạn chưa báo lỗi nào.</p>'}
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){sel=g.dataset.go;location.hash='bang-loi'}});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){sel=g.dataset.go;const x0=fb(sel);if(x0)lmode=isF(x0)?'ft':'bug';location.hash='bang-loi'}});
 function renderFormLists(){renderMyRecent();const m=$('#f-mod').value;opts($('#f-mod'),sortedCats().filter(c=>!c[3]||c[0]===m).map(c=>[c[0],c[1]]),'',m);$('#f-mod').value=m;renderQc();if(!$('#catSheet').classList.contains('hide'))renderCatLs()}
 function renderQc(){const v=$('#f-mod').value,c=CATS.find(x=>x[0]===v);const t=$('#catBtnT');t.textContent=c?c[1]:'Chạm để tìm hoặc chọn phân loại…';t.classList.toggle('ph',!c)}
 $('#f-mod').addEventListener('change',renderQc);
@@ -1480,7 +1569,7 @@ $('#catLs').onclick=async e=>{const t=e.target.closest('button');if(!t)return;co
   const m=await saveCats(c=>{c.rename[id]={name,short:name.length>16?name.slice(0,15)+'…':name}});if(m){er.textContent=m;er.classList.remove('hide');return}log('đổi tên phân loại',name);catEdit=null;renderFormLists();toast('Đã đổi tên');return}
  if(t.dataset.ch){const id=t.dataset.ch;const was=(CATS.find(c=>c[0]===id)||[])[3];const m=await saveCats(c=>{c.hidden=c.hidden.includes(id)?c.hidden.filter(x=>x!==id):c.hidden.concat([id])});if(m){er.textContent=m;er.classList.remove('hide')}else{log('ẩn/hiện phân loại',(CATS.find(c=>c[0]===id)||[])[1]||id);if($('#f-mod').value===id&&!was){$('#f-mod').value='';renderQc()}renderFormLists()}}};
 function stepRow(v){const li=document.createElement('li');li.innerHTML=`<input aria-label="Bước" placeholder="Bước"><button type="button" class="x" aria-label="Xoá bước">×</button>`;li.querySelector('input').value=v||'';$('#f-steps').appendChild(li)}
-function getForm(){const o={};F.forEach(k=>o[k]=$('#f-'+k).value.trim());o.sev=(document.querySelector('[name=sev]:checked')||{}).value||'';o.steps=$$('#f-steps input').map(i=>i.value.trim()).filter(Boolean);return o}
+function getForm(){const o={act:''};F.forEach(k=>o[k]=$('#f-'+k).value.trim());o.sev=(document.querySelector('[name=sev]:checked')||{}).value||'';o.steps=$$('#f-steps input').map(i=>i.value.trim()).filter(Boolean);return o}
 function setForm(o){renderFormLists();F.forEach(k=>{if(o[k]!=null)$('#f-'+k).value=o[k]});$$('[name=sev]').forEach(r=>r.checked=r.value===o.sev);$('#f-steps').innerHTML='';(o.steps&&o.steps.length?o.steps:['','']).forEach(stepRow);renderQc()}
 function blankForm(){setForm({title:'',mod:'',desc:'',act:'',exp:'',sev:'',steps:[]});releaseMedia(media);media=[];renderMedia();$('#formErr').classList.add('hide');formCheck=null;if($('#dupBox'))$('#dupBox').classList.add('hide')}
 function loadMine(){usage=LS.get(ukey(),{});const d=LS.get(dkey(),null);blankForm();if(d&&d.title!==undefined)setForm(d)}
@@ -1491,39 +1580,43 @@ const tokS=t=>new Set(normT(t).split(' ').filter(w=>w.length>1&&!STOPW.has(w)));
 const bigS=t=>{const w=normT(t).split(' ').filter(Boolean),S=new Set(w);for(let i=0;i<w.length-1;i++)S.add(w[i]+' '+w[i+1]);return S};
 function dice(A,B){if(!A.size||!B.size)return 0;let n=0;A.forEach(x=>{if(B.has(x))n++});return 2*n/(A.size+B.size)}
 function dupScore(o,b){const t=dice(tokS(o.title),tokS(b.title)),tb=dice(bigS(o.title),bigS(b.title)),w=dice(tokS(o.title+' '+o.desc+' '+o.act),tokS(b.title+' '+(b.desc||'')+' '+(b.actual||'')));return Math.max((t+tb)/2,w)}
-function findDups(o){if(normT(o.title).length<6&&normT(o.desc+o.act).length<12)return[];return bugs.filter(b=>!b.sample).map(b=>[b,dupScore(o,b)]).filter(x=>x[1]>=0.5).sort((a,b)=>b[1]-a[1]).slice(0,3)}
+function findDups(o){if(normT(o.title).length<6&&normT(o.desc+o.act).length<12)return[];return (fmode==='ft'?feats:bugs).filter(b=>!b.sample).map(b=>[b,dupScore(o,b)]).filter(x=>x[1]>=0.5).sort((a,b)=>b[1]-a[1]).slice(0,3)}
 let dupAck=false,dupT;
 function renderDups(){const D=findDups(getForm()),el=$('#dupBox');el.classList.toggle('hide',!D.length);
- el.innerHTML=D.length?`<b>Có thể trùng với lỗi đã báo</b><span class="mut" style="display:block;font-size:13.5px;margin:2px 0 8px">Nếu đúng là cùng lỗi, mở lỗi đó và bổ sung ở khung Hỏi đáp thay vì gửi mới.</span>${D.map(([b,sc])=>`<button type="button" class="mr" data-sv="${esc(b.severity)}" data-go="${esc(b.id)}"><b>${esc(b.title)}</b><span>${esc(b.code)} · ${esc(reporterOf(b))} · ${esc(stN(b.status))} · giống ${Math.round(sc*100)}%</span></button>`).join('')}`:'';return D}
+ el.innerHTML=D.length?`<b>Có thể trùng với ${fmode==='ft'?'tính năng đã đề xuất':'lỗi đã báo'}</b><span class="mut" style="display:block;font-size:13.5px;margin:2px 0 8px">Nếu đúng là cùng nội dung, mở mục đó và bổ sung ở khung Hỏi thêm thay vì thêm mới.</span>${D.map(([b,sc])=>`<button type="button" class="mr" data-sv="${esc(b.severity)}" data-go="${esc(b.id)}"><b>${esc(b.title)}</b><span>${esc(b.code)} · ${esc(reporterOf(b))} · ${esc(stN(b.status))} · giống ${Math.round(sc*100)}%</span></button>`).join('')}`:'';return D}
 $('#form').addEventListener('input',e=>{if(['f-title','f-desc','f-act'].includes(e.target.id)){dupAck=false;clearTimeout(dupT);dupT=setTimeout(renderDups,300)}});
 $('#form').oninput=()=>LS.set(dkey(),getForm());$('#form').onchange=()=>LS.set(dkey(),getForm());
 $('#addStep').onclick=()=>{stepRow('');$$('#f-steps input').pop().focus()};
 $('#f-steps').onclick=e=>{if(e.target.closest('.x')){e.target.closest('li').remove();if(!$$('#f-steps li').length)stepRow('');LS.set(dkey(),getForm())}};
 $('#f-steps').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();stepRow('');$$('#f-steps input').pop().focus()}};
-$('#clearForm').onclick=resetForm;
+
+function applyFmode(){const ft=fmode==='ft';$('#asDesc').textContent=ft?'Đề xuất tính năng chưa có trong game.':'Mô tả thông tin lỗi đang có sẵn của game, đang hoạt động chưa đúng hoặc cần cải thiện hơn.';$$('#asw button').forEach(x=>x.classList.toggle('on',x.dataset.m===fmode));$('#lbDesc').innerHTML=(ft?'Mô tả tính năng':'Mô tả')+' <em>*</em>';$('#fldExp').classList.toggle('hide',ft);$('#fldSteps').classList.toggle('hide',ft);$('#sendBtn').textContent='Thêm'}
+$('#asw').onclick=e=>{const b=e.target.closest('[data-m]');if(b){fmode=b.dataset.m;applyFmode();renderDups()}};
+$('#addX').onclick=()=>{location.hash=prevView&&prevView!=='bao-loi'?prevView:'bang-loi'};
 const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
 function mkCode(n,name){const d=new Date();return `${n}_${p2(d.getDate())}${p2(d.getMonth()+1)}${d.getFullYear()}_${ascii(name)||'NoName'}`}
-async function claimNo(){let n=Math.max(0,...bugs.map(b=>+b.no||0))+1;for(let k=0;k<20;k++){const sn=await db.doc('bugs/bug-'+n).get();if(!sn.exists)return n;n++}return n}
-$('#form').onsubmit=async e=>{e.preventDefault();if(busy)return;const o=getForm(),err=[],fe=$('#formErr');
- if(!o.title)err.push('tiêu đề');if(!o.mod)err.push('phân loại');if(!o.sev)err.push('mức độ');if(!o.act)err.push('kết quả lỗi');
+async function claimNo(f){let n=Math.max(0,...(f?feats:bugs).map(b=>+b.no||0))+1;for(let k=0;k<20;k++){const sn=await db.doc('bugs/'+(f?'ft-':'bug-')+n).get();if(!sn.exists)return n;n++}return n}
+$('#form').onsubmit=async e=>{e.preventDefault();if(busy)return;const o=getForm(),err=[],fe=$('#formErr'),W=fmode==='ft'?'tính năng':'lỗi';
+ if(!o.title)err.push('tiêu đề');if(!o.mod)err.push('phân loại');if(!o.sev)err.push('mức độ');if(!o.desc)err.push('mô tả');
  if(err.length){fe.textContent='Còn thiếu: '+err.join(', ')+'.';fe.classList.remove('hide');fe.scrollIntoView({block:'center'});return}
  const D=findDups(o),strong=D.filter(x=>x[1]>=0.6);
- if(strong.length&&!dupAck){fe.innerHTML=`Lỗi này có thể trùng với <b>${esc(strong[0][0].code)}</b> (giống ${Math.round(strong[0][1]*100)}%): ${esc(strong[0][0].title)}.<div class="flow" style="margin-top:8px"><button type="button" class="btn sm pri" id="dupGo">Vẫn gửi lỗi mới</button><button type="button" class="btn sm" data-go="${esc(strong[0][0].id)}">Xem lỗi đó</button></div>`;fe.classList.remove('hide');renderDups();fe.scrollIntoView({block:'center'});$('#dupGo').onclick=()=>{dupAck=true;fe.classList.add('hide');$('#form').requestSubmit()};return}
+ if(strong.length&&!dupAck){fe.innerHTML=`Mục này có thể trùng với <b>${esc(strong[0][0].code)}</b> (giống ${Math.round(strong[0][1]*100)}%): ${esc(strong[0][0].title)}.<div class="flow" style="margin-top:8px"><button type="button" class="btn sm pri" id="dupGo">Vẫn thêm mới</button><button type="button" class="btn sm" data-go="${esc(strong[0][0].id)}">Xem lỗi đó</button></div>`;fe.classList.remove('hide');renderDups();fe.scrollIntoView({block:'center'});$('#dupGo').onclick=()=>{dupAck=true;fe.classList.add('hide');$('#form').requestSubmit()};return}
  if(!db||!acct){fe.textContent='Chưa mở được kho dữ liệu.';fe.classList.remove('hide');return}
  fe.classList.add('hide');busy=true;$('#sendBtn').disabled=true;const S=$('#sendState'),warns=[],now=Date.now();let code='',id='';
  const b={code,title:o.title,module:o.mod,severity:o.sev,desc:o.desc,actual:o.act,expected:o.exp,steps:o.steps,status:'new',media:[],qa:[],waiting:'',triage:{state:'pending'},reporterId:acct.id,reporterName:acct.name,createdAt:now,updatedAt:now,history:[{t:now,byName:acct.name,text:'báo lỗi'}],checkId:formCheck||null};
+ if(fmode==='ft'){b.type='feature';delete b.steps;delete b.expected;delete b.actual;b.triage={state:'accepted'};b.checkId=null;b.history=[{t:now,byName:acct.name,text:'đề xuất tính năng'}]}
  if(D.length)b.dupOf=D.map(([x,sc])=>({id:x.id,code:x.code,score:Math.round(sc*100)}));
- try{S.textContent='Đang lưu…';const no=await claimNo();code=mkCode(no,acct.name);id='bug-'+no;b.no=no;b.code=code;
+ try{S.textContent='Đang lưu…';const no=await claimNo(fmode==='ft');code=(fmode==='ft'?'TN':'')+mkCode(no,acct.name);id=(fmode==='ft'?'ft-':'bug-')+no;b.no=no;b.code=code;
   const keep=media.filter(m=>m.state!=='err');let k=0;
   keep.forEach(m=>{k++;m.mname=fileName(o.title,acct.name,k,(m.ext||(m.file&&m.file.name.split('.').pop())||(m.kind==='video'?'mp4':'jpg')).toLowerCase());m.bugId=id;m.code=code;b.media.push({mid:m.id,kind:m.kind,name:m.mname,state:'processing',by:acct.name,t:now,orig:m.file?m.file.size:0,thumb:m.thumb||undefined})});
   b.media=JSON.parse(JSON.stringify(b.media));
-  await db.doc('bugs/'+id).set(b);log('báo lỗi',code);pushN(b,id,'new',acct.name+' báo lỗi mới'+((b.dupOf||[]).length?' (có thể trùng lỗi đã có)':''),handlerIds());
+  await db.doc('bugs/'+id).set(b);log('báo lỗi',code);pushN(b,id,'new',acct.name+(fmode==='ft'?' đề xuất tính năng mới':' báo lỗi mới')+((b.dupOf||[]).length?' (có thể trùng lỗi đã có)':''),handlerIds());
   usage[o.mod]=(usage[o.mod]||0)+1;LS.set(ukey(),usage);
-  if(formCheck)await setCheck(formCheck,'fail',id);
-  outbox.push(...keep);media=[];dupAck=false;resetForm();renderDups();sel=id;S.textContent='';location.hash='bang-loi';renderOutbox();
-  toast(keep.length?`Đã gửi lỗi ${code}. ${keep.length} tệp đang xử lý, sẽ tự gắn vào lỗi.`:'Đã gửi lỗi '+code);
+  if(formCheck&&fmode!=='ft')await setCheck(formCheck,'fail',id);
+  outbox.push(...keep);media=[];dupAck=false;resetForm();renderDups();sel=id;S.textContent='';lmode=fmode;LS.set('lmode',lmode);location.hash='bang-loi';renderOutbox();
+  toast(keep.length?`Đã thêm ${W} ${code}. ${keep.length} tệp đang xử lý, sẽ tự gắn vào.`:'Đã thêm '+W+' '+code);
   keep.filter(m=>m.state==='ready').forEach(finalizeOut);runQueue();syncAll()}
- catch(x){S.textContent='';fe.textContent='Chưa gửi được: '+(x&&x.code?driveErr(x):(x&&x.message||'lỗi không rõ'))+'. Form vẫn giữ nguyên, thử lại sau.';fe.classList.remove('hide');media.forEach(m=>{delete m.bugId});renderMedia()}
+ catch(x){S.textContent='';fe.textContent='Chưa thêm được: '+(x&&x.code?driveErr(x):(x&&x.message||'lỗi không rõ'))+'. Form vẫn giữ nguyên, thử lại sau.';fe.classList.remove('hide');media.forEach(m=>{delete m.bugId});renderMedia()}
  busy=false;$('#sendBtn').disabled=false}
 
 /* ---------- CHECKLIST ---------- */
@@ -1640,15 +1733,15 @@ $('#folderSave').onclick=async()=>{const v=$('#s-folder').value.trim().replace(/
 const NAV=v=>[`.tabs a[href="#${v}"]`,`.nav a[href="#${v}"]`];
 const T_END={v:'cai-dat',sel:['#tourAgain'],t:'Xem lại bất cứ lúc nào',d:'Hướng dẫn này nằm ở Cài đặt → Xem lại hướng dẫn. Phiên đăng nhập tự kết thúc sau 2 giờ không thao tác; lần sau chạm tên của bạn ở màn đăng nhập để vào lại nhanh.'};
 const T_TESTER=[
- {v:'bang-loi',sel:['#strip'],t:'Lọc nhanh bảng lỗi',d:'Chạm các ô để xem lỗi Đang mở, Nghiêm trọng, Cần làm rõ hay Chờ test lại. Số trên mỗi ô cập nhật trực tiếp cho cả nhóm.'},
+ {v:'bang-loi',sel:['#strip'],t:'Lọc nhanh',d:'Chạm các ô số để lọc theo trạng thái: Mới, Đang sửa, Chờ test, Đã đóng… Chạm lần nữa để bỏ lọc. Công tắc Lỗi | Tính năng ở trên chuyển giữa hai danh sách.'},
  {v:'bang-loi',sel:['#fWho'],t:'Lỗi của bạn',d:'Chạm "Của tôi" để chỉ xem lỗi bạn đã báo. Kết hợp với ô "Chờ test lại" để biết lỗi nào dev đã sửa và cần bạn test lại.'},
  {v:'bang-loi',sel:['#list .grp','#list'],t:'Lỗi nhóm theo phân loại',d:'Chạm thanh tiêu đề để thu gọn hoặc mở nhóm. Chạm một thẻ lỗi để xem chi tiết, hình ảnh và hỏi đáp.'},
- {v:'bang-loi',sel:['#list .qs','#list'],t:'Đổi trạng thái ngay trên thẻ',d:'Test lại thấy đạt thì chọn "Đã đóng", còn lỗi thì chọn "Đang sửa". Không cần mở chi tiết.'},
- {v:'bang-loi',sel:NAV('bao-loi'),t:'Báo lỗi mới',d:'Nút này mở form báo lỗi từ bất cứ trang nào.'},
- {v:'bao-loi',sel:['#f-title'],t:'Chỉ 4 ô bắt buộc',d:'Tiêu đề, Phân loại, Mức độ và Kết quả lỗi. Mô tả, kết quả mong muốn, các bước và hình ảnh là tùy chọn. Form tự lưu nháp nếu bạn thoát giữa chừng. Nếu tiêu đề hoặc mô tả giống lỗi đã có, app cảnh báo trùng để bạn bổ sung vào lỗi cũ.'},
+ {v:'bang-loi',sel:['#lsw'],t:'Lỗi và Tính năng',d:'Công tắc này chuyển giữa danh sách lỗi và các tính năng tester đề xuất cho dev.'},
+ {v:'bang-loi',sel:NAV('bao-loi'),t:'Nút (+)',d:'Nút (+) mở trang Lựa chọn nội dung: chọn Báo lỗi hoặc Tính năng rồi điền form.'},
+ {v:'bao-loi',sel:['#f-title'],t:'Chỉ 4 ô bắt buộc',d:'Tiêu đề, Phân loại, Mức độ và Mô tả. Kết quả mong muốn, các bước và hình ảnh là tùy chọn. Form tự lưu nháp nếu bạn thoát giữa chừng. Nếu tiêu đề hoặc mô tả giống lỗi đã có, app cảnh báo trùng để bạn bổ sung vào lỗi cũ.'},
  {v:'bao-loi',sel:['#catBtn'],t:'Tìm và chọn phân loại',d:'Chạm vào ô, gõ để tìm, chạm một dòng là chọn. Phân loại hay dùng tự xếp lên đầu.'},
  {v:'bao-loi',sel:['#drop'],t:'Ảnh, video tự nén',d:'Ảnh và video được nén vừa đủ cho dev xem rồi lưu vào Drive chung của nhóm. Nếu bạn đã kết nối Google Drive chung (Cài đặt → Lưu trữ) thì tệp lên Drive ngay; chưa kết nối thì tệp chờ một máy khác đẩy giúp.'},
- {v:'bang-loi',sel:['[data-st=clarify]'],t:'Khi bị hỏi lại',d:'Lỗi có nhãn đỏ "Cần làm rõ" là người tiếp nhận đang hỏi thêm. Mở lỗi, trả lời ở khung Hỏi thêm, đính kèm ảnh nếu cần rồi bấm nút gửi.'},
+ {v:'bang-loi',sel:['#list .card','#list'],t:'Khi bị hỏi lại',d:'Lỗi có nhãn đỏ "Cần làm rõ" là người tiếp nhận đang hỏi thêm. Mở lỗi, trả lời ở khung Hỏi thêm, đính kèm ảnh nếu cần rồi bấm nút gửi.'},
  {v:'checklist',sel:['#clBugs'],t:'Checklist lỗi đã báo',d:'Mỗi lỗi gửi lên tự vào đây, nhóm theo người báo. Cả nhóm xem được của nhau. Khi lỗi của bạn chuyển sang Chờ test lại, bấm "Test lại: Đạt" hoặc "Còn lỗi" ngay tại đây.'},
  {v:'checklist',sel:['#clMode'],t:'Ca test',d:'Tab Ca test là checklist kế hoạch test riêng của bạn, kèm 60 ca test mẫu Võ Lâm để lấy thêm.'},
  {v:'thong-ke',sel:['#figs'],t:'Thống kê',d:'Theo dõi lỗi đang mở, lỗi mới, lỗi đã đóng và tiến độ checklist của cả nhóm.'}];
@@ -1656,8 +1749,8 @@ const T_HANDLER=[
  {v:'tiep-nhan',sel:NAV('tiep-nhan'),t:'Trang Tiếp nhận',d:'Số đỏ trên mục này là số lỗi đang chờ bạn duyệt.'},
  {v:'tiep-nhan',sel:['#tnStrip'],t:'Hàng chờ duyệt',d:'Chờ duyệt: lỗi mới và lỗi tester vừa bổ sung (xếp lên đầu). Chờ tester trả lời: lỗi bạn đã hỏi lại. Đã tiếp nhận và Đã từ chối để tra cứu.'},
  {v:'tiep-nhan',sel:['#tnList .card','#tnList'],t:'Duyệt từng lỗi',d:'Mở một lỗi, bấm Tiếp nhận hoặc Từ chối ở thanh dưới. Bấm + Hỏi thêm để hỏi tester, + Hướng dẫn để chỉ cách làm.'},
- {v:'tiep-nhan',sel:['#tnList .qs','#tnList'],t:'Hỏi đáp và trạng thái',d:'Trong chi tiết lỗi, gửi câu hỏi cho tester và tích "Đang chờ Tester phản hồi". Khi tester bấm Đã bổ sung, lỗi tự quay về hàng Chờ duyệt. Ô trạng thái trên thẻ để chuyển Đang sửa, Chờ test lại.'},
- {v:'bang-loi',sel:['#strip'],t:'Bảng lỗi toàn nhóm',d:'Xem mọi lỗi theo phân loại, lọc theo mức độ và người báo.'},
+ {v:'tiep-nhan',sel:['#tnList'],t:'Hỏi đáp và trạng thái',d:'Trong chi tiết lỗi, gửi câu hỏi cho tester và tích "Đang chờ Tester phản hồi". Khi tester bấm Đã bổ sung, lỗi tự quay về hàng Chờ duyệt. Ô trạng thái trên thẻ để chuyển Đang sửa, Chờ test lại.'},
+ {v:'bang-loi',sel:['#strip'],t:'Tổng quan toàn nhóm',d:'Xem mọi lỗi theo phân loại, lọc theo mức độ và người báo.'},
  {v:'thong-ke',sel:['#figs'],t:'Thống kê',d:'Phân loại nào nhiều lỗi nhất, lỗi mới 14 ngày qua và tiến độ checklist từng người.'}];
 const T_ADMIN=[
  {v:'tiep-nhan',sel:NAV('tiep-nhan'),t:'Bạn cũng duyệt được lỗi',d:'Quản trị viên có quyền như người tiếp nhận: xác nhận, hỏi lại tester và giao người xử lý trong trang Tiếp nhận.'},
@@ -1701,7 +1794,7 @@ else{
  const lt=setTimeout(()=>{if(!accLoaded)$('#gateState').textContent='Kho dữ liệu phản hồi chậm, vẫn đang thử…'},10000);
  C.use('db').then(d=>{db=d;if(!d){clearTimeout(lt);$('#gateState').textContent='Không mở được kho dữ liệu. Kiểm tra mạng rồi mở lại.';return}
   d.collection('accounts').onSnapshot(s=>{clearTimeout(lt);accounts={};s.docs.forEach(x=>{const a=x.data();if(a&&a.id)accounts[a.id]=a});accLoaded=true;$('#gateState').textContent='';const empty=!Object.keys(accounts).length;$('#setupForm').classList.toggle('hide',!empty);$('#loginForm').classList.toggle('hide',empty);applySession()},()=>{$('#gateState').textContent='Không đọc được danh sách tài khoản.'});
-  d.collection('bugs').onSnapshot(s=>{bugs=s.docs.map(x=>Object.assign({id:x.id},x.data()));loaded=true;renderCur();renderDriveUI();maybeBackup();syncAll()},err=>{loaded=true;$('#listSub').textContent='Không đọc được bảng lỗi: '+(err&&err.message||'');renderCur()});
+  d.collection('bugs').onSnapshot(s=>{const A=s.docs.map(x=>Object.assign({id:x.id},x.data()));bugs=A.filter(x=>x.type!=='feature');feats=A.filter(x=>x.type==='feature');loaded=true;renderCur();renderDriveUI();maybeBackup();syncAll()},err=>{loaded=true;$('#listSub').textContent='Không đọc được bảng lỗi: '+(err&&err.message||'');renderCur()});
   d.doc('config/cats').onSnapshot(s=>{applyCats(s.exists?s.data():{});renderFormLists();renderCur();if(view==='cai-dat'&&acct)renderSettings()},()=>{});
   d.collection('notifs').onSnapshot(s=>{notifs=s.docs.map(x=>Object.assign({id:x.id},x.data()));renderBell()},()=>{});
   d.collection('checks').onSnapshot(s=>{checks=s.docs.map(x=>Object.assign({id:x.id},x.data()));if(view==='checklist'&&!editId)renderCL();if(view==='thong-ke')renderStats()},()=>{});

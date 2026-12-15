@@ -181,6 +181,8 @@ body:not(.locked) #gate{display:none}
  <div class="swrow"><div><b>Báo ngay lỗi nghiêm trọng</b></div><button type="button" class="sw2 on" id="mm-urg" role="switch" aria-checked="true" aria-label="Báo ngay lỗi nghiêm trọng"><i></i></button></div>
  <p class="mut" id="mm-st" style="font-size:14px;margin:4px 0 0;color:var(--s1)"></p>
  <button class="btn pri" type="button" id="mm-ok" style="width:100%;margin-top:10px">Bật nhận email</button>
+ <button class="btn" type="button" id="mm-now" style="width:100%;margin-top:8px">Gửi ngay để thử</button>
+ <details class="spamhelp"><summary>Không thấy thư? Thư có thể nằm trong Spam</summary><ol><li>Mở một thư trong mục Spam, bấm <b>Không phải thư rác</b> (Not spam).</li><li>Để chắc hơn, vào Cài đặt Gmail &gt; Bộ lọc và địa chỉ bị chặn &gt; Tạo bộ lọc mới. Ở ô "Chứa các từ" nhập <code>Test Lỗi Nè</code>, bấm Tạo bộ lọc, rồi tích <b>Không bao giờ gửi vào Thư rác</b> và bấm Tạo bộ lọc.</li></ol></details>
  <button class="btn" type="button" id="mm-later" style="width:100%;margin-top:8px;border-color:transparent">Để sau</button>
  <button type="button" id="mm-no" class="lnk">Không nhận email</button>
 </div></div>
@@ -743,6 +745,7 @@ details.sug>summary{min-height:48px;display:flex;align-items:center;gap:8px;curs
    <div class="swrow"><div><b>Báo ngay lỗi nghiêm trọng</b><small>Không chờ đủ 3 giờ</small></div><button type="button" class="sw2" id="m-urg" role="switch" aria-checked="false" aria-label="Báo ngay lỗi nghiêm trọng"><i></i></button></div>
    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn pri" type="button" id="m-save">Lưu</button><button class="btn" type="button" id="m-test">Gửi demo</button><button class="btn" type="button" id="m-now">Gửi ngay</button></div>
    <small class="mut" style="display:block;margin-top:8px">Gửi demo: thư mẫu để kiểm tra email hoạt động. Gửi ngay: gửi lỗi vừa được thêm gần nhất vào email của bạn.</small>
+   <details class="spamhelp"><summary>Không thấy thư? Thư có thể nằm trong Spam</summary><ol><li>Mở một thư trong mục Spam, bấm <b>Không phải thư rác</b> (Not spam).</li><li>Để chắc hơn, vào Cài đặt Gmail &gt; Bộ lọc và địa chỉ bị chặn &gt; Tạo bộ lọc mới. Ở ô "Chứa các từ" nhập <code>Test Lỗi Nè</code>, bấm Tạo bộ lọc, rồi tích <b>Không bao giờ gửi vào Thư rác</b> và bấm Tạo bộ lọc.</li></ol></details>
    <p class="mut" id="m-st" style="font-size:14px;margin:8px 0 0"></p>
   </section>
   <section class="sc hide" id="adminBox">
@@ -1050,6 +1053,8 @@ button,.btn,.nav a,.nav .nbell,.tabs a,.lsw button,.dfoot .btn{font-weight:500!i
 @media(prefers-reduced-motion:reduce){:root[data-skin] .top::after,:root[data-skin] .top::before{animation:none}}
 .mtests{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.mtests b{display:block;font-weight:500}.mtests small{display:block;color:var(--mut);font-size:13px}
 
+.spamhelp{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--pan);font-size:14px}
+.spamhelp summary{cursor:pointer;font-weight:600}.spamhelp ol{margin:8px 0 2px;padding-left:20px}.spamhelp li{margin:0 0 6px;line-height:1.45}.spamhelp code{background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:0 5px}
 /* ===== ghim bộ lọc ===== */
 :root{--pbg:var(--bg);--pt:0px}
 :root[data-skin=gs]{--pbg:#f4efe2}:root[data-skin=tet]{--pbg:#fff3d4}
@@ -2038,7 +2043,7 @@ $('#m-save').onclick=saveMail;
 const MTERR=e=>{const c=e&&e.code||'';return c==='email_sai'?'Email chưa đúng.':c==='bad_op'?'Máy chủ đang chạy bản cũ, chưa có tính năng email (mã triển khai …'+((window.TLN_CONN.code()||'').split('~')[0].slice(-6))+'). Vào Apps Script > Triển khai > Quản lý bản triển khai, chọn đúng bản triển khai có mã kết thúc bằng '+((window.TLN_CONN.code()||'').split('~')[0].slice(-6))+', sửa thành Phiên bản mới rồi Triển khai. Nếu vẫn lỗi, xoá file Backup.gs hoặc đổi tên các hàm trùng tên (doPost, doGet).':c==='network'?'Mất kết nối mạng, thử lại nhé.':c==='chua_co_loi'?'Chưa có lỗi nào trong hệ thống để gửi thử. Hãy báo một lỗi trước.':c==='chi_admin'?'Chỉ quản trị viên gửi cho cả nhóm được.':'Chưa gửi được. Mã lỗi: '+(c||(e&&e.message)||'không rõ')+'. Kiểm tra đã chạy batEmail và triển khai Phiên bản mới.'};
 async function sendTest(kind,btn){const st=$('#m-st');st.textContent='Đang gửi…';if(btn)btn.disabled=true;
  try{if(!await saveMail())return;if(!$('#m-mail').value.trim()){st.textContent='Nhập email trước khi gửi thử.';return}
-  const r=await window.TLN_CONN.call('mailtest',{id:acct.id,kind});
+  let r;try{r=await window.TLN_CONN.call('mailtest',{id:acct.id,kind})}catch(x){if(kind==='latest'&&x&&x.code==='chua_co_loi'){r=await window.TLN_CONN.call('mailtest',{id:acct.id,kind:'basic'});st.textContent='Chưa có lỗi nào nên đã gửi thư mẫu. Kiểm tra hộp thư (cả mục Spam) nhé.';return}throw x}
   st.textContent='Đã gửi, kiểm tra hộp thư (cả mục Spam) nhé.'}
  catch(e){st.textContent=MTERR(e)}finally{if(btn)btn.disabled=false}}
 $('#m-test').onclick=e=>sendTest('basic',e.currentTarget);
@@ -2052,6 +2057,11 @@ function mailAsk(){if(!acct||acct.role!=='handler'||acct.mailAsked)return;let se
 const mmClose=()=>{$('#mmod').classList.add('hide');try{sessionStorage.setItem('tln.mp.'+acct.id,'1')}catch{}};
 $('#mm-later').onclick=mmClose;
 $('#mm-no').onclick=async()=>{try{await db.doc('accounts/'+acct.id).update({mailAsked:true,mailDigest:false,mailUrgent:false});toast('Đã tắt. Bật lại ở Cài đặt bất kỳ lúc nào')}catch{}mmClose()};
+$('#mm-now').onclick=async e=>{const b=e.currentTarget,em=$('#mm-mail').value.trim(),st=$('#mm-st');if(!okMail(em)){st.textContent='Nhập email đúng định dạng, ví dụ ten@congty.com';return}
+ b.disabled=true;st.style.color='var(--mut)';st.textContent='Đang gửi…';
+ try{await db.doc('accounts/'+acct.id).update({email:em,mailDigest:true,mailUrgent:$('#mm-urg').classList.contains('on'),mailAsked:true});await db.doc('config/mail').set({appUrl:location.href.split('#')[0],t:Date.now()});
+  try{await window.TLN_CONN.call('mailtest',{id:acct.id,kind:'latest'})}catch(x){if(x&&x.code==='chua_co_loi')await window.TLN_CONN.call('mailtest',{id:acct.id,kind:'basic'});else throw x}
+  st.textContent='Đã gửi. Kiểm tra hộp thư, cả mục Spam nhé.'}catch(x){st.style.color='var(--s1)';st.textContent=MTERR(x)}finally{b.disabled=false}};
 $('#mm-ok').onclick=async()=>{const em=$('#mm-mail').value.trim(),st=$('#mm-st');if(!okMail(em)){st.textContent='Nhập email đúng định dạng, ví dụ ten@congty.com';return}
  try{await db.doc('accounts/'+acct.id).update({email:em,mailDigest:true,mailUrgent:$('#mm-urg').classList.contains('on'),mailAsked:true});await db.doc('config/mail').set({appUrl:location.href.split('#')[0],t:Date.now()});toast('Đã bật nhận email 📧');mmClose()}catch{st.textContent='Không lưu được. Kiểm tra mạng rồi thử lại.'}};
 function renderSkin(){const cur=LS.get('skin','');$('#skins').innerHTML=SKINS.map(x=>`<button type="button" class="opt${x[0]===cur?' on':''}" data-sk="${x[0]}" aria-pressed="${x[0]===cur}"><span class="swt">${x[3].map(c=>`<i style="background:${c}"></i>`).join('')}</span><span class="otx"><b>${x[1]}</b><small>${x[2]}</small></span><span class="ock">${x[0]===cur?'✓':''}</span></button>`).join('')}

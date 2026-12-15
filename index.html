@@ -739,8 +739,8 @@ details.sug>summary{min-height:48px;display:flex;align-items:center;gap:8px;curs
    <div class="fld"><label for="m-mail">Email nhận thông báo</label><input id="m-mail" type="email" inputmode="email" placeholder="ten@congty.com" autocomplete="email"></div>
    <div class="swrow"><div><b>Tổng hợp lỗi mới mỗi 3 giờ</b><small>Chỉ gửi khi có lỗi mới</small></div><button type="button" class="sw2" id="m-dig" role="switch" aria-checked="false" aria-label="Tổng hợp mỗi 3 giờ"><i></i></button></div>
    <div class="swrow"><div><b>Báo ngay lỗi nghiêm trọng</b><small>Không chờ đủ 3 giờ</small></div><button type="button" class="sw2" id="m-urg" role="switch" aria-checked="false" aria-label="Báo ngay lỗi nghiêm trọng"><i></i></button></div>
-   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn pri" type="button" id="m-save">Lưu</button><button class="btn" type="button" id="m-test">Gửi thử email</button></div>
-   <div class="mtests"><b>Thử như thật</b><small>Dùng lỗi gần nhất trong hệ thống, chỉ gửi cho email của bạn.</small><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn" type="button" data-mt="digest">Thử thư tổng hợp</button><button class="btn" type="button" data-mt="urgent">Thử báo lỗi nghiêm trọng</button><button class="btn hide" type="button" data-mt="all" id="m-all">Gửi cho cả nhóm</button></div></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn pri" type="button" id="m-save">Lưu</button><button class="btn" type="button" id="m-test">Gửi demo</button><button class="btn" type="button" id="m-now">Gửi ngay</button></div>
+   <small class="mut" style="display:block;margin-top:8px">Gửi demo: thư mẫu để kiểm tra email hoạt động. Gửi ngay: gửi lỗi vừa được thêm gần nhất vào email của bạn.</small>
    <p class="mut" id="m-st" style="font-size:14px;margin:8px 0 0"></p>
   </section>
   <section class="sc hide" id="adminBox">
@@ -1004,7 +1004,7 @@ button,.btn,.nav a,.nav .nbell,.tabs a,.lsw button,.dfoot .btn{font-weight:500!i
 
 /* ===== GIÁNG SINH ===== */
 :root[data-skin=gs]{--red:light-dark(#b3202a,#e5535c);--band:light-dark(#14532d,#0f2f1d);--bg:light-dark(#fffdf7,#151a16);--pan:light-dark(#f3eee0,#1a1f1b);--line:light-dark(#d9d2bd,#2b332d);--ink:light-dark(#1e2b22,#eef3ef);--gold:#f5c542}
-:root[data-skin=gs] body{background:linear-gradient(#14532d 0,#0e4326 205px,#1b6b3c 252px,#f4efe2 252px) no-repeat,#f4efe2}
+:root[data-skin=gs] body{background:linear-gradient(#14532d 0,#0e4326 calc(var(--hh,252px) - 46px),#1b6b3c var(--hh,252px),#f4efe2 var(--hh,252px)) no-repeat,#f4efe2}
 :root[data-skin=gs] .top{position:relative;border-bottom:0;padding-bottom:12px;background:repeating-linear-gradient(135deg,#fff 0 8px,#c1121f 8px 16px) 0 100%/100% 6px no-repeat,var(--band)}
 :root[data-skin=gs] .top::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:16px;pointer-events:none;z-index:3;
  background:radial-gradient(circle at 7px 8px,#ff4d4d 0 3.6px,transparent 4.4px) 0 0/112px 16px repeat-x,radial-gradient(circle at 7px 8px,#ffd84d 0 3.6px,transparent 4.4px) 28px 0/112px 16px repeat-x,radial-gradient(circle at 7px 8px,#5ee08a 0 3.6px,transparent 4.4px) 56px 0/112px 16px repeat-x,radial-gradient(circle at 7px 8px,#5db8ff 0 3.6px,transparent 4.4px) 84px 0/112px 16px repeat-x;animation:twk 2.4s ease-in-out infinite alternate}
@@ -1023,7 +1023,7 @@ button,.btn,.nav a,.nav .nbell,.tabs a,.lsw button,.dfoot .btn{font-weight:500!i
 :root[data-skin=gs] #fx span{color:#9fc7ea;text-shadow:0 0 3px #fff;font-family:Arial,sans-serif}
 /* ===== TẾT ===== */
 :root[data-skin=tet]{--red:light-dark(#c8102e,#e8586b);--band:light-dark(#b80d24,#5e1013);--gold:#f2b705;--bg:light-dark(#fffaf0,#151012);--pan:light-dark(#fdeec8,#1f181a);--line:light-dark(#e8cd84,#33292b);--ink:light-dark(#3a1218,#f6ece6)}
-:root[data-skin=tet] body{background:radial-gradient(circle at 50% -30px,rgba(255,214,102,.35) 0 90px,transparent 91px) no-repeat,radial-gradient(circle at 50% -30px,transparent 0 110px,rgba(255,214,102,.22) 111px 113px,transparent 114px) no-repeat,linear-gradient(#b80d24 0,#a30b20 205px,#8f0a1c 252px,#fff3d4 252px) no-repeat,#fff3d4}
+:root[data-skin=tet] body{background:radial-gradient(circle at 50% -30px,rgba(255,214,102,.35) 0 90px,transparent 91px) no-repeat,radial-gradient(circle at 50% -30px,transparent 0 110px,rgba(255,214,102,.22) 111px 113px,transparent 114px) no-repeat,linear-gradient(#b80d24 0,#a30b20 calc(var(--hh,252px) - 46px),#8f0a1c var(--hh,252px),#fff3d4 var(--hh,252px)) no-repeat,#fff3d4}
 :root[data-skin=tet] .top{position:relative;border-bottom:3px solid #f2b705;background-image:radial-gradient(circle at 12px 12px,rgba(242,183,5,.25) 0 2px,transparent 2.5px);background-size:24px 24px}
 :root[data-skin=tet] .top::after{content:"";position:absolute;left:0;right:0;bottom:-11px;height:8px;pointer-events:none;background:radial-gradient(circle at 8px 0,#f2b705 0 6px,transparent 6.5px) 0 0/16px 8px repeat-x}
 :root[data-skin=tet] .top::before{content:"🏮";position:absolute;right:52px;top:-4px;font-size:26px;transform-origin:50% 0;animation:swing 3s ease-in-out infinite alternate;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
@@ -1039,6 +1039,8 @@ button,.btn,.nav a,.nav .nbell,.tabs a,.lsw button,.dfoot .btn{font-weight:500!i
 :root[data-skin=tet] .btn.pri,:root[data-skin=tet] button.pri{color:#ffe28a;border:2px solid #f2b705;background:radial-gradient(circle at 50% -20%,#e0243f,#b80d24 70%);box-shadow:0 2px 0 #7d0816,0 0 0 2px #fff3d4 inset;border-radius:999px}
 :root[data-skin=tet] #fx span{font-family:Arial,sans-serif;text-shadow:0 0 2px rgba(255,255,255,.7)}
 @media(min-width:761px){:root[data-skin=gs] .top::before,:root[data-skin=tet] .top::before{right:auto;left:71%}}
+/* khoảng thở dưới hero */
+:root[data-skin] #v-bang-loi .strip{margin-top:24px}
 @media(prefers-reduced-motion:reduce){:root[data-skin] .top::after,:root[data-skin] .top::before{animation:none}}
 .mtests{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.mtests b{display:block;font-weight:500}.mtests small{display:block;color:var(--mut);font-size:13px}
 </style>
@@ -1284,6 +1286,10 @@ function route(){const old=view;view=VIEWS.includes(location.hash.slice(1))?loca
  $$('[data-v]').forEach(a=>{if(a.dataset.v===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(view==='bang-loi')$('#detailHome').appendChild($('#detail'));if(view==='tiep-nhan')$('#detailHome2').appendChild($('#detail'));
  $('#detail').classList.remove('open');if(view==='bao-loi')applyFmode();renderCur();window.scrollTo(0,0)}
+function heroFit(){const de=document.documentElement;if(!de.dataset.skin){de.style.removeProperty('--hh');return}
+ const v=document.querySelector('.view:not(.hide)');if(!v)return;const a=v.querySelector('.lsw')||v.querySelector('h1');if(!a||!a.offsetParent){de.style.setProperty('--hh','190px');return}
+ const b=a.getBoundingClientRect().bottom+scrollY;de.style.setProperty('--hh',Math.round(b+14)+'px')}
+addEventListener('resize',heroFit);addEventListener('hashchange',()=>setTimeout(heroFit,60));setInterval(heroFit,700);
 addEventListener('hashchange',route);
 function renderCur(){if(!acct)return;renderBadges();renderGreet();if(view==='bang-loi')renderList();else if(view==='tiep-nhan')renderTN();else if(view==='checklist')renderCL();else if(view==='thong-ke')renderStats();else if(view==='bao-loi')renderFormLists();else{renderSettings();renderMail();renderSkin()}}
 function renderBadges(){const n=bugs.filter(b=>triOf(b)==='pending'&&OPEN.includes(b.status)).length+feats.filter(b=>b.status==='new').length;$$('[data-nb]').forEach(x=>{x.textContent=n;x.classList.toggle('hide',!n)})}
@@ -1996,7 +2002,7 @@ setInterval(()=>greetTick(false),30000);
 const okMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 const swOn=(b,v)=>{b.classList.toggle('on',!!v);b.setAttribute('aria-checked',!!v)};
 ['#m-dig','#m-urg','#mm-urg'].forEach(q=>{$(q).onclick=()=>swOn($(q),!$(q).classList.contains('on'))});
-function renderMail(){const sec=$('#mailSec');if(!acct||acct.role==='tester'){sec.classList.add('hide');return}sec.classList.remove('hide');$('#m-all').classList.toggle('hide',acct.role!=='admin');
+function renderMail(){const sec=$('#mailSec');if(!acct||acct.role==='tester'){sec.classList.add('hide');return}sec.classList.remove('hide');
  if(document.activeElement!==$('#m-mail'))$('#m-mail').value=acct.email||'';swOn($('#m-dig'),acct.mailDigest===true);swOn($('#m-urg'),acct.mailUrgent===true)}
 async function saveMail(){const em=$('#m-mail').value.trim(),st=$('#m-st');
  if(em&&!okMail(em)){st.textContent='Email chưa đúng, kiểm tra lại nhé.';return false}
@@ -2004,15 +2010,14 @@ async function saveMail(){const em=$('#m-mail').value.trim(),st=$('#m-st');
  if((dg||ur)&&!em){st.textContent='Nhập email trước khi bật thông báo.';return false}
  try{await db.doc('accounts/'+acct.id).update({email:em,mailDigest:dg,mailUrgent:ur,mailAsked:true});await db.doc('config/mail').set({appUrl:location.href.split('#')[0],t:Date.now()});st.textContent='Đã lưu.';return true}catch{st.textContent='Không lưu được. Kiểm tra mạng rồi thử lại.';return false}}
 $('#m-save').onclick=saveMail;
-const MTERR=e=>{const c=e&&e.code||'';return c==='email_sai'?'Email chưa đúng.':c==='bad_op'?'Máy chủ chưa dùng Code.gs mới. Vào Apps Script: Triển khai > Quản lý bản triển khai > Phiên bản mới > Triển khai.':c==='network'?'Mất kết nối mạng, thử lại nhé.':c==='chua_co_loi'?'Chưa có lỗi nào trong hệ thống để gửi thử. Hãy báo một lỗi trước.':c==='chi_admin'?'Chỉ quản trị viên gửi cho cả nhóm được.':'Chưa gửi được. Mã lỗi: '+(c||(e&&e.message)||'không rõ')+'. Kiểm tra đã chạy batEmail và triển khai Phiên bản mới.'};
+const MTERR=e=>{const c=e&&e.code||'';return c==='email_sai'?'Email chưa đúng.':c==='bad_op'?'Máy chủ đang chạy bản cũ, chưa có tính năng email (mã triển khai …'+((window.TLN_CONN.code()||'').split('~')[0].slice(-6))+'). Vào Apps Script > Triển khai > Quản lý bản triển khai, chọn đúng bản triển khai có mã kết thúc bằng '+((window.TLN_CONN.code()||'').split('~')[0].slice(-6))+', sửa thành Phiên bản mới rồi Triển khai. Nếu vẫn lỗi, xoá file Backup.gs hoặc đổi tên các hàm trùng tên (doPost, doGet).':c==='network'?'Mất kết nối mạng, thử lại nhé.':c==='chua_co_loi'?'Chưa có lỗi nào trong hệ thống để gửi thử. Hãy báo một lỗi trước.':c==='chi_admin'?'Chỉ quản trị viên gửi cho cả nhóm được.':'Chưa gửi được. Mã lỗi: '+(c||(e&&e.message)||'không rõ')+'. Kiểm tra đã chạy batEmail và triển khai Phiên bản mới.'};
 async function sendTest(kind,btn){const st=$('#m-st');st.textContent='Đang gửi…';if(btn)btn.disabled=true;
  try{if(!await saveMail())return;if(!$('#m-mail').value.trim()){st.textContent='Nhập email trước khi gửi thử.';return}
-  if(kind==='all'&&!confirm('Gửi thư thử cho tất cả tài khoản đã bật nhận tổng hợp?'))return;
   const r=await window.TLN_CONN.call('mailtest',{id:acct.id,kind});
-  st.textContent=kind==='all'?`Đã gửi cho ${r.sent||0} tài khoản đã bật email.`:'Đã gửi, kiểm tra hộp thư (cả mục Spam) nhé.'}
+  st.textContent='Đã gửi, kiểm tra hộp thư (cả mục Spam) nhé.'}
  catch(e){st.textContent=MTERR(e)}finally{if(btn)btn.disabled=false}}
 $('#m-test').onclick=e=>sendTest('basic',e.currentTarget);
-$('#mailSec').addEventListener('click',e=>{const b=e.target.closest('[data-mt]');if(b)sendTest(b.dataset.mt,b)});
+$('#m-now').onclick=e=>sendTest('latest',e.currentTarget);
 let mailTried=0;
 function mailAskSoon(){mailTried=0;setTimeout(mailAsk,1600)}
 function mailAsk(){if(!acct||acct.role!=='handler'||acct.mailAsked)return;let seen=false;try{seen=sessionStorage.getItem('tln.mp.'+acct.id)}catch{}if(seen)return;

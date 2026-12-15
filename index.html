@@ -168,10 +168,22 @@ body:not(.locked) #gate{display:none}
    <button type="button" class="nbell" id="bell2" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 17h12l-1.6-2.4V10a4.4 4.4 0 10-8.8 0v4.6z"/><path d="M10 20a2 2 0 004 0"/></svg>Thông báo<span class="nb warn hide" id="bell2N"></span></button>
    <a href="#bao-loi" data-v="bao-loi" class="cta" aria-label="Thêm mới"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 5v14M5 12h14"/></svg><span class="sr">Thêm mới</span></a>
   </nav>
-  <span class="acct"><button type="button" class="bell" id="bell" aria-label="Thông báo" aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 17h12l-1.6-2.4V10a4.4 4.4 0 10-8.8 0v4.6z"/><path d="M10 20a2 2 0 004 0"/></svg><span class="bn hide" id="bellN"></span></button><span>Chào <b id="meName"></b></span><button type="button" id="logout">Đăng xuất</button></span>
+  <span class="acct"><button type="button" class="bell" id="bell" aria-label="Thông báo" aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 17h12l-1.6-2.4V10a4.4 4.4 0 10-8.8 0v4.6z"/><path d="M10 20a2 2 0 004 0"/></svg><span class="bn hide" id="bellN"></span></button><span>Chào <b id="meName"></b></span><button type="button" class="gmini hide" id="gmini" aria-label="Xem lời chào">💬</button><button type="button" id="logout">Đăng xuất</button></span>
   <a href="#cai-dat" data-v="cai-dat" class="gear" aria-label="Cài đặt"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></a>
  </div>
 </header>
+<div class="gbub off" id="gbub" role="status" aria-live="polite"><button type="button" class="gx" id="gx" aria-label="Ẩn">✖</button><p id="gmsg"></p><div class="gchips" id="gchips"></div><div class="gbar"><i id="gbi"></i></div></div>
+<div class="mmod hide" id="mmod" role="dialog" aria-modal="true" aria-labelledby="mmT"><div class="mcard">
+ <div class="mhead"><div class="mico">📧</div><div><small>Tính năng mới cho dev</small><h3 id="mmT">Nhận lỗi mới qua email</h3></div></div>
+ <p id="mmHi"></p>
+ <ul class="mul"><li>🕒 Thư tổng hợp lỗi mới mỗi 3 giờ, chỉ gửi khi có lỗi.</li><li>🚨 Lỗi nghiêm trọng có thể báo ngay, không chờ đủ 3 giờ.</li><li>⚙️ Bật hoặc tắt bất kỳ lúc nào ở Cài đặt.</li></ul>
+ <div class="fld"><label for="mm-mail">Email nhận thông báo</label><input id="mm-mail" type="email" inputmode="email" placeholder="ten@congty.com"></div>
+ <div class="swrow"><div><b>Báo ngay lỗi nghiêm trọng</b></div><button type="button" class="sw2 on" id="mm-urg" role="switch" aria-checked="true" aria-label="Báo ngay lỗi nghiêm trọng"><i></i></button></div>
+ <p class="mut" id="mm-st" style="font-size:14px;margin:4px 0 0;color:var(--s1)"></p>
+ <button class="btn pri" type="button" id="mm-ok" style="width:100%;margin-top:10px">Bật nhận email</button>
+ <button class="btn" type="button" id="mm-later" style="width:100%;margin-top:8px;border-color:transparent">Để sau</button>
+ <button type="button" id="mm-no" class="lnk">Không nhận email</button>
+</div></div>
 
 <!-- ĐĂNG NHẬP -->
 <style>
@@ -716,6 +728,20 @@ details.sug>summary{min-height:48px;display:flex;align-items:center;gap:8px;curs
    </div>
    <p class="mut hide" id="connOnly" style="font-size:14px;margin:10px 0 0">Chỉ quản trị viên cấu hình được kết nối và thư mục.</p>
   </section>
+  <section class="sc" id="skinSec">
+   <h2>Giao diện</h2>
+   <p class="mut" style="font-size:14px;margin:0 0 10px">Chỉ đổi trên máy này, không ảnh hưởng người khác.</p>
+   <div class="skins" id="skins"></div>
+  </section>
+  <section class="sc hide" id="mailSec">
+   <h2>Thông báo email</h2>
+   <p class="mut" style="font-size:14px;margin:0 0 10px">Nhận lỗi mới qua email, không cần mở app liên tục.</p>
+   <div class="fld"><label for="m-mail">Email nhận thông báo</label><input id="m-mail" type="email" inputmode="email" placeholder="ten@congty.com" autocomplete="email"></div>
+   <div class="swrow"><div><b>Tổng hợp lỗi mới mỗi 3 giờ</b><small>Chỉ gửi khi có lỗi mới</small></div><button type="button" class="sw2" id="m-dig" role="switch" aria-checked="false" aria-label="Tổng hợp mỗi 3 giờ"><i></i></button></div>
+   <div class="swrow"><div><b>Báo ngay lỗi nghiêm trọng</b><small>Không chờ đủ 3 giờ</small></div><button type="button" class="sw2" id="m-urg" role="switch" aria-checked="false" aria-label="Báo ngay lỗi nghiêm trọng"><i></i></button></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" type="button" id="m-test">Gửi thử email</button><button class="btn pri" type="button" id="m-save">Lưu</button></div>
+   <p class="mut" id="m-st" style="font-size:14px;margin:8px 0 0"></p>
+  </section>
   <section class="sc hide" id="adminBox">
    <h2>Tài khoản làm việc</h2>
    <div class="acc" id="accList"></div>
@@ -935,6 +961,50 @@ button,.btn,.nav a,.nav .nbell,.tabs a,.lsw button,.dfoot .btn{font-weight:500!i
  #driveDotT{display:none}.dot{max-width:none;padding:0}
  .acct{white-space:nowrap;font-size:14px}.acct .btn{white-space:nowrap}
 }
+
+.swrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0}
+.swrow b{display:block;font-weight:500}.swrow small{display:block;color:var(--mut);font-size:13px}
+.sw2{width:44px;height:26px;border-radius:13px;border:0;background:#c9c3c0;position:relative;flex:none;cursor:pointer;padding:0;min-height:0}
+.sw2 i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.sw2.on{background:#191919}.sw2.on i{left:21px}
+.mmod{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:300;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.mmod.hide{display:none}
+.mcard{background:var(--bg);border-radius:16px;padding:18px 16px;width:100%;max-width:360px}
+.mhead{display:flex;gap:10px;align-items:center;margin-bottom:8px}.mhead small{color:var(--mut);font-size:13px}.mhead h3{margin:0;font-size:19px}
+.mico{width:42px;height:42px;border-radius:50%;background:#e3efff;display:flex;align-items:center;justify-content:center;font-size:22px}
+.mcard>p{margin:0 0 8px;font-size:15px;line-height:1.5}
+.mul{margin:0 0 12px;padding:0;list-style:none;font-size:14px;line-height:1.5}.mul li{margin:4px 0}
+.lnk{display:block;margin:6px auto 0;background:none;border:0;color:var(--mut);font-size:13px;text-decoration:underline;cursor:pointer;min-height:0}
+@media(min-width:761px){.gtool{flex-direction:row;align-items:center}}
+
+.gbub{position:fixed;z-index:250;border:2px solid #1b1b1b;border-radius:18px;padding:10px 12px 14px;box-shadow:3px 3px 0 #1b1b1b;font-size:14px;line-height:1.45;color:#1b1b1b;transform-origin:calc(var(--tail,200px) + 8px) 0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .3s;pointer-events:none}
+.gbub.off{transform:scale(.2);opacity:0;visibility:hidden;transition:transform .25s,opacity .2s,visibility 0s .25s}
+.gbub::before{content:"";position:absolute;top:-13px;left:var(--tail,200px);width:16px;height:16px;background:inherit;border-left:2px solid #1b1b1b;border-top:2px solid #1b1b1b;transform:rotate(45deg);border-radius:3px 0 0 0}
+.gbub.burst{border-radius:8px}
+.gbub p{margin:0;font-weight:500}
+.gbub .gx{pointer-events:auto;position:absolute;top:-10px;left:-10px;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid #1b1b1b;font-size:11px;line-height:18px;text-align:center;cursor:pointer;padding:0;min-height:0;color:#1b1b1b}
+.gbub .gchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;pointer-events:auto}
+.gbub .gchips .pill{font:500 12.5px "Be Vietnam Pro",sans-serif;background:#fff;border:1.5px solid #1b1b1b;border-radius:999px;padding:1px 10px;color:#1b1b1b;cursor:pointer;min-height:0}
+.gbub .gbar{position:absolute;left:12px;right:12px;bottom:4px;height:3px;border-radius:2px;background:rgba(0,0,0,.12);overflow:hidden}
+.gbub .gbar i{display:block;height:100%;background:#1b1b1b;transform-origin:left}
+.gmini{background:#fff;border:2px solid #1b1b1b;border-radius:50%;width:26px;height:26px;padding:0;min-height:0;font-size:13px;line-height:20px;cursor:pointer;box-shadow:2px 2px 0 #1b1b1b;margin-left:6px;flex:none}
+.gmini.hide{display:none}
+
+.skins{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);cursor:pointer;width:100%;min-height:0;color:var(--ink)}
+.opt.on{border-color:var(--ink)}
+.swt{display:flex;width:54px;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--line);flex:none}.swt i{flex:1}
+.otx b{display:block;font-weight:500}.otx small{display:block;color:var(--mut);font-size:13px}.ock{margin-left:auto;font-size:16px}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
+#fx span{position:absolute;top:-30px;opacity:.85;animation:fxfall linear infinite}
+@keyframes fxfall{0%{transform:translate(0,-30px) rotate(0)}50%{transform:translate(14px,50vh) rotate(160deg)}100%{transform:translate(-8px,105vh) rotate(320deg)}}
+@media(prefers-reduced-motion:reduce){#fx span{animation:none;display:none}}
+:root[data-skin=gs]{--red:light-dark(#1f6b45,#4fb083);--band:light-dark(#a8222c,#4f1217);--bg:light-dark(#fffaf5,#151012);--pan:light-dark(#fff1e6,#1f181a);--line:light-dark(#ecd9cf,#33292b)}
+:root[data-skin=tet]{--red:light-dark(#c8102e,#e8586b);--band:light-dark(#c8102e,#5e1013);--gold:#f2b705;--bg:light-dark(#fff8e6,#151012);--pan:light-dark(#fff0c9,#1f181a);--line:light-dark(#f0d37a,#33292b)}
+:root[data-skin=tet] .top,:root[data-skin=tet] .top a,:root[data-skin=tet] .top b{color:#ffe28a}
+:root[data-skin] .top{position:relative}
+:root[data-skin=gs] .top::after{content:"🎄 ⭐ 🎁";position:absolute;right:54px;top:8px;font-size:15px;letter-spacing:4px;pointer-events:none}
+:root[data-skin=tet] .top::after{content:"🌸 🧧 🏮";position:absolute;right:54px;top:8px;font-size:15px;letter-spacing:4px;pointer-events:none}
 </style>
 <div id="tour" class="hide" role="dialog" aria-modal="true" aria-labelledby="tourT"><div class="spot"></div><div class="tcard bot"><div class="dots" id="tourDots"></div><div class="tn" id="tourN"></div><h3 id="tourT"></h3><p id="tourD"></p><div class="tb"><button class="btn sm" type="button" id="tourSkip">Bỏ qua</button><button class="btn sm" type="button" id="tourPrev">← Trước</button><button class="btn sm pri" type="button" id="tourNext">Tiếp →</button></div></div></div>
 
@@ -1031,7 +1101,7 @@ window.claude={use:async function(n){
  if(n==='assets')return assets;
  if(n==='user')return{id:async function(){return dev}};
  return null}};
-window.TLN_CONN={code:function(){return C?C.code:''},url:function(){return C?C.url:''},
+window.TLN_CONN={call:call,code:function(){return C?C.code:''},url:function(){return C?C.url:''},
  disconnect:function(){lsSet(LSK,'');location.reload()},state:function(){return state||'wait'}};
 })();
 
@@ -1040,7 +1110,12 @@ window.TLN_CONN={code:function(){return C?C.code:''},url:function(){return C?C.u
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SKINS=[['','Giao diện gốc','Đỏ đô, gọn gàng như hiện tại',['#a3161a','#ffffff','#f8f4f2']],['gs','Giáng sinh','Đỏ và xanh thông, có tuyết rơi nhẹ',['#b3202a','#1f6b45','#fff7f0']],['tet','Tết','Đỏ và vàng, hoa mai, lì xì',['#c8102e','#f2b705','#fff4d6']]];
+const SKFX={gs:['❄️','❄️','❄️','✨'],tet:['🌸','🌼','🌸','🧧']};
 const LS={get(k,d){try{const v=localStorage.getItem('tln.'+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('tln.'+k,JSON.stringify(v))}catch{}}};
+function applySkin(k){const r=document.documentElement;if(k)r.dataset.skin=k;else delete r.dataset.skin;let fx=document.getElementById('fx');if(!fx){fx=document.createElement('div');fx.id='fx';fx.setAttribute('aria-hidden','true');document.body.appendChild(fx)}
+ fx.innerHTML=k&&SKFX[k]?Array.from({length:12},(_,i)=>`<span style="left:${(i*8.7+3)%98}%;animation-duration:${9+(i*7)%8}s;animation-delay:${-(i*1.7)%10}s;font-size:${12+(i*5)%9}px">${SKFX[k][i%SKFX[k].length]}</span>`).join(''):''}
+try{applySkin(LS.get('skin',''))}catch(e){}
 
 /* ---------- DANH MỤC ---------- */
 const DEF_CATS=[['login','Đăng nhập & máy chủ','Đăng nhập'],['char','Nhân vật & môn phái','Nhân vật'],['combat','Chiến đấu, Auto & PK','Chiến đấu & PK'],['item','Vật phẩm, trang bị & cường hóa','Trang bị'],['trade','Giao dịch, bày bán & Kỳ Trân Các','Giao dịch'],['quest','Nhiệm vụ & hoạt động hằng ngày','Nhiệm vụ'],['event','Chiến trường & săn boss','Chiến trường'],['guild','Bang hội & xã hội','Bang hội'],['map','Bản đồ, giao diện & âm thanh','Giao diện'],['pay','Nạp thẻ & thanh toán','Nạp thẻ'],['perf','Hiệu năng & kết nối','Kết nối'],['other','Khác','Khác']];
@@ -1133,7 +1208,7 @@ function applySession(){
  if(a&&a.active!==false&&a.hash&&a.hash.slice(0,12)===session.sig&&live()){acct=a;document.body.classList.remove('locked');$('#meName').textContent=a.name;$('#formWho').textContent=a.name;if(was!==a.id)onLogin()}
  else{if(session&&!live())expired=true;if(acct){blankForm();openNp(false)}acct=null;usage={};document.body.classList.add('locked');if(session&&(accLoaded||!live())){session=null;LS.set('session',null)}renderQuick()}
  renderCur()}
-function onLogin(){loadMine();renderBell();expired=false;renderDriveUI();if(mcpDone)checkDrive();if(isAdmin())pruneLogs();maybeTour()}
+function onLogin(){mailAskSoon();setTimeout(()=>greetTick(false),2200);loadMine();renderBell();expired=false;renderDriveUI();if(mcpDone)checkDrive();if(isAdmin())pruneLogs();maybeTour()}
 function pruneLogs(){if(!db)return;try{const un2=db.collection('notifs').where('t','<',Date.now()-30*864e5).limit(200).onSnapshot(s=>{try{un2()}catch{}s.docs.forEach(d=>db.doc('notifs/'+d.id).delete().catch(()=>{}))},()=>{})}catch{}try{const un=db.collection('logs').where('t','<',Date.now()-30*864e5).limit(200).onSnapshot(s=>{try{un()}catch{}s.docs.forEach(d=>db.doc('logs/'+d.id).delete().catch(()=>{}))},()=>{})}catch{}}
 function remember(a){known=known.filter(k=>k.id!==a.id);known.unshift({id:a.id,name:a.name,sig:a.hash.slice(0,12)});known=known.slice(0,4);LS.set('known',known)}
 function startSession(a){session={id:a.id,sig:a.hash.slice(0,12),t:Date.now(),last:Date.now()};LS.set('session',session);applySession();log('đăng nhập');if(!location.hash)location.hash='bang-loi'}
@@ -1174,7 +1249,7 @@ function route(){const old=view;view=VIEWS.includes(location.hash.slice(1))?loca
  if(view==='bang-loi')$('#detailHome').appendChild($('#detail'));if(view==='tiep-nhan')$('#detailHome2').appendChild($('#detail'));
  $('#detail').classList.remove('open');if(view==='bao-loi')applyFmode();renderCur();window.scrollTo(0,0)}
 addEventListener('hashchange',route);
-function renderCur(){if(!acct)return;renderBadges();if(view==='bang-loi')renderList();else if(view==='tiep-nhan')renderTN();else if(view==='checklist')renderCL();else if(view==='thong-ke')renderStats();else if(view==='bao-loi')renderFormLists();else renderSettings()}
+function renderCur(){if(!acct)return;renderBadges();renderGreet();if(view==='bang-loi')renderList();else if(view==='tiep-nhan')renderTN();else if(view==='checklist')renderCL();else if(view==='thong-ke')renderStats();else if(view==='bao-loi')renderFormLists();else{renderSettings();renderMail();renderSkin()}}
 function renderBadges(){const n=bugs.filter(b=>triOf(b)==='pending'&&OPEN.includes(b.status)).length+feats.filter(b=>b.status==='new').length;$$('[data-nb]').forEach(x=>{x.textContent=n;x.classList.toggle('hide',!n)})}
 
 /* ---------- THẺ LỖI ---------- */
@@ -1774,7 +1849,7 @@ function renderSettings(){if(!acct)return;const admin=acct.role==='admin';$('#co
  $('#folderLine').innerHTML=fu?[lk(fu,'Thư mục chung'),driveCfg.sheetUrl&&/^https:\/\//.test(driveCfg.sheetUrl)?lk(driveCfg.sheetUrl,'Trang tính danh sách lỗi'):'',driveCfg.mediaFolderId?lk(fl(driveCfg.mediaFolderId),'Hình ảnh & Video'):'',driveCfg.backupFolderId?lk(fl(driveCfg.backupFolderId),'Sao lưu hằng ngày'):''].filter(Boolean).join(' · ')+(admin?'':'<br><span class="mut" style="font-size:14px">Cần quản trị viên chia sẻ quyền xem thư mục để mở.</span>'):'Chưa đặt thư mục chung.';
  if(document.activeElement!==$('#s-folder'))$('#s-folder').value=driveCfg.folderId||'';
  if(!admin)return;
- $('#accList').innerHTML=Object.values(accounts).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)).map(a=>`<div class="ar${a.active===false?' off':''}"><div><b>${esc(a.name)}</b><small>ID: ${esc(a.id)} · ${esc(ROLE[a.role]||a.role)}${a.active===false?' · đã khoá':''}</small>${pwFor===a.id?`<div class="ed" style="margin-top:8px"><input id="newPw" placeholder="Mật khẩu mới, ít nhất 6 ký tự" aria-label="Mật khẩu mới"><button class="btn sm pri" type="button" data-pw-save="${esc(a.id)}">Lưu</button><button class="btn sm" type="button" data-pw-cancel>Thôi</button></div>`:''}</div>
+ $('#accList').innerHTML=Object.values(accounts).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)).map(a=>`<div class="ar${a.active===false?' off':''}"><div><b>${esc(a.name)}</b><small>ID: ${esc(a.id)} · ${esc(ROLE[a.role]||a.role)}${a.email?' · '+esc(a.email):''}${a.active===false?' · đã khoá':''}</small>${pwFor===a.id?`<div class="ed" style="margin-top:8px"><input id="newPw" placeholder="Mật khẩu mới, ít nhất 6 ký tự" aria-label="Mật khẩu mới"><button class="btn sm pri" type="button" data-pw-save="${esc(a.id)}">Lưu</button><button class="btn sm" type="button" data-pw-cancel>Thôi</button></div>`:''}</div>
   <div class="flow"><button class="btn sm" type="button" data-pw="${esc(a.id)}">Đặt lại mật khẩu</button>${a.id!==acct.id?`<button class="btn sm" type="button" data-lock="${esc(a.id)}">${a.active===false?'Mở khoá':'Khoá'}</button>`:''}</div></div>`).join('');
  $('#logList').innerHTML=logs.length?logs.map(l=>`<li><time>${fmtTime(l.t)}</time><span><b>${esc(l.who)}</b> ${esc(l.act)}${l.ref?' · '+esc(l.ref):''}</span></li>`).join(''):'<li><span class="mut">Chưa có hoạt động.</span></li>'}
 const ownerOnly='Không lưu được. Hãy kiểm tra mạng rồi thử lại.';
@@ -1822,6 +1897,92 @@ const T_ADMIN=[
 function tourSteps(){const r=acct.role;return [{v:'bang-loi',sel:null,t:`Chào ${acct.name}!`,d:`Hướng dẫn nhanh cho vai trò ${ROLE[r]||r}, khoảng 1 phút. Bấm Tiếp để đi qua từng trang.`},...(r==='handler'?T_HANDLER:r==='admin'?[...T_TESTER,...T_ADMIN]:T_TESTER),T_END]}
 let tour=null;
 const visEl=el=>{if(!el)return false;const r=el.getBoundingClientRect();return r.width>0&&r.height>0};
+
+/* ===== câu chào theo giờ + email ===== */
+const GSL=[['Sáng sớm','🌅','#fff3d6','#7a5200'],['Gần trưa','🕙','#e3efff','#1a4f99'],['Trưa','🍜','#e3f1e5','#1f6b33'],['Chiều','🌤️','#fff3d6','#7a5200'],['Tan làm','🍻','#fde8e6','#a1261c'],['Tối','🌙','#ece6fa','#4b3a8f'],['Khuya','😴','#eeeeee','#555555']];
+const GM={
+t:[["Chào buổi sáng {t}! Pha ly cà phê cho tỉnh táo rồi đi săn lỗi nào ☕😄","Sáng sớm đã online, {t} chăm quá! Hôm nay game có lỗi gì mới đây? 🔍","Ngày mới, lỗi mới! Ăn sáng chưa {t}, đừng test bụng đói nha 🥖"],
+["Gần trưa rồi, {t} test thêm vài ca nữa rồi nghỉ ăn cơm nhé 🍚","Uống miếng nước đi {t}, ngồi test lâu dễ quên uống lắm 💧","Lỗi nào khó tái hiện thì quay video lại, dev sẽ cảm ơn {t} đó 🎥"],
+["Trưa rồi, cơm trước lỗi sau nha {t} 🍜 Lỗi không chạy đâu mà lo!","Ăn no ngủ chút 15 phút rồi test tiếp, bug sẽ đợi {t} 😴","Giờ nghỉ trưa, đóng game cho mắt nghỉ một chút nào 👀"],
+["Chiều buồn ngủ hả {t}? Làm ly trà đá rồi test tiếp 🧋","Buổi chiều là lúc dễ thấy lỗi nhất, tỉnh táo lên {t} ơi 💪","Còn vài tiếng nữa là tan ca, chốt thêm một lỗi cho đẹp ngày nhé 🌤️"],
+["Sau 17h sắp tan làm rồi, đóng máy đi nhậu với A Tí nha {t} ơi 🍻🥳","Hết giờ rồi {t}, lưu nháp lại rồi về với gia đình thôi 🏠","Hôm nay báo được mấy lỗi rồi? Đủ rồi, về nghỉ ngơi đi nhé 🎉"],
+["Tối rồi mà {t} còn test, cẩn thận kẻo mắt thâm nha 👀🌙","Test tối vui không? Nhớ lưu nháp rồi ngủ sớm nhé {t} ✨","Cảm ơn {t} đã cống hiến, game mượt hơn nhờ bạn đó 🙌"],
+["Khuya rồi {t}, bug sáng mai báo cũng chưa muộn. Đi ngủ thôi! 😴🛌","Giờ này mà còn online, {t} là chiến thần chính hiệu 🏆","Ngủ đủ giấc mới thấy lỗi tinh, nghỉ đi {t} ơi 💤"]],
+d:[["Chào {t}! Làm ly cà phê rồi xem lỗi mới tester gửi nhé ☕","Ngày mới, hàng chờ duyệt đang đợi {t}. Cà phê trước, code sau 😄","Sáng sớm tinh mơ, {t} xem qua các lỗi nghiêm trọng đầu tiên nhé 🌅"],
+["Gần trưa, {t} nhớ trả lời mấy câu hỏi của tester còn tồn nha 💬","Lỗi nào chưa rõ thì Hỏi thêm sớm, tester đang online đó {t} 🕙","Thêm hướng dẫn cho lỗi đã biết cách né, tester đỡ báo trùng nhiều 📝"],
+["Trưa rồi, ăn cơm đã {t}. Lỗi nặng mấy cũng để sau bữa trưa 🍜","Nghỉ trưa chút, chiều còn nhiều việc đang chờ {t} đó 😋","Cơm no rồi hãy fix, code lúc đói dễ ra bug mới lắm 🍚"],
+["Chiều rồi {t}, xử lý nốt mấy lỗi đã tiếp nhận trước khi tan ca nhé 💪","Đừng quên bấm Đã sửa xong để tester còn test lại {t} ơi 🛠️","Trà đá thần thánh đâu rồi, chiều nay fix thêm vài lỗi nữa nào 🧋"],
+["Sau 17h sắp tan làm rồi, đóng máy đi nhậu với A Tí nha {t} 🍻🥳","Hết giờ, lỗi còn lại để mai. Đóng laptop thôi {t}! 💻","Hôm nay đã sửa xong mấy lỗi? Đủ rồi, về ăn cơm nhà đi nhé 🍚"],
+["Tối rồi {t} còn fix lỗi, tâm huyết ghê! Nhớ ăn tối nhé 🌙","Đã bấm Đã sửa xong chưa? Tester sáng mai sẽ test lại giúp {t} ✨","Nghỉ ngơi đi {t}, mắt cũng cần được reboot 👀"],
+["Khuya rồi {t}, deploy đêm khuya dễ ra lỗi lắm. Ngủ đi nhé! 😴","Đi ngủ thôi {t}, lỗi nằm đó không chạy đi đâu cả 🛌","Giờ này online chắc có lỗi nặng lắm hả {t}? Cố lên, rồi nghỉ nhé 💤"]],
+a:[["Chào sếp {t}! Làm ly cà phê rồi xem tổng quan hôm nay nhé ☕","Sáng sớm, mọi thứ đã đồng bộ lên Drive. {t} yên tâm bắt đầu ngày mới 🌅","Ngày mới của đội test bắt đầu rồi, {t} điểm danh xem ai online nào 📣"],
+["Gần trưa, {t} xem thống kê sáng nay: bao nhiêu lỗi mới, bao nhiêu đã xử lý 📊","Có lỗi chờ duyệt lâu chưa ai tiếp nhận, {t} nhắc dev giúp nhé ⏰","Nhớ kiểm tra checklist hôm nay còn mục nào chưa tick không ✅"],
+["Trưa rồi, cả đội nghỉ ăn thôi. {t} cũng đừng bỏ bữa nha 🍜","Nghỉ trưa chút, chiều còn họp nhanh với dev nữa đó {t} 😋","Cơm trưa xong, {t} xem lại các lỗi nghiêm trọng còn mở nhé 🔴"],
+["Chiều rồi, {t} chốt danh sách lỗi cần dev ưu tiên trước khi tan ca 📌","Có tester nào chưa báo lỗi hôm nay không? Nhắc nhẹ một câu nhé {t} 😉","Ly trà đá chiều, tiện thể duyệt nốt mấy lỗi chờ nha {t} 🧋"],
+["Sau 17h sắp tan làm rồi, đóng máy đi nhậu với A Tí nha {t} ơi 🍻🥳","Hết giờ làm, đội đã báo được kha khá lỗi. Về nghỉ thôi {t}! 🎉","Tổng kết ngày xong chưa? Mai làm tiếp, giờ thì đi ăn thôi 🍚"],
+["Tối rồi, {t} còn trực app cho cả đội, cảm ơn nhé 🙏","Tổng kết nhanh: ai báo nhiều nhất hôm nay? Khen đội một câu nhé 🏅","Nghỉ ngơi đi {t}, app tự đồng bộ Drive cho bạn rồi 🌙"],
+["Khuya rồi {t}, việc quản trị để mai. Ngủ đi nhé! 😴","Admin cũng cần ngủ đủ giấc, {t} ơi 🛌","Đêm khuya yên tĩnh, lỗi mới vẫn gửi mail cho dev đều đều. Yên tâm ngủ nhé 💤"]]};
+const gSlot=()=>{const d=new Date(),h=d.getHours()+d.getMinutes()/60;return h>=5&&h<9?0:h<11.5&&h>=9?1:h<14&&h>=11.5?2:h>=14&&h<17?3:h>=17&&h<19?4:h>=19&&h<22?5:6};
+const gRole=()=>acct.role==='tester'?'t':acct.role==='handler'?'d':'a';
+let gIdx=-1,gKey='';
+function gCtx(){const t=acct.name,n=bugs.filter(b=>PEND(b)).length,out={msgs:[],chips:[],go:null};
+ if(acct.role==='tester'){const mine=bugs.filter(b=>b.reporterName===t),rt=mine.filter(b=>b.status==='retest').length,cl=mine.filter(b=>isClarify(b)&&OPEN.includes(b.status)).length;
+  if(rt){out.chips.push(`🛠️ ${rt} lỗi chờ bạn test`);out.msgs.push(`Lỗi bạn báo đã được sửa xong, vào test lại giúp dev một chút nha 🛠️`)}
+  if(cl){out.chips.push(`💬 ${cl} câu hỏi chờ bạn`);out.msgs.push(`Dev đang hỏi thêm về lỗi của bạn, trả lời sớm để lỗi được sửa sớm nhé 💬`)}
+  if(rt||cl)out.go=()=>{filt.who=t;location.hash==='#bang-loi'?renderList():location.hash='bang-loi';setTimeout(renderList,50)}}
+ else{if(n){out.chips.push(`📋 ${n} lỗi chờ duyệt`);out.msgs.push(`Có ${n} lỗi mới đang chờ ${t} duyệt, xử lý sớm cho tester vui nhé 📋`,`Hàng chờ duyệt đang có ${n} lỗi, ${t} ghé qua Tiếp nhận một chút nha 🙌`);out.go=()=>{location.hash='tiep-nhan'}}
+  else if(bugs.length){out.msgs.push(`Hết sạch hàng chờ duyệt rồi, ${t} làm ly cà phê ăn mừng đi! 🎉☕`)}
+  else out.msgs.push(`Chưa có lỗi nào, sạch bóng! Hay là tester đang ngủ quên nhỉ? 🤔`);
+  const fp=feats.filter(FPEND).length;if(fp)out.chips.push(`💡 ${fp} đề xuất mới`)}
+ return out}
+let gTm=null,gLeft=8000,gLast=0,gPause=false,gShown='';
+function gKeyNow(){return new Date().toDateString()+'|'+gSlot()}
+function gPaint(){const sl=gSlot(),G=GSL[sl],box=$('#gbub');
+ const key=acct.id+'|'+sl;const pool=GM[gRole()][sl],c=gCtx();if(key!==gKey){gKey=key;gIdx=Math.floor(Math.random()*pool.length)}
+ const all=pool.concat(c.msgs),msg=all[((gIdx%all.length)+all.length)%all.length].replace(/\{t\}/g,acct.name);
+ box.style.background=G[2];box.classList.toggle('burst',sl===4);$('#gmsg').textContent=msg;
+ $('#gchips').innerHTML='<button type="button" class="pill" id="gshuf" aria-label="Câu khác">🔄</button>'+c.chips.map((x,i)=>i===0&&c.go?`<button type="button" class="pill go" id="ggo">${esc(x)}</button>`:`<span class="pill">${esc(x)}</span>`).join('');
+ $('#gshuf').onclick=()=>{gIdx++;gPaint();gLeft=8000};if(c.go)$('#ggo').onclick=()=>{c.go();gHide(true)};
+ const nm=$('#meName').getBoundingClientRect(),vw=innerWidth,bw=Math.min(260,vw-20);box.style.width=bw+'px';
+ const top=($('.top')?$('.top').getBoundingClientRect().bottom:56)+14;box.style.top=top+'px';
+ const left=Math.max(10,Math.min(vw-bw-10,nm.left+nm.width/2-bw+40));box.style.left=left+'px';
+ box.style.setProperty('--tail',Math.max(18,Math.min(bw-30,nm.left+nm.width/2-left-8))+'px')}
+function gShow(){if(!acct)return;gPaint();gLeft=8000;gLast=Date.now();gPause=false;const box=$('#gbub');box.classList.remove('off');$('#gmini').classList.add('hide');
+ clearInterval(gTm);gTm=setInterval(()=>{const n=Date.now();if(!gPause)gLeft-=n-gLast;gLast=n;$('#gbi').style.transform='scaleX('+Math.max(gLeft,0)/8000+')';if(gLeft<=0)gHide(false)},100)}
+function gHide(done){clearInterval(gTm);$('#gbub').classList.add('off');if(acct){$('#gmini').classList.remove('hide');if(done||true)LS.set('gd.'+acct.id,gKeyNow())}}
+function renderGreet(){if(!acct)return;$('#gmini').classList.toggle('hide',!$('#gbub').classList.contains('off'))}
+function greetTick(force){if(!acct||document.hidden)return;const busy=tour||!$('#mmod').classList.contains('hide');
+ if(busy||!$('#gbub').classList.contains('off'))return;if(force||LS.get('gd.'+acct.id,'')!==gKeyNow())gShow()}
+$('#gx').onclick=()=>gHide(true);
+$('#gmini').onclick=()=>{gIdx++;gShow()};
+const gb=$('#gbub');gb.addEventListener('pointerenter',()=>{gPause=true});gb.addEventListener('pointerleave',()=>{gPause=false});gb.addEventListener('touchstart',()=>{gPause=true},{passive:true});gb.addEventListener('touchend',()=>{gPause=false},{passive:true});
+setInterval(()=>greetTick(false),30000);
+const okMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+const swOn=(b,v)=>{b.classList.toggle('on',!!v);b.setAttribute('aria-checked',!!v)};
+['#m-dig','#m-urg','#mm-urg'].forEach(q=>{$(q).onclick=()=>swOn($(q),!$(q).classList.contains('on'))});
+function renderMail(){const sec=$('#mailSec');if(!acct||acct.role==='tester'){sec.classList.add('hide');return}sec.classList.remove('hide');
+ if(document.activeElement!==$('#m-mail'))$('#m-mail').value=acct.email||'';swOn($('#m-dig'),acct.mailDigest===true);swOn($('#m-urg'),acct.mailUrgent===true)}
+async function saveMail(){const em=$('#m-mail').value.trim(),st=$('#m-st');
+ if(em&&!okMail(em)){st.textContent='Email chưa đúng, kiểm tra lại nhé.';return false}
+ const dg=$('#m-dig').classList.contains('on'),ur=$('#m-urg').classList.contains('on');
+ if((dg||ur)&&!em){st.textContent='Nhập email trước khi bật thông báo.';return false}
+ try{await db.doc('accounts/'+acct.id).update({email:em,mailDigest:dg,mailUrgent:ur,mailAsked:true});await db.doc('config/mail').set({appUrl:location.href.split('#')[0],t:Date.now()});st.textContent='Đã lưu.';return true}catch{st.textContent='Không lưu được. Kiểm tra mạng rồi thử lại.';return false}}
+$('#m-save').onclick=saveMail;
+$('#m-test').onclick=async()=>{const st=$('#m-st');st.textContent='Đang gửi…';if(!await saveMail())return;if(!$('#m-mail').value.trim()){st.textContent='Nhập email trước khi gửi thử.';return}
+ try{await window.TLN_CONN.call('mailtest',{id:acct.id});st.textContent='Đã gửi thư thử, kiểm tra hộp thư (cả mục Spam) nhé.'}catch(e){st.textContent=e&&e.code==='email_sai'?'Email chưa đúng.':'Chưa gửi được. Admin cần chạy hàm batEmail trong Apps Script trước.'}};
+let mailTried=0;
+function mailAskSoon(){mailTried=0;setTimeout(mailAsk,1600)}
+function mailAsk(){if(!acct||acct.role!=='handler'||acct.mailAsked)return;let seen=false;try{seen=sessionStorage.getItem('tln.mp.'+acct.id)}catch{}if(seen)return;
+ if(tour&&mailTried++<8){setTimeout(mailAsk,4000);return}if(tour)return;
+ const G=GSL[gSlot()],pool=GM.d[gSlot()];$('#mmHi').textContent=`${pool[Math.floor(Math.random()*pool.length)].replace(/\{t\}/g,acct.name)} Từ giờ bạn không cần mở app liên tục, lỗi mới sẽ tự gửi về email.`;
+ $('#mm-mail').value=acct.email||'';$('#mm-st').textContent='';$('#mmod').classList.remove('hide');setTimeout(()=>$('#mm-mail').focus(),200)}
+const mmClose=()=>{$('#mmod').classList.add('hide');try{sessionStorage.setItem('tln.mp.'+acct.id,'1')}catch{}};
+$('#mm-later').onclick=mmClose;
+$('#mm-no').onclick=async()=>{try{await db.doc('accounts/'+acct.id).update({mailAsked:true,mailDigest:false,mailUrgent:false});toast('Đã tắt. Bật lại ở Cài đặt bất kỳ lúc nào')}catch{}mmClose()};
+$('#mm-ok').onclick=async()=>{const em=$('#mm-mail').value.trim(),st=$('#mm-st');if(!okMail(em)){st.textContent='Nhập email đúng định dạng, ví dụ ten@congty.com';return}
+ try{await db.doc('accounts/'+acct.id).update({email:em,mailDigest:true,mailUrgent:$('#mm-urg').classList.contains('on'),mailAsked:true});await db.doc('config/mail').set({appUrl:location.href.split('#')[0],t:Date.now()});toast('Đã bật nhận email 📧');mmClose()}catch{st.textContent='Không lưu được. Kiểm tra mạng rồi thử lại.'}};
+function renderSkin(){const cur=LS.get('skin','');$('#skins').innerHTML=SKINS.map(x=>`<button type="button" class="opt${x[0]===cur?' on':''}" data-sk="${x[0]}" aria-pressed="${x[0]===cur}"><span class="swt">${x[3].map(c=>`<i style="background:${c}"></i>`).join('')}</span><span class="otx"><b>${x[1]}</b><small>${x[2]}</small></span><span class="ock">${x[0]===cur?'✓':''}</span></button>`).join('')}
+$('#skins').onclick=e=>{const b=e.target.closest('[data-sk]');if(!b)return;LS.set('skin',b.dataset.sk);applySkin(b.dataset.sk);renderSkin();toast('Đã đổi giao diện')};
 function startTour(){if(!acct)return;$('#detail').classList.remove('open');tour={steps:tourSteps(),i:0,back:location.hash.slice(1)||'bang-loi'};$('#tour').classList.remove('hide');showStep()}
 function showStep(){const st=tour.steps[tour.i];if(location.hash.slice(1)!==st.v)location.hash=st.v;
  $('#tourN').textContent=`Bước ${tour.i+1}/${tour.steps.length}`;$('#tourT').textContent=st.t;$('#tourD').textContent=st.d;

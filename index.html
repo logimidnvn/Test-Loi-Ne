@@ -739,7 +739,8 @@ details.sug>summary{min-height:48px;display:flex;align-items:center;gap:8px;curs
    <div class="fld"><label for="m-mail">Email nhận thông báo</label><input id="m-mail" type="email" inputmode="email" placeholder="ten@congty.com" autocomplete="email"></div>
    <div class="swrow"><div><b>Tổng hợp lỗi mới mỗi 3 giờ</b><small>Chỉ gửi khi có lỗi mới</small></div><button type="button" class="sw2" id="m-dig" role="switch" aria-checked="false" aria-label="Tổng hợp mỗi 3 giờ"><i></i></button></div>
    <div class="swrow"><div><b>Báo ngay lỗi nghiêm trọng</b><small>Không chờ đủ 3 giờ</small></div><button type="button" class="sw2" id="m-urg" role="switch" aria-checked="false" aria-label="Báo ngay lỗi nghiêm trọng"><i></i></button></div>
-   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" type="button" id="m-test">Gửi thử email</button><button class="btn pri" type="button" id="m-save">Lưu</button></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn pri" type="button" id="m-save">Lưu</button><button class="btn" type="button" id="m-test">Gửi thử email</button></div>
+   <div class="mtests"><b>Thử như thật</b><small>Dùng lỗi gần nhất trong hệ thống, chỉ gửi cho email của bạn.</small><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn" type="button" data-mt="digest">Thử thư tổng hợp</button><button class="btn" type="button" data-mt="urgent">Thử báo lỗi nghiêm trọng</button><button class="btn hide" type="button" data-mt="all" id="m-all">Gửi cho cả nhóm</button></div></div>
    <p class="mut" id="m-st" style="font-size:14px;margin:8px 0 0"></p>
   </section>
   <section class="sc hide" id="adminBox">
@@ -1005,6 +1006,7 @@ button,.btn,.nav a,.nav .nbell,.tabs a,.lsw button,.dfoot .btn{font-weight:500!i
 :root[data-skin] .top{position:relative}
 :root[data-skin=gs] .top::after{content:"🎄 ⭐ 🎁";position:absolute;right:54px;top:8px;font-size:15px;letter-spacing:4px;pointer-events:none}
 :root[data-skin=tet] .top::after{content:"🌸 🧧 🏮";position:absolute;right:54px;top:8px;font-size:15px;letter-spacing:4px;pointer-events:none}
+.mtests{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.mtests b{display:block;font-weight:500}.mtests small{display:block;color:var(--mut);font-size:13px}
 </style>
 <div id="tour" class="hide" role="dialog" aria-modal="true" aria-labelledby="tourT"><div class="spot"></div><div class="tcard bot"><div class="dots" id="tourDots"></div><div class="tn" id="tourN"></div><h3 id="tourT"></h3><p id="tourD"></p><div class="tb"><button class="btn sm" type="button" id="tourSkip">Bỏ qua</button><button class="btn sm" type="button" id="tourPrev">← Trước</button><button class="btn sm pri" type="button" id="tourNext">Tiếp →</button></div></div></div>
 
@@ -1960,7 +1962,7 @@ setInterval(()=>greetTick(false),30000);
 const okMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 const swOn=(b,v)=>{b.classList.toggle('on',!!v);b.setAttribute('aria-checked',!!v)};
 ['#m-dig','#m-urg','#mm-urg'].forEach(q=>{$(q).onclick=()=>swOn($(q),!$(q).classList.contains('on'))});
-function renderMail(){const sec=$('#mailSec');if(!acct||acct.role==='tester'){sec.classList.add('hide');return}sec.classList.remove('hide');
+function renderMail(){const sec=$('#mailSec');if(!acct||acct.role==='tester'){sec.classList.add('hide');return}sec.classList.remove('hide');$('#m-all').classList.toggle('hide',acct.role!=='admin');
  if(document.activeElement!==$('#m-mail'))$('#m-mail').value=acct.email||'';swOn($('#m-dig'),acct.mailDigest===true);swOn($('#m-urg'),acct.mailUrgent===true)}
 async function saveMail(){const em=$('#m-mail').value.trim(),st=$('#m-st');
  if(em&&!okMail(em)){st.textContent='Email chưa đúng, kiểm tra lại nhé.';return false}
@@ -1968,8 +1970,15 @@ async function saveMail(){const em=$('#m-mail').value.trim(),st=$('#m-st');
  if((dg||ur)&&!em){st.textContent='Nhập email trước khi bật thông báo.';return false}
  try{await db.doc('accounts/'+acct.id).update({email:em,mailDigest:dg,mailUrgent:ur,mailAsked:true});await db.doc('config/mail').set({appUrl:location.href.split('#')[0],t:Date.now()});st.textContent='Đã lưu.';return true}catch{st.textContent='Không lưu được. Kiểm tra mạng rồi thử lại.';return false}}
 $('#m-save').onclick=saveMail;
-$('#m-test').onclick=async()=>{const st=$('#m-st');st.textContent='Đang gửi…';if(!await saveMail())return;if(!$('#m-mail').value.trim()){st.textContent='Nhập email trước khi gửi thử.';return}
- try{await window.TLN_CONN.call('mailtest',{id:acct.id});st.textContent='Đã gửi thư thử, kiểm tra hộp thư (cả mục Spam) nhé.'}catch(e){st.textContent=e&&e.code==='email_sai'?'Email chưa đúng.':'Chưa gửi được. Admin cần chạy hàm batEmail trong Apps Script trước.'}};
+const MTERR=e=>{const c=e&&e.code||'';return c==='email_sai'?'Email chưa đúng.':c==='bad_op'?'Máy chủ chưa dùng Code.gs mới. Vào Apps Script: Triển khai > Quản lý bản triển khai > Phiên bản mới > Triển khai.':c==='network'?'Mất kết nối mạng, thử lại nhé.':c==='chua_co_loi'?'Chưa có lỗi nào trong hệ thống để gửi thử. Hãy báo một lỗi trước.':c==='chi_admin'?'Chỉ quản trị viên gửi cho cả nhóm được.':'Chưa gửi được. Mã lỗi: '+(c||(e&&e.message)||'không rõ')+'. Kiểm tra đã chạy batEmail và triển khai Phiên bản mới.'};
+async function sendTest(kind,btn){const st=$('#m-st');st.textContent='Đang gửi…';if(btn)btn.disabled=true;
+ try{if(!await saveMail())return;if(!$('#m-mail').value.trim()){st.textContent='Nhập email trước khi gửi thử.';return}
+  if(kind==='all'&&!confirm('Gửi thư thử cho tất cả tài khoản đã bật nhận tổng hợp?'))return;
+  const r=await window.TLN_CONN.call('mailtest',{id:acct.id,kind});
+  st.textContent=kind==='all'?`Đã gửi cho ${r.sent||0} tài khoản đã bật email.`:'Đã gửi, kiểm tra hộp thư (cả mục Spam) nhé.'}
+ catch(e){st.textContent=MTERR(e)}finally{if(btn)btn.disabled=false}}
+$('#m-test').onclick=e=>sendTest('basic',e.currentTarget);
+$('#mailSec').addEventListener('click',e=>{const b=e.target.closest('[data-mt]');if(b)sendTest(b.dataset.mt,b)});
 let mailTried=0;
 function mailAskSoon(){mailTried=0;setTimeout(mailAsk,1600)}
 function mailAsk(){if(!acct||acct.role!=='handler'||acct.mailAsked)return;let seen=false;try{seen=sessionStorage.getItem('tln.mp.'+acct.id)}catch{}if(seen)return;
